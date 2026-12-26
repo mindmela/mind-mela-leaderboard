@@ -493,7 +493,7 @@
 
       const payload = {
         username,
-        follower_status: unfollowed ? 'unfollowed' : (isFollowing ? 'following' : 'non_follower'),
+        follower_status: unfollowed ? 'unfollowed' : (isFollowing ? 'follower' : 'non_follower'),
         follow_bonus_applied: isFollowing,
         correct_answers: parseInt(document.getElementById('eAnsF').value || '0', 10),
         likes: parseInt(document.getElementById('eLikes').value || '0', 10),
