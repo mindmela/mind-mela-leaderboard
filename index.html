@@ -10,40 +10,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-night: #0b0e26;
-      --bg-indigo: #1b1140;
-      --gold: #f5c451;
-      --gold-deep: #b8860b;
-      --silver: #cbd5e1;
-      --bronze: #cd7f32;
-    }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-night);
-      background-image:
-        radial-gradient(circle at 50% 0%, #2d1b69 0%, #140f33 42%, #07091a 100%);
+      background: radial-gradient(circle at 50% 0%, #311d6b 0%, #150f35 45%, #07091a 100%);
       color: #f8fafc;
       min-height: 100vh;
       overflow-x: hidden;
     }
-    /* Subtle starry sky overlay */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(1.5px 1.5px at 15% 12%, rgba(255,255,255,0.7) 50%, transparent 100%),
-        radial-gradient(1px 1px at 80% 8%, rgba(255,255,255,0.6) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 35% 28%, rgba(253,224,71,0.5) 50%, transparent 100%),
-        radial-gradient(1px 1px at 72% 35%, rgba(255,255,255,0.5) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 90% 55%, rgba(253,224,71,0.45) 50%, transparent 100%),
-        radial-gradient(1px 1px at 10% 62%, rgba(255,255,255,0.45) 50%, transparent 100%),
-        radial-gradient(1px 1px at 48% 82%, rgba(255,255,255,0.4) 50%, transparent 100%);
-      opacity: 0.85;
+        radial-gradient(1.5px 1.5px at 14% 10%, #fff 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 84% 12%, #fef08a 50%, transparent 100%),
+        radial-gradient(1px 1px at 32% 28%, #fff 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 74% 38%, #fde047 50%, transparent 100%),
+        radial-gradient(1px 1px at 12% 64%, #fff 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 60%, #fde047 50%, transparent 100%);
+      opacity: 0.7;
       z-index: 0;
     }
     .app-shell {
@@ -51,81 +39,74 @@
       z-index: 1;
       max-width: 480px;
       margin: 0 auto;
-      padding: 12px 14px 48px;
+      padding: 24px 12px 48px;
     }
-    /* Fairy lights bar */
     .fairy-lights {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      padding: 0 8px;
-      margin-bottom: -10px;
+      padding: 0 6px;
+      margin-bottom: -14px;
       pointer-events: none;
     }
     .bulb {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       background: #fef08a;
-      box-shadow: 0 0 8px 2px rgba(250, 204, 21, 0.85);
+      box-shadow: 0 0 10px 3px rgba(250, 204, 21, 0.9);
     }
-    .bulb:nth-child(2n) { margin-top: 8px; opacity: 0.8; }
-    .bulb:nth-child(3n) { margin-top: 14px; }
+    .bulb:nth-child(2n) { margin-top: 10px; }
+    .bulb:nth-child(3n) { margin-top: 16px; opacity: 0.85; }
 
     .glass-card {
-      background: rgba(18, 22, 48, 0.72);
-      border: 1px solid rgba(245, 196, 81, 0.22);
+      background: rgba(20, 24, 52, 0.78);
+      border: 1px solid rgba(245, 196, 81, 0.3);
       backdrop-filter: blur(12px);
-      border-radius: 18px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
     }
     .gold-title {
-      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 65%, #d97706 100%);
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 65%, #b45309 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 18px rgba(245, 158, 11, 0.25);
+      filter: drop-shadow(0 2px 10px rgba(245, 158, 11, 0.35));
     }
     .gold-btn {
       background: linear-gradient(135deg, #fde68a 0%, #f59e0b 60%, #d97706 100%);
       color: #140f33;
       font-weight: 800;
       border-radius: 12px;
-      transition: transform 0.12s ease;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
     }
-    .gold-btn:active { transform: scale(0.96); }
-
-    /* Rank Tabs */
     .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar { scrollbar-width: none; }
     .rank-tab {
-      background: rgba(20, 24, 52, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      color: #cbd5e1;
-      transition: all 0.2s ease;
+      background: rgba(22, 26, 56, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #e2e8f0;
     }
     .rank-tab.active {
-      background: linear-gradient(135deg, rgba(253, 224, 71, 0.95) 0%, rgba(217, 119, 6, 0.95) 100%);
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #b45309 100%);
       border-color: #fef08a;
       color: #0f172a;
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.5);
     }
 
     /* Podium Stage */
     .podium-stage {
       position: relative;
       display: grid;
-      grid-template-columns: 1fr 1.18fr 1fr;
+      grid-template-columns: 1fr 1.22fr 1fr;
       align-items: end;
-      gap: 8px;
-      padding: 26px 4px 6px;
-      margin-bottom: 18px;
+      gap: 6px;
+      padding: 20px 2px 6px;
+      margin-bottom: 16px;
     }
     .podium-stage::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 35%, rgba(245, 196, 81, 0.18) 0%, transparent 65%);
+      background: radial-gradient(ellipse at 50% 38%, rgba(250, 204, 21, 0.25) 0%, transparent 65%);
       pointer-events: none;
     }
     .podium-col {
@@ -136,9 +117,7 @@
       position: relative;
       z-index: 1;
     }
-    /* Avatar with Ferris Wheel / Charkha dot ring */
     .charkha-ring {
-      position: relative;
       border-radius: 999px;
       padding: 4px;
       display: flex;
@@ -147,15 +126,15 @@
     }
     .charkha-ring.gold {
       background: conic-gradient(#facc15, #fb923c, #f472b6, #a78bfa, #38bdf8, #4ade80, #facc15);
-      box-shadow: 0 0 22px rgba(250, 204, 21, 0.55);
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.65);
     }
     .charkha-ring.silver {
-      background: conic-gradient(#e2e8f0, #94a3b8, #38bdf8, #e2e8f0, #94a3b8, #e2e8f0);
-      box-shadow: 0 0 14px rgba(148, 163, 184, 0.45);
+      background: conic-gradient(#f1f5f9, #94a3b8, #38bdf8, #f1f5f9, #94a3b8, #f1f5f9);
+      box-shadow: 0 0 16px rgba(148, 163, 184, 0.5);
     }
     .charkha-ring.bronze {
       background: conic-gradient(#fdba74, #c2410c, #fbbf24, #9a3412, #fdba74);
-      box-shadow: 0 0 14px rgba(217, 119, 6, 0.4);
+      box-shadow: 0 0 16px rgba(217, 119, 6, 0.45);
     }
     .charkha-inner {
       width: 100%;
@@ -168,44 +147,65 @@
       justify-content: center;
     }
 
-    /* Dark Obsidian-Marble Metallic Pedestal */
-    .pedestal {
-      width: 100%;
-      border-radius: 10px 10px 4px 4px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding-top: 8px;
-      background: linear-gradient(160deg, #1f243d 0%, #0b0d19 60%, #05060c 100%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 10px 25px rgba(0,0,0,0.65);
+    /* Nameplate Ribbon Banner */
+    .ribbon {
+      margin-top: -8px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      max-width: 100%;
+      word-break: break-all;
+      line-height: 1.15;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.55);
+      z-index: 2;
     }
-    .pedestal-gold {
-      height: 92px;
-      border-top: 3px solid #facc15;
-      border-left: 1px solid rgba(250, 204, 21, 0.45);
-      border-right: 1px solid rgba(250, 204, 21, 0.45);
-      box-shadow: 0 -6px 24px rgba(250, 204, 21, 0.2), inset 0 2px 10px rgba(250, 204, 21, 0.12);
+    .ribbon-gold {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 65%, #b45309 100%);
+      color: #140f33;
+      border: 1px solid #fef08a;
     }
-    .pedestal-silver {
-      height: 70px;
-      border-top: 3px solid #e2e8f0;
-      border-left: 1px solid rgba(226, 232, 240, 0.35);
-      border-right: 1px solid rgba(226, 232, 240, 0.35);
+    .ribbon-silver {
+      background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 65%, #64748b 100%);
+      color: #0f172a;
+      border: 1px solid #fff;
     }
-    .pedestal-bronze {
-      height: 58px;
-      border-top: 3px solid #d97706;
-      border-left: 1px solid rgba(217, 119, 6, 0.35);
-      border-right: 1px solid rgba(217, 119, 6, 0.35);
-    }
-    .pedestal-num {
-      font-weight: 900;
-      line-height: 1;
-      opacity: 0.92;
+    .ribbon-bronze {
+      background: linear-gradient(135deg, #fed7aa 0%, #d97706 65%, #7c2d12 100%);
+      color: #fff;
+      border: 1px solid #fdba74;
     }
 
+    /* 3D Obsidian-Marble Pedestals */
+    .pedestal {
+      width: 100%;
+      border-radius: 8px 8px 4px 4px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #282e4d 0%, #0f1224 55%, #05060d 100%);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.22), 0 12px 26px rgba(0,0,0,0.75);
+    }
+    .pedestal-gold {
+      height: 82px;
+      border-top: 4px solid #facc15;
+      border-left: 1px solid rgba(250, 204, 21, 0.55);
+      border-right: 1px solid rgba(250, 204, 21, 0.55);
+      box-shadow: 0 -6px 26px rgba(250, 204, 21, 0.25), inset 0 2px 12px rgba(250, 204, 21, 0.18);
+    }
+    .pedestal-silver {
+      height: 64px;
+      border-top: 4px solid #e2e8f0;
+      border-left: 1px solid rgba(226, 232, 240, 0.45);
+      border-right: 1px solid rgba(226, 232, 240, 0.45);
+    }
+    .pedestal-bronze {
+      height: 54px;
+      border-top: 4px solid #d97706;
+      border-left: 1px solid rgba(217, 119, 6, 0.45);
+      border-right: 1px solid rgba(217, 119, 6, 0.45);
+    }
     .toast {
       position: fixed;
       bottom: 20px;
@@ -217,7 +217,6 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
       z-index: 999;
       display: none;
     }
@@ -225,17 +224,15 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Fairy lights -->
     <div class="fairy-lights">
       <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
       <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
     </div>
 
-    <!-- Header with Mind Mela Ferris Wheel Logo -->
-    <div class="text-center mb-3 pt-1">
-      <div class="inline-flex items-center justify-center w-16 h-16 mb-1.5 drop-shadow-[0_0_12px_rgba(250,204,21,0.4)]">
-        <!-- SVG Mind Mela Charkha Logo -->
+    <!-- Header -->
+    <div class="text-center mb-3 pt-2">
+      <div class="inline-flex items-center justify-center w-16 h-16 mb-1 drop-shadow-[0_0_14px_rgba(250,204,21,0.5)]">
         <svg viewBox="0 0 100 100" class="w-16 h-16">
           <path d="M35 84 L50 50 L65 84" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" fill="none"/>
           <line x1="25" y1="86" x2="75" y2="86" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
@@ -257,46 +254,37 @@
           <text x="50" y="51" text-anchor="middle" fill="#facc15" font-size="18" font-weight="900">?</text>
         </svg>
       </div>
-      <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-[11px] font-bold mb-1">
+      <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-[11px] font-bold mb-1">
         🎪 @mind.mela • हर रविवार विनर
       </div>
       <h1 class="text-2xl font-black gold-title tracking-tight">मेला चैंपियन लीडरबोर्ड</h1>
-      <p class="text-[11px] text-indigo-200/80 mt-0.5">सही जवाब दो, रैंक चढ़ो, चैंपियन बनो!</p>
+      <p class="text-[11px] text-indigo-200/85 mt-0.5">सही जवाब दो, रैंक चढ़ो, चैंपियन बनो!</p>
     </div>
 
-    <!-- Top Action Buttons -->
-    <div class="flex items-center justify-center gap-2 mb-3.5">
-      <button id="refreshBtn" class="px-3.5 py-1.5 rounded-full bg-slate-900/75 border border-amber-400/30 text-xs font-bold text-slate-100">
-        🔄 रिफ्रेश
-      </button>
-      <button id="rulesToggleBtn" class="px-3.5 py-1.5 rounded-full bg-slate-900/75 border border-amber-400/30 text-xs font-bold text-amber-200">
-        📜 नियम
-      </button>
-      <button id="adminBtn" class="px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/50 text-xs font-bold text-amber-300">
-        🔐 एडमिन
-      </button>
+    <!-- Action Bar -->
+    <div class="flex items-center justify-center gap-2 mb-3">
+      <button id="refreshBtn" class="px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-amber-400/35 text-xs font-bold text-slate-100">🔄 रिफ्रेश</button>
+      <button id="rulesToggleBtn" class="px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-amber-400/35 text-xs font-bold text-amber-200">📜 नियम</button>
+      <button id="adminBtn" class="px-3.5 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/55 text-xs font-bold text-amber-300">🔐 एडमिन</button>
     </div>
 
-    <!-- Collapsible Rules Panel -->
-    <div id="rulesPanel" class="glass-card p-3.5 mb-3.5 hidden text-xs space-y-2 text-slate-100">
+    <!-- Rules Panel -->
+    <div id="rulesPanel" class="glass-card p-3.5 mb-3 hidden text-xs space-y-2 text-slate-100">
       <div class="font-bold text-amber-300 text-sm">📌 मेला चैंपियन नियम & पॉइंट्स</div>
       <div class="grid grid-cols-2 gap-2">
-        <div class="bg-slate-950/70 p-2 rounded-lg border border-indigo-500/25">✅ सही जवाब (फ़ॉलोअर): <b class="text-green-400">+10</b></div>
-        <div class="bg-slate-950/70 p-2 rounded-lg border border-indigo-500/25">🔒 सही जवाब (बिना फ़ॉलो): <b class="text-amber-300">+5</b></div>
-        <div class="bg-slate-950/70 p-2 rounded-lg border border-indigo-500/25">➕ फ़ॉलो बोनस: <b class="text-green-400">+5</b></div>
-        <div class="bg-slate-950/70 p-2 rounded-lg border border-indigo-500/25">❤️ वीडियो LIKE: <b class="text-green-400">+2</b></div>
-        <div class="bg-slate-950/70 p-2 rounded-lg border border-indigo-500/25">🕵️ रविवार चोर पकड़ो: <b class="text-amber-300">+20</b></div>
-        <div class="bg-slate-950/70 p-2 rounded-lg border border-red-500/30">⚠️ Unfollow पेनल्टी: <b class="text-red-400">-15</b></div>
+        <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">✅ सही जवाब (फ़ॉलोअर): <b class="text-green-400">+10</b></div>
+        <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">🔒 सही जवाब (बिना फ़ॉलो): <b class="text-amber-300">+5</b></div>
+        <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">➕ फ़ॉलो बोनस: <b class="text-green-400">+5</b></div>
+        <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">❤️ वीडियो LIKE: <b class="text-green-400">+2</b></div>
+        <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">🕵️ रविवार चोर पकड़ो: <b class="text-amber-300">+20</b></div>
+        <div class="bg-slate-950/75 p-2 rounded-lg border border-red-500/30">⚠️ Unfollow पेनल्टी: <b class="text-red-400">-15</b></div>
       </div>
-      <p class="text-[11px] text-amber-200/90 leading-relaxed pt-1">
-        🏆 <b>चैंपियन सिर्फ़ फ़ॉलोअर ही बनेगा!</b> बिना फ़ॉलो वाले खिलाड़ियों का नाम नीचे दर्शक लिस्ट में दिखेगा — फ़ॉलो करते ही वे मेन लिस्ट में आ जाएंगे।
-      </p>
     </div>
 
-    <!-- Rank Switcher Tabs -->
-    <div id="rankStrip" class="flex gap-2 overflow-x-auto pb-2 mb-2 no-scrollbar"></div>
+    <!-- Rank Tabs -->
+    <div id="rankStrip" class="flex gap-2 overflow-x-auto pb-2 mb-1 no-scrollbar"></div>
 
-    <!-- Admin Toolbar (Hidden until login) -->
+    <!-- Admin Bar -->
     <div id="adminBar" class="glass-card p-3 mb-3 hidden border-amber-400/60">
       <div class="flex items-center justify-between gap-2">
         <span class="text-xs font-bold text-green-400">✅ एडमिन मोड चालू</span>
@@ -307,17 +295,17 @@
       </div>
     </div>
 
-    <!-- Top 3 Podium Section for Active Rank -->
-    <div id="podiumSection" class="mb-4"></div>
+    <!-- Top 3 Podium -->
+    <div id="podiumSection" class="mb-3"></div>
 
-    <!-- Remaining Players (Rank 4+) in Active Rank -->
+    <!-- Rank 4+ -->
     <div class="mb-5">
       <div class="flex items-center justify-between mb-2 px-1">
-        <h2 id="listTitle" class="text-sm font-extrabold text-amber-300">बाकी खिलाड़ी (Rank 4+)</h2>
+        <h2 class="text-sm font-extrabold text-amber-300">बाकी खिलाड़ी (Rank 4+)</h2>
         <span id="followerCount" class="text-[11px] text-indigo-200">0 खिलाड़ी</span>
       </div>
       <div id="championsList" class="space-y-2">
-        <div class="glass-card p-6 text-center text-xs text-indigo-200">लोड हो रहा है...</div>
+        <div class="glass-card p-5 text-center text-xs text-indigo-200">लोड हो रहा है...</div>
       </div>
     </div>
 
@@ -346,73 +334,62 @@
     </div>
   </div>
 
-  <!-- Full Edit / Add Player Modal -->
+  <!-- Edit / Add Modal -->
   <div id="editModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-3 z-50 overflow-y-auto">
     <div class="glass-card w-full max-w-sm p-4 my-4 border-amber-400/50">
       <div class="flex items-center justify-between mb-3">
         <h3 id="modalTitle" class="text-base font-extrabold text-amber-300">✏️ खिलाड़ी एडिट करें</h3>
         <button id="editCloseBtn" class="text-slate-200 text-lg font-bold px-1">&times;</button>
       </div>
-
       <div class="space-y-3 text-xs">
         <div>
           <label class="block text-indigo-200 mb-1 font-semibold">Instagram @username</label>
-          <input id="eUsername" type="text" placeholder="@rahul_01" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-indigo-400/40 text-white focus:outline-none focus:border-amber-400" />
+          <input id="eUsername" type="text" placeholder="@rahul_01" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-indigo-400/40 text-white" />
         </div>
-
         <div>
-          <label class="block text-indigo-200 mb-1 font-semibold">📷 Profile Photo Link (Direct link)</label>
-          <input id="eAvatar" type="url" placeholder="https://i.postimg.cc/... (खाली भी छोड़ सकते हो)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-indigo-400/40 text-white focus:outline-none focus:border-amber-400" />
+          <label class="block text-indigo-200 mb-1 font-semibold">📷 Profile Photo Link</label>
+          <input id="eAvatar" type="url" placeholder="https://i.postimg.cc/..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-indigo-400/40 text-white" />
         </div>
-
-        <!-- Follow Status -->
         <div class="grid grid-cols-2 gap-2">
-          <label class="flex items-center gap-2 bg-slate-950/80 p-2.5 rounded-xl border border-green-500/30 cursor-pointer">
+          <label class="flex items-center gap-2 bg-slate-950/80 p-2.5 rounded-xl border border-green-500/30">
             <input id="eIsFollowing" type="checkbox" class="accent-green-400 w-4 h-4" />
             <span class="font-bold text-green-300">फ़ॉलोअर (+5)</span>
           </label>
-          <label class="flex items-center gap-2 bg-slate-950/80 p-2.5 rounded-xl border border-red-500/30 cursor-pointer">
+          <label class="flex items-center gap-2 bg-slate-950/80 p-2.5 rounded-xl border border-red-500/30">
             <input id="eUnfollowed" type="checkbox" class="accent-red-500 w-4 h-4" />
             <span class="font-bold text-red-300">Unfollow (-15)</span>
           </label>
         </div>
-
-        <!-- Counters -->
         <div class="space-y-2 bg-slate-950/60 p-3 rounded-xl border border-indigo-400/20">
           <div class="flex items-center justify-between">
-            <span>✅ सही जवाब <b class="text-green-400">(+10 / +5)</b></span>
+            <span>✅ सही जवाब (+10/+5)</span>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="stepVal('eAnsF', -1)" class="w-7 h-7 rounded-lg bg-slate-800 font-bold">-</button>
-              <input id="eAnsF" type="number" value="0" min="0" class="w-12 text-center py-1 rounded-lg bg-slate-900 border border-indigo-400/30 font-bold" />
-              <button type="button" onclick="stepVal('eAnsF', 1)" class="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 font-bold">+</button>
+              <button type="button" onclick="stepVal('eAnsF',-1)" class="w-7 h-7 rounded-lg bg-slate-800 font-bold">-</button>
+              <input id="eAnsF" type="number" value="0" min="0" class="w-12 text-center py-1 rounded-lg bg-slate-900 font-bold" />
+              <button type="button" onclick="stepVal('eAnsF',1)" class="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 font-bold">+</button>
             </div>
           </div>
-
           <div class="flex items-center justify-between">
-            <span>❤️ वीडियो LIKE किए <b class="text-green-400">+2</b></span>
+            <span>❤️ वीडियो LIKE (+2)</span>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="stepVal('eLikes', -1)" class="w-7 h-7 rounded-lg bg-slate-800 font-bold">-</button>
-              <input id="eLikes" type="number" value="0" min="0" class="w-12 text-center py-1 rounded-lg bg-slate-900 border border-indigo-400/30 font-bold" />
-              <button type="button" onclick="stepVal('eLikes', 1)" class="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 font-bold">+</button>
+              <button type="button" onclick="stepVal('eLikes',-1)" class="w-7 h-7 rounded-lg bg-slate-800 font-bold">-</button>
+              <input id="eLikes" type="number" value="0" min="0" class="w-12 text-center py-1 rounded-lg bg-slate-900 font-bold" />
+              <button type="button" onclick="stepVal('eLikes',1)" class="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 font-bold">+</button>
             </div>
           </div>
-
           <div class="flex items-center justify-between">
-            <span>🕵️ रविवार चोर पकड़ो <b class="text-amber-300">+20</b></span>
+            <span>🕵️ रविवार चोर पकड़ो (+20)</span>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="stepVal('eSunday', -1)" class="w-7 h-7 rounded-lg bg-slate-800 font-bold">-</button>
-              <input id="eSunday" type="number" value="0" min="0" class="w-12 text-center py-1 rounded-lg bg-slate-900 border border-indigo-400/30 font-bold" />
-              <button type="button" onclick="stepVal('eSunday', 1)" class="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 font-bold">+</button>
+              <button type="button" onclick="stepVal('eSunday',-1)" class="w-7 h-7 rounded-lg bg-slate-800 font-bold">-</button>
+              <input id="eSunday" type="number" value="0" min="0" class="w-12 text-center py-1 rounded-lg bg-slate-900 font-bold" />
+              <button type="button" onclick="stepVal('eSunday',1)" class="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 font-bold">+</button>
             </div>
           </div>
-
           <div class="flex items-center justify-between pt-1 border-t border-indigo-400/20">
-            <span>⭐ एक्स्ट्रा / एडजस्टमेंट (+/-)</span>
-            <input id="eExtra" type="number" value="0" class="w-16 text-center py-1 rounded-lg bg-slate-900 border border-amber-400/40 font-bold text-amber-300" />
+            <span>⭐ एक्स्ट्रा (+/-)</span>
+            <input id="eExtra" type="number" value="0" class="w-16 text-center py-1 rounded-lg bg-slate-900 font-bold text-amber-300" />
           </div>
         </div>
-
-        <!-- Live Auto Calculation Preview -->
         <div class="bg-amber-400/15 border border-amber-400/40 rounded-xl p-2.5 flex items-center justify-between">
           <div>
             <div class="text-[11px] text-amber-200">अनुमानित कुल पॉइंट्स</div>
@@ -420,7 +397,6 @@
           </div>
           <div id="eCalcTotal" class="text-2xl font-extrabold text-amber-300">0</div>
         </div>
-
         <div class="flex gap-2 pt-1">
           <button id="deleteBtn" class="px-3 py-2.5 rounded-xl bg-red-600/25 border border-red-400/40 text-red-300 font-bold hidden">🗑️</button>
           <button id="savePlayerBtn" class="flex-1 gold-btn py-2.5 text-sm">💾 सेव करें</button>
@@ -432,399 +408,208 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // ========= CONFIG (Tumhara Live Supabase) =======
-        const SUPABASE_URL = 'https://tognqiwkmctgabqmyqhx.supabase.co';
+    const SUPABASE_URL = 'https://tognqiwkmctgabqmyqhx.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_Iy2-xyexUqT-VrwBw7udkg_6hT_cJvX';
     const ADMIN_PIN = '@INDIAN';
     const PLAYERS_TABLE = 'mind_mela_players';
-
     const RANKS = [
       { key: 'mela', name: 'मेला मेहमान', min: 0, max: 39, icon: '🧢' },
       { key: 'bronze', name: 'ब्रॉन्ज़ झूला', min: 40, max: 99, icon: '🥉' },
       { key: 'silver', name: 'सिल्वर सितारा', min: 100, max: 199, icon: '🥈' },
       { key: 'gold', name: 'गोल्ड गुरु', min: 200, max: 299, icon: '🥇' },
-      { key: 'platinum', name: 'प्लैटिनम पहलवान', min: 300, max: 999999, icon: '💎' },
+      { key: 'platinum', name: 'प्लैटिनम', min: 300, max: 999999, icon: '💎' },
     ];
-
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    let isAdmin = false;
-    let allPlayers = [];
-    let editingId = null;
-    let activeRankKey = 'mela';
+    let isAdmin = false, allPlayers = [], editingId = null, activeRankKey = 'mela';
 
     function showToast(msg, isErr = false) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.background = isErr ? '#ef4444' : '#10b981';
       t.style.display = 'block';
-      setTimeout(() => (t.style.display = 'none'), 3000);
+      setTimeout(() => (t.style.display = 'none'), 2800);
     }
-
-    function getRank(points) {
-      let current = RANKS[0];
-      for (const r of RANKS) {
-        if (points >= r.min) current = r;
-      }
-      return current;
+    function getRank(pts) {
+      let c = RANKS[0];
+      for (const r of RANKS) if (pts >= r.min) c = r;
+      return c;
     }
-
     function calcStatsTotal(s) {
-      const ans = parseInt(s.correct_answers || 0, 10);
-      const likes = parseInt(s.likes || 0, 10);
-      const sunday = parseInt(s.sunday_bonuses || 0, 10);
-      const extra = parseInt(s.other_adjustment || 0, 10);
-      const followBonus = s.is_following ? 5 : 0;
-      const ansVal = s.is_following ? 10 : 5;
-      const unfollowPenalty = s.unfollow_penalty ? -15 : 0;
-      return (ans * ansVal) + (likes * 2) + (sunday * 20) + followBonus + unfollowPenalty + extra;
+      const ans = +s.correct_answers || 0, likes = +s.likes || 0, sun = +s.sunday_bonuses || 0, ext = +s.other_adjustment || 0;
+      return (ans * (s.is_following ? 10 : 5)) + (likes * 2) + (sun * 20) + (s.is_following ? 5 : 0) + (s.unfollow_penalty ? -15 : 0) + ext;
     }
-
-    function getLocalMeta(username) {
+    function getLocalMeta(u) {
+      try { return (JSON.parse(localStorage.getItem('mind_mela_meta') || '{}'))[u.toLowerCase()] || null; } catch { return null; }
+    }
+    function setLocalMeta(u, m) {
       try {
         const map = JSON.parse(localStorage.getItem('mind_mela_meta') || '{}');
-        return map[username.toLowerCase()] || null;
-      } catch { return null; }
-    }
-    function setLocalMeta(username, meta) {
-      try {
-        const map = JSON.parse(localStorage.getItem('mind_mela_meta') || '{}');
-        map[username.toLowerCase()] = meta;
+        map[u.toLowerCase()] = m;
         localStorage.setItem('mind_mela_meta', JSON.stringify(map));
       } catch {}
     }
-
     function renderRanks() {
-      const strip = document.getElementById('rankStrip');
-      strip.innerHTML = RANKS.map(r => `
+      document.getElementById('rankStrip').innerHTML = RANKS.map(r => `
         <button onclick="selectRankTab('${r.key}')" class="rank-tab shrink-0 px-3 py-1.5 rounded-xl text-center ${activeRankKey === r.key ? 'active' : ''}">
           <div class="text-[11px] font-extrabold whitespace-nowrap">${r.icon} ${r.name}</div>
           <div class="text-[9px] opacity-80">${r.min}+ pts</div>
-        </button>
-      `).join('');
+        </button>`).join('');
+    }
+    window.selectRankTab = k => { activeRankKey = k; renderRanks(); renderView(); };
+
+    function trophySvg(tier) {
+      const f = tier === 'gold' ? '#facc15' : tier === 'silver' ? '#e2e8f0' : '#d97706';
+      const d = tier === 'gold' ? '#78350f' : tier === 'silver' ? '#334155' : '#7c2d12';
+      return `<svg viewBox="0 0 64 58" class="w-11 h-10 -mb-1 drop-shadow-[0_5px_10px_rgba(0,0,0,0.75)]">
+        <path d="M15 8 H49 V21 C49 34 40 41 32 41 C24 41 15 34 15 21 Z" fill="${f}" stroke="${d}" stroke-width="1.6"/>
+        <path d="M15 13 H9 C7 13 7 25 15 26" fill="none" stroke="${f}" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M49 13 H55 C57 13 57 25 49 26" fill="none" stroke="${f}" stroke-width="3.2" stroke-linecap="round"/>
+        <rect x="28.5" y="40" width="7" height="8" fill="${f}"/>
+        <rect x="20" y="48" width="24" height="6" rx="2" fill="${f}" stroke="${d}" stroke-width="1.2"/>
+        <circle cx="32" cy="24" r="7.5" fill="none" stroke="${d}" stroke-width="1.4"/>
+        <circle cx="32" cy="24" r="2.4" fill="${d}"/>
+      </svg>`;
     }
 
-    window.selectRankTab = function(key) {
-      activeRankKey = key;
-      renderRanks();
-      renderView();
-    };
-
-    function getTrophySvg(tierColor) {
-      const fill = tierColor === 'gold' ? '#facc15' : tierColor === 'silver' ? '#e2e8f0' : '#d97706';
-      const dark = tierColor === 'gold' ? '#92400e' : tierColor === 'silver' ? '#475569' : '#7c2d12';
-      return `
-        <svg viewBox="0 0 64 56" class="w-10 h-9 -mb-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.65)]">
-          <path d="M16 10 H48 V22 C48 34 39 40 32 40 C25 40 16 34 16 22 Z" fill="${fill}" stroke="${dark}" stroke-width="1.5"/>
-          <path d="M16 14 H10 C8 14 8 25 16 26" fill="none" stroke="${fill}" stroke-width="3" stroke-linecap="round"/>
-          <path d="M48 14 H54 C56 14 56 25 48 26" fill="none" stroke="${fill}" stroke-width="3" stroke-linecap="round"/>
-          <rect x="29" y="39" width="6" height="8" fill="${fill}"/>
-          <rect x="21" y="47" width="22" height="5" rx="2" fill="${fill}" stroke="${dark}" stroke-width="1"/>
-          <circle cx="32" cy="24" r="7" fill="none" stroke="${dark}" stroke-width="1.2"/>
-          <circle cx="32" cy="24" r="2.2" fill="${dark}"/>
-        </svg>
-      `;
-    }
-
-    function renderPodiumSlot(p, pos, tier) {
-      const ringSize = pos === 1 ? 'w-20 h-20' : 'w-16 h-16';
-      const pedClass = pos === 1 ? 'pedestal-gold' : pos === 2 ? 'pedestal-silver' : 'pedestal-bronze';
-      const numColor = pos === 1 ? 'text-amber-300 text-2xl' : pos === 2 ? 'text-slate-200 text-xl' : 'text-amber-500 text-xl';
-      const crown = pos === 1 ? `<div class="text-lg -mb-2 z-10 drop-shadow">👑</div>` : '';
-
+    function podiumSlot(p, pos, tier) {
+      const sz = pos === 1 ? 'w-20 h-20' : 'w-16 h-16';
+      const ped = pos === 1 ? 'pedestal-gold' : pos === 2 ? 'pedestal-silver' : 'pedestal-bronze';
+      const numCol = pos === 1 ? 'text-amber-300 text-3xl' : pos === 2 ? 'text-slate-200 text-2xl' : 'text-amber-500 text-2xl';
+      const rib = pos === 1 ? 'ribbon-gold' : pos === 2 ? 'ribbon-silver' : 'ribbon-bronze';
+      const crown = pos === 1 ? `<div class="text-xl -mb-2 z-10 drop-shadow-[0_2px_6px_rgba(250,204,21,0.8)]">👑</div>` : '';
       if (!p) {
-        return `
-          <div class="podium-col opacity-40">
-            <div class="charkha-ring ${tier} ${ringSize} mb-1.5">
-              <div class="charkha-inner text-lg text-slate-400">?</div>
-            </div>
-            <div class="text-[10px] font-bold text-slate-400 mb-1">खाली</div>
-            <div class="pedestal ${pedClass}">
-              <div class="pedestal-num ${numColor}">${pos}</div>
-            </div>
-          </div>
-        `;
+        return `<div class="podium-col opacity-40">
+          <div class="charkha-ring ${tier} ${sz} mb-1"><div class="charkha-inner text-lg text-slate-400">?</div></div>
+          <div class="text-[10px] font-bold text-slate-400 mb-1">खाली</div>
+          <div class="pedestal ${ped}"><span class="font-black ${numCol}">${pos}</span></div>
+        </div>`;
       }
-
-      const avatarInner = p.avatar_url
-        ? `<img src="${p.avatar_url}" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" /><span style="display:none" class="w-full h-full items-center justify-center text-lg font-bold">${pos === 1 ? '🏆' : pos === 2 ? '🥈' : '🥉'}</span>`
+      const img = p.avatar_url
+        ? `<img src="${p.avatar_url}" class="w-full h-full object-cover" onerror="this.style.display='none'"/>`
         : `<span class="text-xl">${pos === 1 ? '🏆' : pos === 2 ? '🥈' : '🥉'}</span>`;
-
-      const editBtn = isAdmin
-        ? `<button onclick='openEditModal(${JSON.stringify(p).replace(/'/g, "&#39;")})' class="mt-0.5 text-[10px] px-2 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 text-amber-300 font-bold">✏️ एडिट</button>`
-        : '';
-
-      return `
-        <div class="podium-col">
-          ${crown}
-          <div class="charkha-ring ${tier} ${ringSize} mb-1">
-            <div class="charkha-inner">${avatarInner}</div>
-          </div>
-          <div class="text-[11px] font-extrabold text-white truncate max-w-[110px]">${p.username}</div>
-          <div class="px-2 py-0.5 rounded-full text-[10px] font-extrabold my-0.5 ${pos === 1 ? 'bg-amber-400 text-slate-950' : pos === 2 ? 'bg-slate-200 text-slate-900' : 'bg-amber-600/90 text-white'}">
-            ${p.total_points} पॉइंट्स
-          </div>
-          ${editBtn}
-          ${getTrophySvg(tier)}
-          <div class="pedestal ${pedClass}">
-            <div class="pedestal-num ${numColor}">${pos}</div>
-          </div>
-        </div>
-      `;
+      const editBtn = isAdmin ? `<button onclick='openEditModal(${JSON.stringify(p).replace(/'/g,"&#39;")})' class="mt-0.5 text-[9px] px-1.5 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 text-amber-300 font-bold">✏️</button>` : '';
+      return `<div class="podium-col">
+        ${crown}
+        <div class="charkha-ring ${tier} ${sz}"><div class="charkha-inner">${img}</div></div>
+        <div class="ribbon ${rib}">${p.username}</div>
+        <div class="text-[10px] font-extrabold text-amber-200 my-0.5">${p.total_points} पॉइंट्स</div>
+        ${editBtn}
+        ${trophySvg(tier)}
+        <div class="pedestal ${ped}"><span class="font-black ${numCol}">${pos}</span></div>
+      </div>`;
     }
 
     async function loadLeaderboard() {
-      const cList = document.getElementById('championsList');
       try {
         const { data, error } = await sb.from(PLAYERS_TABLE).select('*');
         if (error) throw error;
         allPlayers = data || [];
         renderView();
-      } catch (err) {
-        cList.innerHTML = `<div class="glass-card p-4 text-center text-xs text-red-300">Error: ${err.message}</div>`;
+      } catch (e) {
+        document.getElementById('championsList').innerHTML = `<div class="glass-card p-4 text-center text-xs text-red-300">Error: ${e.message}</div>`;
       }
     }
 
     function renderView() {
-      const podiumEl = document.getElementById('podiumSection');
-      const cList = document.getElementById('championsList');
-      const nfList = document.getElementById('nonFollowersList');
-
-      const followers = [];
-      const nonFollowers = [];
-
+      const followers = [], nonFollowers = [];
       for (const p of allPlayers) {
         const uname = p.username || 'Player';
         const meta = getLocalMeta(uname);
-        const isFollowing = p.follower_status ? (p.follower_status !== 'unfollowed' && p.follower_status !== 'non_follower') : true;
-        const unfollowPenalty = p.follower_status === 'unfollowed';
-
-        const enriched = {
-          ...p,
-          username: uname,
-          avatar_url: meta?.avatar_url || '',
-          is_following: isFollowing,
-          unfollow_penalty: unfollowPenalty,
-          correct_answers: p.correct_answers || 0,
-          likes: p.likes || 0,
-          sunday_bonuses: p.sunday_bonuses || 0,
-          other_adjustment: p.other_adjustment || 0,
-        };
-        enriched.total_points = calcStatsTotal(enriched);
-
-        if (enriched.is_following) followers.push(enriched);
-        else nonFollowers.push(enriched);
+        const isF = p.follower_status ? (p.follower_status !== 'unfollowed' && p.follower_status !== 'non_follower') : true;
+        const item = { ...p, username: uname, avatar_url: meta?.avatar_url || '', is_following: isF, unfollow_penalty: p.follower_status === 'unfollowed', correct_answers: p.correct_answers || 0, likes: p.likes || 0, sunday_bonuses: p.sunday_bonuses || 0, other_adjustment: p.other_adjustment || 0 };
+        item.total_points = calcStatsTotal(item);
+        (isF ? followers : nonFollowers).push(item);
       }
-
-      const activeRank = RANKS.find(r => r.key === activeRankKey) || RANKS[0];
-      const rankFollowers = followers
-        .filter(p => p.total_points >= activeRank.min && p.total_points <= activeRank.max)
-        .sort((a, b) => b.total_points - a.total_points);
-
+      const r = RANKS.find(x => x.key === activeRankKey) || RANKS[0];
+      const rf = followers.filter(p => p.total_points >= r.min && p.total_points <= r.max).sort((a, b) => b.total_points - a.total_points);
       nonFollowers.sort((a, b) => b.total_points - a.total_points);
 
-      document.getElementById('followerCount').textContent = `${rankFollowers.length} खिलाड़ी`;
+      document.getElementById('followerCount').textContent = `${rf.length} खिलाड़ी`;
       document.getElementById('nonFollowerCount').textContent = `${nonFollowers.length}`;
+      document.getElementById('podiumSection').innerHTML = `<div class="podium-stage">${podiumSlot(rf[1]||null,2,'silver')}${podiumSlot(rf[0]||null,1,'gold')}${podiumSlot(rf[2]||null,3,'bronze')}</div>`;
 
-      podiumEl.innerHTML = `
-        <div class="podium-stage">
-          ${renderPodiumSlot(rankFollowers[1] || null, 2, 'silver')}
-          ${renderPodiumSlot(rankFollowers[0] || null, 1, 'gold')}
-          ${renderPodiumSlot(rankFollowers[2] || null, 3, 'bronze')}
-        </div>
-      `;
+      const rest = rf.slice(3);
+      document.getElementById('championsList').innerHTML = rf.length === 0
+        ? `<div class="glass-card p-4 text-center text-xs text-indigo-200">इस रैंक (${r.name}) में अभी कोई खिलाड़ी नहीं है।</div>`
+        : rest.length === 0
+          ? `<div class="glass-card p-3 text-center text-[11px] text-indigo-200/80">अभी इस रैंक के सभी खिलाड़ी ऊपर टॉप 3 पोडियम पर हैं।</div>`
+          : rest.map((p, i) => cardHtml(p, i + 4, true)).join('');
 
-      const rest = rankFollowers.slice(3);
-      if (rankFollowers.length === 0) {
-        cList.innerHTML = `<div class="glass-card p-5 text-center text-xs text-indigo-200">इस रैंक (${activeRank.name}) में अभी कोई खिलाड़ी नहीं है।</div>`;
-      } else if (rest.length === 0) {
-        cList.innerHTML = `<div class="glass-card p-3.5 text-center text-[11px] text-indigo-200/80">अभी इस रैंक के सभी खिलाड़ी ऊपर टॉप 3 पोडियम पर हैं।</div>`;
-      } else {
-        cList.innerHTML = rest.map((p, idx) => renderPlayerCard(p, idx + 4, true)).join('');
-      }
-
-      if (nonFollowers.length === 0) {
-        nfList.innerHTML = `<div class="glass-card p-4 text-center text-[11px] text-indigo-300">अभी दर्शक ज़ोन में कोई नहीं है।</div>`;
-      } else {
-        nfList.innerHTML = nonFollowers.map((p, idx) => renderPlayerCard(p, idx + 1, false)).join('');
-      }
+      document.getElementById('nonFollowersList').innerHTML = nonFollowers.length === 0
+        ? `<div class="glass-card p-3.5 text-center text-[11px] text-indigo-300">अभी दर्शक ज़ोन में कोई नहीं है।</div>`
+        : nonFollowers.map((p, i) => cardHtml(p, i + 1, false)).join('');
     }
 
-    function renderPlayerCard(p, pos, isFollower) {
-      const pts = p.total_points || 0;
-      const rank = getRank(pts);
-      const avatarHtml = p.avatar_url
-        ? `<img src="${p.avatar_url}" alt="" class="w-9 h-9 rounded-full object-cover border-2 border-amber-400/80 shrink-0" onerror="this.style.display='none'" />`
-        : `<div class="w-9 h-9 rounded-full bg-slate-900 border border-amber-400/35 flex items-center justify-center text-sm font-extrabold shrink-0">${isFollower ? rank.icon : '🔒'}</div>`;
-
-      const statsLine = (p.correct_answers || p.likes || p.sunday_bonuses)
-        ? `<div class="text-[10px] text-indigo-200/80 mt-0.5">✅ ${p.correct_answers} जवाब • ❤️ ${p.likes} लाइक ${p.sunday_bonuses ? `• 🕵️ ${p.sunday_bonuses} रविवार` : ''}</div>`
-        : '';
-
-      const editBtn = isAdmin
-        ? `<button onclick='openEditModal(${JSON.stringify(p).replace(/'/g, "&#39;")})' class="ml-2 px-2.5 py-1.5 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold">✏️</button>`
-        : '';
-
-      return `
-        <div class="glass-card px-3 py-2.5 flex items-center justify-between ${!isFollower ? 'opacity-85 border-indigo-400/20' : ''}">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-xs font-black text-indigo-300 w-5 text-center shrink-0">${isFollower ? '#' + pos : '🔒'}</span>
-            ${avatarHtml}
-            <div class="min-w-0">
-              <div class="font-extrabold text-sm text-white truncate">${p.username}</div>
-              ${statsLine}
-            </div>
-          </div>
-          <div class="flex items-center shrink-0">
-            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${isFollower ? 'bg-amber-400/15 border border-amber-400/40 text-amber-300' : 'bg-slate-800 text-indigo-200'}">
-              ${pts} pts
-            </span>
-            ${editBtn}
+    function cardHtml(p, pos, isF) {
+      const av = p.avatar_url
+        ? `<img src="${p.avatar_url}" class="w-9 h-9 rounded-full object-cover border-2 border-amber-400/80 shrink-0" onerror="this.style.display='none'"/>`
+        : `<div class="w-9 h-9 rounded-full bg-slate-900 border border-amber-400/35 flex items-center justify-center text-sm shrink-0">${isF ? getRank(p.total_points).icon : '🔒'}</div>`;
+      const ed = isAdmin ? `<button onclick='openEditModal(${JSON.stringify(p).replace(/'/g,"&#39;")})' class="ml-2 px-2 py-1 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold">✏️</button>` : '';
+      return `<div class="glass-card px-3 py-2.5 flex items-center justify-between ${!isF ? 'opacity-85' : ''}">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-xs font-black text-indigo-300 w-5 text-center shrink-0">${isF ? pos : '🔒'}</span>
+          ${av}
+          <div class="min-w-0">
+            <div class="font-extrabold text-sm text-white truncate">${p.username}</div>
+            <div class="text-[10px] text-indigo-200/80">✅ ${p.correct_answers} जवाब • ❤️ ${p.likes} लाइक</div>
           </div>
         </div>
-      `;
+        <div class="flex items-center shrink-0">
+          <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${isF ? 'bg-amber-400/20 border border-amber-400/45 text-amber-300' : 'bg-slate-800 text-indigo-200'}">${p.total_points} पॉइंट्स</span>
+          ${ed}
+        </div>
+      </div>`;
     }
 
-    window.stepVal = function(id, delta) {
-      const el = document.getElementById(id);
-      el.value = Math.max(0, (parseInt(el.value || 0, 10) + delta));
-      updateCalcPreview();
-    };
-
-    function updateCalcPreview() {
-      const s = {
-        correct_answers: document.getElementById('eAnsF').value,
-        likes: document.getElementById('eLikes').value,
-        sunday_bonuses: document.getElementById('eSunday').value,
-        other_adjustment: document.getElementById('eExtra').value,
-        is_following: document.getElementById('eIsFollowing').checked,
-        unfollow_penalty: document.getElementById('eUnfollowed').checked,
-      };
-      const total = calcStatsTotal(s);
-      const r = getRank(total);
-      document.getElementById('eCalcTotal').textContent = total;
-      document.getElementById('eCalcRank').textContent = `${r.icon} ${r.name}`;
+    window.stepVal = (id, d) => { const el = document.getElementById(id); el.value = Math.max(0, (+el.value||0) + d); updateCalc(); };
+    function updateCalc() {
+      const s = { correct_answers: eAnsF.value, likes: eLikes.value, sunday_bonuses: eSunday.value, other_adjustment: eExtra.value, is_following: eIsFollowing.checked, unfollow_penalty: eUnfollowed.checked };
+      const t = calcStatsTotal(s), rk = getRank(t);
+      eCalcTotal.textContent = t; eCalcRank.textContent = `${rk.icon} ${rk.name}`;
     }
-
-    ['eAnsF', 'eLikes', 'eSunday', 'eExtra', 'eIsFollowing', 'eUnfollowed'].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateCalcPreview);
-      document.getElementById(id).addEventListener('change', updateCalcPreview);
+    ['eAnsF','eLikes','eSunday','eExtra','eIsFollowing','eUnfollowed'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateCalc);
+      document.getElementById(id).addEventListener('change', updateCalc);
     });
-
-    window.openEditModal = function(p) {
+    window.openEditModal = p => {
       editingId = p ? p.id : null;
-      document.getElementById('modalTitle').textContent = p ? '✏️ खिलाड़ी एडिट करें' : '➕ नया खिलाड़ी जोड़ें';
-      document.getElementById('eUsername').value = p ? p.username : '';
-      document.getElementById('eAvatar').value = p ? (p.avatar_url || '') : '';
-      document.getElementById('eIsFollowing').checked = p ? !!p.is_following : true;
-      document.getElementById('eUnfollowed').checked = p ? !!p.unfollow_penalty : false;
-      document.getElementById('eAnsF').value = p ? (p.correct_answers || 0) : 0;
-      document.getElementById('eLikes').value = p ? (p.likes || 0) : 0;
-      document.getElementById('eSunday').value = p ? (p.sunday_bonuses || 0) : 0;
-      document.getElementById('eExtra').value = p ? (p.other_adjustment || 0) : 0;
-      document.getElementById('deleteBtn').classList.toggle('hidden', !p);
-      updateCalcPreview();
-      document.getElementById('editModal').classList.remove('hidden');
-      document.getElementById('editModal').classList.add('flex');
+      modalTitle.textContent = p ? '✏️ खिलाड़ी एडिट करें' : '➕ नया खिलाड़ी जोड़ें';
+      eUsername.value = p ? p.username : ''; eAvatar.value = p ? (p.avatar_url||'') : '';
+      eIsFollowing.checked = p ? !!p.is_following : true; eUnfollowed.checked = p ? !!p.unfollow_penalty : false;
+      eAnsF.value = p ? p.correct_answers : 0; eLikes.value = p ? p.likes : 0; eSunday.value = p ? p.sunday_bonuses : 0; eExtra.value = p ? p.other_adjustment : 0;
+      deleteBtn.classList.toggle('hidden', !p); updateCalc();
+      editModal.classList.remove('hidden'); editModal.classList.add('flex');
     };
-
-    function closeEditModal() {
-      document.getElementById('editModal').classList.add('hidden');
-      document.getElementById('editModal').classList.remove('flex');
-    }
-
-    document.getElementById('editCloseBtn').onclick = closeEditModal;
-    document.getElementById('addPlayerBtn').onclick = () => openEditModal(null);
-
-    document.getElementById('savePlayerBtn').onclick = async () => {
-      let username = document.getElementById('eUsername').value.trim();
-      if (!username) return showToast('Username डालें!', true);
-      if (!username.startsWith('@')) username = '@' + username;
-
-      const avatar_url = document.getElementById('eAvatar').value.trim();
-      const is_following = document.getElementById('eIsFollowing').checked;
-      const unfollowed = document.getElementById('eUnfollowed').checked;
-      const follower_status = unfollowed ? 'unfollowed' : (is_following ? 'follower' : 'non_follower');
-
-      const payload = {
-        username,
-        follower_status,
-        correct_answers: parseInt(document.getElementById('eAnsF').value || 0, 10),
-        likes: parseInt(document.getElementById('eLikes').value || 0, 10),
-        sunday_bonuses: parseInt(document.getElementById('eSunday').value || 0, 10),
-        other_adjustment: parseInt(document.getElementById('eExtra').value || 0, 10),
-      };
-
-      setLocalMeta(username, { avatar_url });
-
+    editCloseBtn.onclick = () => { editModal.classList.add('hidden'); editModal.classList.remove('flex'); };
+    addPlayerBtn.onclick = () => openEditModal(null);
+    savePlayerBtn.onclick = async () => {
+      let u = eUsername.value.trim(); if (!u) return showToast('Username डालें!', true);
+      if (!u.startsWith('@')) u = '@' + u;
+      setLocalMeta(u, { avatar_url: eAvatar.value.trim() });
+      const payload = { username: u, follower_status: eUnfollowed.checked ? 'unfollowed' : (eIsFollowing.checked ? 'follower' : 'non_follower'), correct_answers: +eAnsF.value||0, likes: +eLikes.value||0, sunday_bonuses: +eSunday.value||0, other_adjustment: +eExtra.value||0 };
       try {
-        if (editingId) {
-          const { error } = await sb.from(PLAYERS_TABLE).update(payload).eq('id', editingId);
-          if (error) throw error;
-          showToast('अपडेट सेव हो गया! ✅');
-        } else {
-          const { error } = await sb.from(PLAYERS_TABLE).insert([payload]);
-          if (error) throw error;
-          showToast('नया खिलाड़ी जुड़ गया! 🎉');
-        }
-        closeEditModal();
-        loadLeaderboard();
-      } catch (err) {
-        showToast('Error: ' + err.message, true);
-      }
+        const res = editingId ? await sb.from(PLAYERS_TABLE).update(payload).eq('id', editingId) : await sb.from(PLAYERS_TABLE).insert([payload]);
+        if (res.error) throw res.error;
+        showToast('सेव हो गया! ✅'); editCloseBtn.click(); loadLeaderboard();
+      } catch (e) { showToast('Error: ' + e.message, true); }
     };
+    deleteBtn.onclick = async () => {
+      if (!editingId || !confirm('हटाना चाहते हो?')) return;
+      const { error } = await sb.from(PLAYERS_TABLE).delete().eq('id', editingId);
+      if (error) return showToast(error.message, true);
+      showToast('हटा दिया गया'); editCloseBtn.click(); loadLeaderboard();
+    };
+    refreshBtn.onclick = () => { loadLeaderboard(); showToast('रिफ्रेश हो गया!'); };
+    rulesToggleBtn.onclick = () => rulesPanel.classList.toggle('hidden');
+    adminBtn.onclick = () => { if (isAdmin) return showToast('एडमिन चालू है'); pinModal.classList.remove('hidden'); pinModal.classList.add('flex'); };
+    pinCancelBtn.onclick = () => { pinModal.classList.add('hidden'); pinModal.classList.remove('flex'); };
+    pinSubmitBtn.onclick = () => {
+      if (pinInput.value === ADMIN_PIN) { isAdmin = true; pinCancelBtn.click(); adminBar.classList.remove('hidden'); pinInput.value = ''; renderView(); showToast('एडमिन चालू! ✅'); }
+      else showToast('गलत PIN!', true);
+    };
+    logoutBtn.onclick = () => { isAdmin = false; adminBar.classList.add('hidden'); renderView(); showToast('लॉगआउट'); };
 
-    document.getElementById('deleteBtn').onclick = async () => {
-      if (!editingId) return;
-      if (!confirm('इस खिलाड़ी को हटाना चाहते हो?')) return;
-      try {
-        const { error } = await sb.from(PLAYERS_TABLE).delete().eq('id', editingId);
-        if (error) throw error;
-        showToast('खिलाड़ी हटा दिया गया');
-        closeEditModal();
-        loadLeaderboard();
-      } catch (err) {
-        showToast('Error: ' + err.message, true);
-      }
-    };
-
-    document.getElementById('refreshBtn').onclick = () => {
-      loadLeaderboard();
-      showToast('रिफ्रेश हो गया!');
-    };
-    document.getElementById('rulesToggleBtn').onclick = () => {
-      document.getElementById('rulesPanel').classList.toggle('hidden');
-    };
-    document.getElementById('adminBtn').onclick = () => {
-      if (isAdmin) return showToast('एडमिन मोड पहले से चालू है');
-      document.getElementById('pinModal').classList.remove('hidden');
-      document.getElementById('pinModal').classList.add('flex');
-    };
-    document.getElementById('pinCancelBtn').onclick = () => {
-      document.getElementById('pinModal').classList.add('hidden');
-      document.getElementById('pinModal').classList.remove('flex');
-    };
-    document.getElementById('pinSubmitBtn').onclick = () => {
-      if (document.getElementById('pinInput').value === ADMIN_PIN) {
-        isAdmin = true;
-        document.getElementById('pinModal').classList.add('hidden');
-        document.getElementById('pinModal').classList.remove('flex');
-        document.getElementById('adminBar').classList.remove('hidden');
-        document.getElementById('pinInput').value = '';
-        renderView();
-        showToast('एडमिन मोड चालू हो गया! ✅');
-      } else {
-        showToast('गलत PIN!', true);
-      }
-    };
-    document.getElementById('logoutBtn').onclick = () => {
-      isAdmin = false;
-      document.getElementById('adminBar').classList.add('hidden');
-      renderView();
-      showToast('लॉगआउट हो गया');
-    };
-
-    renderRanks();
-    loadLeaderboard();
+    renderRanks(); loadLeaderboard();
   </script>
 </body>
 </html>
