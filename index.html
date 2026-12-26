@@ -205,7 +205,6 @@
   </div>
 
   <script>
-    // ====== SUPABASE CONFIG ======
     const SUPABASE_URL = 'https://tognqiwkmctgabqmyqhx.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_Iy2-xyexUqT-VrwBw7udkg_6hT_cJvX';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -237,7 +236,7 @@
       const listEl = document.getElementById('leaderboardList');
       try {
         const { data, error } = await sb
-          .from('mind_mela_leaderboard')
+          .from('mind_mela_players')
           .select('*')
           .order('points', { ascending: false });
 
@@ -246,7 +245,7 @@
         renderLeaderboard();
       } catch (err) {
         console.error(err);
-        listEl.innerHTML = `<div class="mela-card p-4 text-center text-xs text-rose-300">डेटा लोड नहीं हो सका। Supabase RLS चेक करें।</div>`;
+        listEl.innerHTML = `<div class="mela-card p-4 text-center text-xs text-rose-300">Error: ${err.message || err}</div>`;
       }
     }
 
@@ -303,7 +302,6 @@
       `).join('');
     }
 
-    // Tabs
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -313,7 +311,6 @@
       });
     });
 
-    // Search
     document.getElementById('searchInput').addEventListener('input', (e) => {
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !e.target.value);
       renderLeaderboard();
@@ -324,26 +321,30 @@
       renderLeaderboard();
     });
 
-    // Admin PIN
     document.getElementById('adminToggleBtn').addEventListener('click', () => {
       if (isAdmin) return;
       document.getElementById('pinModal').classList.remove('hidden');
       document.getElementById('pinInput').value = '';
       document.getElementById('pinError').classList.add('hidden');
     });
-    document.getElementById('pinCancelBtn').addEventListener('click', () => document.getElementById('pinModal').classList.add('hidden'));
+
+    document.getElementById('pinCancelBtn').addEventListener('click', () => {
+      document.getElementById('pinModal').classList.add('hidden');
+    });
+
     document.getElementById('pinSubmitBtn').addEventListener('click', () => {
       if (document.getElementById('pinInput').value === ADMIN_PIN) {
         isAdmin = true;
         document.getElementById('pinModal').classList.add('hidden');
         document.getElementById('adminControls').classList.remove('hidden');
         document.getElementById('adminLockIcon').textContent = '🔓';
-        document.getElementById('adminLockText').textContent = 'एडमिन खुला है';
+        document.getElementById('adminLockText').textContent = 'एडमिन अनलॉक';
         showToast('एडमिन पैनल खुल गया!');
       } else {
         document.getElementById('pinError').classList.remove('hidden');
       }
     });
+
     document.getElementById('lockNowBtn').addEventListener('click', () => {
       isAdmin = false;
       document.getElementById('adminControls').classList.add('hidden');
@@ -352,31 +353,33 @@
       showToast('लॉक हो गया');
     });
 
-    // Add Player
-    document.getElementById('openAddModalBtn').addEventListener('click', () => document.getElementById('addModal').classList.remove('hidden'));
-    document.getElementById('addCancelBtn').addEventListener('click', () => document.getElementById('addModal').classList.add('hidden'));
+    document.getElementById('openAddModalBtn').addEventListener('click', () => {
+      document.getElementById('addModal').classList.remove('hidden');
+    });
+    document.getElementById('addCancelBtn').addEventListener('click', () => {
+      document.getElementById('addModal').classList.add('hidden');
+    });
+    document.getElementById('refreshBtn').addEventListener('click', loadLeaderboard);
+
     document.getElementById('addSaveBtn').addEventListener('click', async () => {
       const username = document.getElementById('newUsername').value.trim();
-      const points = parseInt(document.getElementById('newPoints').value || '0', 10);
-      if (!username) return showToast('नाम लिखो भाई!');
-      const { error } = await sb.from('mind_mela_players').insert([{ username, points }]);
-      if (error) {
-        showToast('सेव नहीं हुआ: ' + error.message);
-      } else {
+      const points = parseInt(document.getElementById('newPoints').value, 10) || 0;
+      if (!username) return showToast('पहले @username लिखें');
+      try {
+        const { error } = await sb.from('mind_mela_players').insert([{ username, points }]);
+        if (error) throw error;
         document.getElementById('addModal').classList.add('hidden');
         document.getElementById('newUsername').value = '';
-        showToast('नया खिलाड़ी जुड़ गया!');
+        document.getElementById('newPoints').value = '0';
+        showToast('खिलाड़ी जुड़ गया!');
         loadLeaderboard();
+      } catch (err) {
+        showToast('Error: ' + (err.message || err));
       }
     });
 
-    document.getElementById('refreshBtn').addEventListener('click', loadLeaderboard);
-
-    // Init
     renderRanks();
     loadLeaderboard();
   </script>
 </body>
 </html>
-
-
