@@ -236,9 +236,9 @@
       const listEl = document.getElementById('leaderboardList');
       try {
         const { data, error } = await sb
-          .from('mind_mela_players')
+          .from('mind_mela_leaderboard')
           .select('*')
-          .order('points', { ascending: false });
+          .order('total_points', { ascending: false });
 
         if (error) throw error;
         players = data || [];
@@ -254,19 +254,19 @@
       const filtered = players.filter(p => (p.username || p.name || '').toLowerCase().includes(q));
 
       document.getElementById('kpiTotal').textContent = players.length;
-      document.getElementById('kpiActive').textContent = players.filter(p => p.is_following !== false).length;
+      document.getElementById('kpiActive').textContent = players.filter(p => p.follower_status !== 'unfollowed').length;
       document.getElementById('kpiChampion').textContent = players[0] ? (players[0].username || players[0].name || '—') : '—';
-      document.getElementById('kpiHigh').textContent = players[0] ? (players[0].points || 0) : 0;
+      document.getElementById('kpiHigh').textContent = players[0] ? (players[0].total_points || 0) : 0;
 
       const listEl = document.getElementById('leaderboardList');
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="mela-card p-6 text-center text-xs text-purple-200">कोई खिलाड़ी नहीं मिला।</div>`;
+        listEl.innerHTML = `<div class="mela-card p-6 text-center text-xs text-purple-200">अभी कोई खिलाड़ी नहीं है। एडमिन लॉगिन करके नया खिलाड़ी जोड़ें!</div>`;
         return;
       }
 
       listEl.innerHTML = filtered.map((p, idx) => {
         const name = p.username || p.name || 'Player';
-        const pts = p.points || 0;
+        const pts = p.total_points || 0;
         const r = getRank(pts);
         const pos = idx + 1;
         return `
@@ -366,7 +366,7 @@
       const points = parseInt(document.getElementById('newPoints').value, 10) || 0;
       if (!username) return showToast('पहले @username लिखें');
       try {
-        const { error } = await sb.from('mind_mela_players').insert([{ username, points }]);
+        const { error } = await sb.from('mind_mela_players').insert([{ username, other_adjustment: points }]);
         if (error) throw error;
         document.getElementById('addModal').classList.add('hidden');
         document.getElementById('newUsername').value = '';
