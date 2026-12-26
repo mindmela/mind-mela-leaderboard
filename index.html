@@ -186,20 +186,11 @@
         <!-- Counters -->
         <div class="space-y-2 bg-purple-950/50 p-3 rounded-xl border border-purple-400/20">
           <div class="flex items-center justify-between">
-            <span>✅ सही जवाब (फ़ॉलोअर) <b class="text-green-400">+10</b></span>
+            <span>✅ सही जवाब <b class="text-green-400">(+10 / +5)</b></span>
             <div class="flex items-center gap-2">
               <button type="button" onclick="stepVal('eAnsF', -1)" class="w-7 h-7 rounded-lg bg-purple-800 font-bold">-</button>
               <input id="eAnsF" type="number" value="0" min="0" class="w-12 text-center py-1 rounded-lg bg-purple-900 border border-purple-400/30 font-bold" />
               <button type="button" onclick="stepVal('eAnsF', 1)" class="w-7 h-7 rounded-lg bg-amber-500 text-purple-950 font-bold">+</button>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between">
-            <span>🔒 सही जवाब (बिना फ़ॉलो) <b class="text-amber-300">+5</b></span>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="stepVal('eAnsNF', -1)" class="w-7 h-7 rounded-lg bg-purple-800 font-bold">-</button>
-              <input id="eAnsNF" type="number" value="0" min="0" class="w-12 text-center py-1 rounded-lg bg-purple-900 border border-purple-400/30 font-bold" />
-              <button type="button" onclick="stepVal('eAnsNF', 1)" class="w-7 h-7 rounded-lg bg-amber-500 text-purple-950 font-bold">+</button>
             </div>
           </div>
 
@@ -222,7 +213,7 @@
           </div>
 
           <div class="flex items-center justify-between pt-1 border-t border-purple-400/20">
-            <span>⭐ एक्स्ट्रा / कमबैक बोनस (+/-)</span>
+            <span>⭐ एक्स्ट्रा / एडजस्टमेंट (+/-)</span>
             <input id="eExtra" type="number" value="0" class="w-16 text-center py-1 rounded-lg bg-purple-900 border border-amber-400/40 font-bold text-amber-300" />
           </div>
         </div>
@@ -230,7 +221,7 @@
         <!-- Live Auto Calculation Preview -->
         <div class="bg-amber-400/15 border border-amber-400/40 rounded-xl p-2.5 flex items-center justify-between">
           <div>
-            <div class="text-[11px] text-amber-200">ऑटो टोटल पॉइंट्स</div>
+            <div class="text-[11px] text-amber-200">अनुमानित कुल पॉइंट्स</div>
             <div id="eCalcRank" class="text-xs font-bold text-purple-100">मेला मेहमान</div>
           </div>
           <div id="eCalcTotal" class="text-2xl font-extrabold text-amber-300">0</div>
@@ -251,7 +242,10 @@
     const SUPABASE_URL = 'https://tognqiwkmctgabqmyqhx.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_Iy2-xyexUqT-VrwBw7udkg_6hT_cJvX';
     const ADMIN_PIN = '@INDIAN';
-    const TABLE_NAME = 'mind_mela_leaderboard';
+
+    // Asli table for Save/Edit/Delete, View for Read
+    const PLAYERS_TABLE = 'mind_mela_players';
+    const LEADERBOARD_VIEW = 'mind_mela_leaderboard';
 
     // Ranks (Monthly System)
     const RANKS = [
@@ -273,7 +267,7 @@
       t.textContent = msg;
       t.style.background = isErr ? '#ef4444' : '#10b981';
       t.style.display = 'block';
-      setTimeout(() => (t.style.display = 'none'), 2600);
+      setTimeout(() => (t.style.display = 'none'), 3000);
     }
 
     function getRank(points) {
@@ -285,14 +279,14 @@
     }
 
     function calcStatsTotal(s) {
-      const ansF = parseInt(s.ans_follower || 0, 10);
-      const ansNF = parseInt(s.ans_nonfollower || 0, 10);
+      const ans = parseInt(s.correct_answers || 0, 10);
       const likes = parseInt(s.likes || 0, 10);
-      const sunday = parseInt(s.sunday_bonus || 0, 10);
-      const extra = parseInt(s.extra_points || 0, 10);
+      const sunday = parseInt(s.sunday_bonuses || 0, 10);
+      const extra = parseInt(s.other_adjustment || 0, 10);
       const followBonus = s.is_following ? 5 : 0;
+      const ansVal = s.is_following ? 10 : 5;
       const unfollowPenalty = s.unfollow_penalty ? -15 : 0;
-      return (ansF * 10) + (ansNF * 5) + (likes * 2) + (sunday * 20) + followBonus + unfollowPenalty + extra;
+      return (ans * ansVal) + (likes * 2) + (sunday * 20) + followBonus + unfollowPenalty + extra;
     }
 
     function getLocalMeta(username) {
@@ -326,9 +320,8 @@
       const nfList = document.getElementById('nonFollowersList');
       try {
         const { data, error } = await sb
-          .from(TABLE_NAME)
-          .select('*')
-          .order('total_points', { ascending: false });
+          .from(PLAYERS_TABLE)
+          .select('*');
 
         if (error) throw error;
         allPlayers = data || [];
@@ -337,25 +330,30 @@
         const nonFollowers = [];
 
         for (const p of allPlayers) {
-          const uname = p.username || p.name || 'Player';
+          const uname = p.username || 'Player';
           const meta = getLocalMeta(uname);
-          const isFollowing = p.is_following !== undefined ? p.is_following : (meta ? meta.is_following : true);
-          const unfollowPenalty = p.unfollow_penalty !== undefined ? p.unfollow_penalty : (meta ? meta.unfollow_penalty : false);
+          const isFollowing = p.follower_status ? (p.follower_status !== 'unfollowed' && p.follower_status !== 'non_follower') : true;
+          const unfollowPenalty = p.follower_status === 'unfollowed';
+
           const enriched = {
             ...p,
             username: uname,
-            avatar_url: p.avatar_url || meta?.avatar_url || '',
+            avatar_url: meta?.avatar_url || '',
             is_following: isFollowing,
             unfollow_penalty: unfollowPenalty,
-            ans_follower: p.ans_follower ?? meta?.ans_follower ?? 0,
-            ans_nonfollower: p.ans_nonfollower ?? meta?.ans_nonfollower ?? 0,
-            likes: p.likes ?? meta?.likes ?? 0,
-            sunday_bonus: p.sunday_bonus ?? meta?.sunday_bonus ?? 0,
-            extra_points: p.extra_points ?? meta?.extra_points ?? 0,
+            correct_answers: p.correct_answers || 0,
+            likes: p.likes || 0,
+            sunday_bonuses: p.sunday_bonuses || 0,
+            other_adjustment: p.other_adjustment || 0,
           };
+          enriched.total_points = calcStatsTotal(enriched);
+
           if (enriched.is_following) followers.push(enriched);
           else nonFollowers.push(enriched);
         }
+
+        followers.sort((a, b) => b.total_points - a.total_points);
+        nonFollowers.sort((a, b) => b.total_points - a.total_points);
 
         document.getElementById('followerCount').textContent = `${followers.length} खिलाड़ी`;
         document.getElementById('nonFollowerCount').textContent = `${nonFollowers.length}`;
@@ -393,8 +391,8 @@
           ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold">${rank.icon} ${rank.name}</span>`
           : `<span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-700/70 text-purple-200 font-bold">🔒 फ़ॉलो करो</span>`;
 
-      const statsLine = (p.ans_follower || p.ans_nonfollower || p.likes || p.sunday_bonus)
-        ? `<div class="text-[10px] text-purple-200/80 mt-0.5">✅ ${p.ans_follower + p.ans_nonfollower} जवाब • ❤️ ${p.likes} लाइक ${p.sunday_bonus ? `• 🕵️ ${p.sunday_bonus} रविवार` : ''}</div>`
+      const statsLine = (p.correct_answers || p.likes || p.sunday_bonuses)
+        ? `<div class="text-[10px] text-purple-200/80 mt-0.5">✅ ${p.correct_answers} जवाब • ❤️ ${p.likes} लाइक ${p.sunday_bonuses ? `• 🕵️ ${p.sunday_bonuses} रविवार` : ''}</div>`
         : '';
 
       const editBtn = isAdmin
@@ -436,17 +434,16 @@
       const total = calcStatsTotal({
         is_following: document.getElementById('eIsFollowing').checked,
         unfollow_penalty: document.getElementById('eUnfollowed').checked,
-        ans_follower: document.getElementById('eAnsF').value,
-        ans_nonfollower: document.getElementById('eAnsNF').value,
+        correct_answers: document.getElementById('eAnsF').value,
         likes: document.getElementById('eLikes').value,
-        sunday_bonus: document.getElementById('eSunday').value,
-        extra_points: document.getElementById('eExtra').value,
+        sunday_bonuses: document.getElementById('eSunday').value,
+        other_adjustment: document.getElementById('eExtra').value,
       });
       document.getElementById('eCalcTotal').textContent = total;
       document.getElementById('eCalcRank').textContent = `${getRank(total).icon} ${getRank(total).name}`;
     }
 
-    ['eIsFollowing', 'eUnfollowed', 'eAnsF', 'eAnsNF', 'eLikes', 'eSunday', 'eExtra'].forEach(id => {
+    ['eIsFollowing', 'eUnfollowed', 'eAnsF', 'eLikes', 'eSunday', 'eExtra'].forEach(id => {
       document.getElementById(id).addEventListener('input', updatePreview);
       document.getElementById(id).addEventListener('change', updatePreview);
     });
@@ -459,7 +456,6 @@
       document.getElementById('eIsFollowing').checked = true;
       document.getElementById('eUnfollowed').checked = false;
       document.getElementById('eAnsF').value = 0;
-      document.getElementById('eAnsNF').value = 0;
       document.getElementById('eLikes').value = 0;
       document.getElementById('eSunday').value = 0;
       document.getElementById('eExtra').value = 0;
@@ -476,11 +472,10 @@
       document.getElementById('eAvatar').value = p.avatar_url || '';
       document.getElementById('eIsFollowing').checked = !!p.is_following;
       document.getElementById('eUnfollowed').checked = !!p.unfollow_penalty;
-      document.getElementById('eAnsF').value = p.ans_follower || 0;
-      document.getElementById('eAnsNF').value = p.ans_nonfollower || 0;
+      document.getElementById('eAnsF').value = p.correct_answers || 0;
       document.getElementById('eLikes').value = p.likes || 0;
-      document.getElementById('eSunday').value = p.sunday_bonus || 0;
-      document.getElementById('eExtra').value = p.extra_points || 0;
+      document.getElementById('eSunday').value = p.sunday_bonuses || 0;
+      document.getElementById('eExtra').value = p.other_adjustment || 0;
       document.getElementById('deleteBtn').classList.remove('hidden');
       updatePreview();
       document.getElementById('editModal').classList.remove('hidden');
@@ -493,36 +488,29 @@
       if (!username) return showToast('पहले @username डालें!', true);
       if (!username.startsWith('@')) username = '@' + username;
 
-      const meta = {
-        avatar_url: document.getElementById('eAvatar').value.trim(),
-        is_following: document.getElementById('eIsFollowing').checked,
-        unfollow_penalty: document.getElementById('eUnfollowed').checked,
-        ans_follower: parseInt(document.getElementById('eAnsF').value || '0', 10),
-        ans_nonfollower: parseInt(document.getElementById('eAnsNF').value || '0', 10),
+      const isFollowing = document.getElementById('eIsFollowing').checked;
+      const unfollowed = document.getElementById('eUnfollowed').checked;
+
+      const payload = {
+        username,
+        follower_status: unfollowed ? 'unfollowed' : (isFollowing ? 'following' : 'non_follower'),
+        follow_bonus_applied: isFollowing,
+        correct_answers: parseInt(document.getElementById('eAnsF').value || '0', 10),
         likes: parseInt(document.getElementById('eLikes').value || '0', 10),
-        sunday_bonus: parseInt(document.getElementById('eSunday').value || '0', 10),
-        extra_points: parseInt(document.getElementById('eExtra').value || '0', 10),
+        sunday_bonuses: parseInt(document.getElementById('eSunday').value || '0', 10),
+        other_adjustment: parseInt(document.getElementById('eExtra').value || '0', 10),
       };
-      const total_points = calcStatsTotal(meta);
-      setLocalMeta(username, meta);
+
+      setLocalMeta(username, { avatar_url: document.getElementById('eAvatar').value.trim() });
 
       try {
-        const fullPayload = { username, total_points, ...meta };
-        const basicPayload = { username, total_points };
-
         if (editingId) {
-          let { error } = await sb.from(TABLE_NAME).update(fullPayload).eq('id', editingId);
-          if (error) {
-            const res = await sb.from(TABLE_NAME).update(basicPayload).eq('id', editingId);
-            if (res.error) throw res.error;
-          }
+          const { error } = await sb.from(PLAYERS_TABLE).update(payload).eq('id', editingId);
+          if (error) throw error;
           showToast('खिलाड़ी अपडेट हो गया!');
         } else {
-          let { error } = await sb.from(TABLE_NAME).insert([fullPayload]);
-          if (error) {
-            const res = await sb.from(TABLE_NAME).insert([basicPayload]);
-            if (res.error) throw res.error;
-          }
+          const { error } = await sb.from(PLAYERS_TABLE).insert([payload]);
+          if (error) throw error;
           showToast('नया खिलाड़ी जुड़ गया!');
         }
         document.getElementById('editModal').classList.add('hidden');
@@ -537,7 +525,7 @@
       if (!editingId) return;
       if (!confirm('क्या इस खिलाड़ी को हटाना चाहते हैं?')) return;
       try {
-        const { error } = await sb.from(TABLE_NAME).delete().eq('id', editingId);
+        const { error } = await sb.from(PLAYERS_TABLE).delete().eq('id', editingId);
         if (error) throw error;
         showToast('खिलाड़ी हट गया!');
         document.getElementById('editModal').classList.add('hidden');
