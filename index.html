@@ -14,55 +14,20 @@
     body {
       margin: 0;
       font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(ellipse at 50% 0%, #3b1d7a 0%, #160e38 42%, #060816 100%);
+      background: radial-gradient(ellipse at 50% 0%, #2a1460 0%, #120b2e 45%, #060816 100%);
       color: #f8fafc;
       min-height: 100vh;
       overflow-x: hidden;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(1.8px 1.8px at 14% 10%, #fff 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 84% 12%, #fef08a 50%, transparent 100%),
-        radial-gradient(1.2px 1.2px at 32% 28%, #fff 50%, transparent 100%),
-        radial-gradient(1.8px 1.8px at 74% 38%, #fde047 50%, transparent 100%),
-        radial-gradient(1.2px 1.2px at 12% 64%, #fff 50%, transparent 100%),
-        radial-gradient(1.6px 1.6px at 88% 60%, #fde047 50%, transparent 100%),
-        radial-gradient(1px 1px at 50% 78%, #fff 50%, transparent 100%);
-      opacity: 0.78;
-      z-index: 0;
     }
     .app-shell {
       position: relative;
       z-index: 1;
       max-width: 480px;
       margin: 0 auto;
-      padding: 20px 12px 48px;
+      padding: 16px 12px 48px;
     }
-    /* Fairy Lights Arc */
-    .fairy-lights {
-      display: flex;
-      justify-content: space-between;
-      padding: 0 4px;
-      margin-bottom: -16px;
-      pointer-events: none;
-    }
-    .bulb {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #fef08a;
-      box-shadow: 0 0 12px 4px rgba(250, 204, 21, 0.9);
-    }
-    .bulb:nth-child(2n) { margin-top: 10px; }
-    .bulb:nth-child(3n) { margin-top: 16px; opacity: 0.85; }
-
     .glass-card {
-      background: linear-gradient(180deg, rgba(24, 28, 60, 0.82) 0%, rgba(12, 15, 36, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(24, 28, 60, 0.85) 0%, rgba(12, 15, 36, 0.92) 100%);
       border: 1px solid rgba(245, 196, 81, 0.28);
       backdrop-filter: blur(12px);
       border-radius: 16px;
@@ -95,76 +60,60 @@
       box-shadow: 0 0 20px rgba(250, 204, 21, 0.55);
     }
 
-    /* Podium Stage */
-    .podium-stage {
+    /* 3D Image Podium Stage */
+    .podium-image-wrap {
       position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1.24fr 1fr;
-      align-items: end;
-      gap: 6px;
-      padding: 22px 2px 6px;
-      margin-bottom: 16px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      background: #0d0a24;
     }
-    .podium-stage::before {
-      content: "";
+    .podium-bg-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .slot {
       position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 50% 35%, rgba(250, 204, 21, 0.3) 0%, transparent 62%),
-        radial-gradient(ellipse at 18% 48%, rgba(226, 232, 240, 0.16) 0%, transparent 45%),
-        radial-gradient(ellipse at 82% 50%, rgba(217, 119, 6, 0.18) 0%, transparent 45%);
-      pointer-events: none;
-    }
-    .podium-col {
+      transform: translate(-50%, -50%);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      position: relative;
-      z-index: 1;
+      z-index: 2;
     }
-    .charkha-ring {
-      border-radius: 999px;
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .charkha-ring.gold {
-      background: conic-gradient(#facc15, #fb923c, #f472b6, #a78bfa, #38bdf8, #4ade80, #facc15);
-      box-shadow: 0 0 28px rgba(250, 204, 21, 0.72), 0 0 8px #fef08a;
-    }
-    .charkha-ring.silver {
-      background: conic-gradient(#f8fafc, #94a3b8, #38bdf8, #f8fafc, #94a3b8, #f8fafc);
-      box-shadow: 0 0 18px rgba(203, 213, 225, 0.55);
-    }
-    .charkha-ring.bronze {
-      background: conic-gradient(#fed7aa, #c2410c, #fbbf24, #9a3412, #fed7aa);
-      box-shadow: 0 0 18px rgba(217, 119, 6, 0.5);
-    }
-    .charkha-inner {
-      width: 100%;
-      height: 100%;
+    /* Positions matched directly to the 3 rings in 1798306733221.png */
+    .slot-1 { left: 50%; top: 43.2%; width: 30%; }
+    .slot-2 { left: 20.5%; top: 47.4%; width: 25%; }
+    .slot-3 { left: 80%; top: 50%; width: 25%; }
+
+    .avatar-circle {
       border-radius: 999px;
       overflow: hidden;
       background: #141736;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.65);
     }
+    .slot-1 .avatar-circle { width: 74px; height: 74px; border: 2px solid rgba(254, 240, 138, 0.9); }
+    .slot-2 .avatar-circle { width: 58px; height: 58px; border: 2px solid rgba(226, 232, 240, 0.9); }
+    .slot-3 .avatar-circle { width: 58px; height: 58px; border: 2px solid rgba(253, 186, 116, 0.9); }
 
-    /* Nameplate Ribbon Banner */
     .ribbon {
-      margin-top: -9px;
-      padding: 2px 8px;
+      margin-top: 6px;
+      padding: 2px 7px;
       border-radius: 6px;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      max-width: 100%;
+      max-width: 115px;
       word-break: break-all;
       line-height: 1.15;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.65);
-      z-index: 2;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.8);
     }
     .ribbon-gold {
       background: linear-gradient(135deg, #fef08a 0%, #f59e0b 65%, #b45309 100%);
@@ -181,56 +130,17 @@
       color: #fff;
       border: 1px solid #fdba74;
     }
-
-    /* 3D Glossy Marble & Metal Pedestals */
-    .pedestal {
-      width: 100%;
-      border-radius: 6px 6px 3px 3px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #2d3354 0%, #14182e 48%, #070914 100%);
-      box-shadow:
-        inset 0 2px 0 rgba(255,255,255,0.32),
-        inset 0 -8px 18px rgba(0,0,0,0.75),
-        0 14px 28px rgba(0,0,0,0.85);
-    }
-    .pedestal::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 6%;
-      right: 6%;
-      height: 5px;
+    .pts-tag {
+      margin-top: 2px;
+      padding: 1px 6px;
       border-radius: 999px;
-      filter: blur(2px);
-      opacity: 0.9;
+      background: rgba(6, 8, 22, 0.88);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      font-size: 9px;
+      font-weight: 800;
+      color: #fde047;
+      white-space: nowrap;
     }
-    .pedestal-gold {
-      height: 86px;
-      border-top: 4px solid #fde047;
-      border-left: 1px solid rgba(250, 204, 21, 0.65);
-      border-right: 1px solid rgba(250, 204, 21, 0.65);
-      border-bottom: 3px solid #92400e;
-    }
-    .pedestal-gold::before { background: #fef08a; }
-    .pedestal-silver {
-      height: 66px;
-      border-top: 4px solid #f1f5f9;
-      border-left: 1px solid rgba(226, 232, 240, 0.55);
-      border-right: 1px solid rgba(226, 232, 240, 0.55);
-      border-bottom: 3px solid #475569;
-    }
-    .pedestal-silver::before { background: #ffffff; }
-    .pedestal-bronze {
-      height: 54px;
-      border-top: 4px solid #f59e0b;
-      border-left: 1px solid rgba(217, 119, 6, 0.55);
-      border-right: 1px solid rgba(217, 119, 6, 0.55);
-      border-bottom: 3px solid #7c2d12;
-    }
-    .pedestal-bronze::before { background: #fdba74; }
 
     .toast {
       position: fixed;
@@ -250,16 +160,10 @@
 </head>
 <body>
   <div class="app-shell">
-    <div class="fairy-lights">
-      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-    </div>
-
-    <!-- Header (Logo strictly centered) -->
-    <div class="text-center mb-3 pt-2">
-      <div class="flex mx-auto items-center justify-center w-16 h-16 mb-1 drop-shadow-[0_0_16px_rgba(250,204,21,0.55)]">
-        <svg viewBox="0 0 100 100" class="w-16 h-16">
+    <!-- Header -->
+    <div class="text-center mb-3 pt-1">
+      <div class="flex mx-auto items-center justify-center w-14 h-14 mb-1 drop-shadow-[0_0_16px_rgba(250,204,21,0.55)]">
+        <svg viewBox="0 0 100 100" class="w-14 h-14">
           <path d="M35 84 L50 50 L65 84" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" fill="none"/>
           <line x1="25" y1="86" x2="75" y2="86" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
           <circle cx="50" cy="44" r="30" stroke="#facc15" stroke-width="3.5" fill="none"/>
@@ -268,14 +172,10 @@
             <line x1="50" y1="14" x2="50" y2="74"/><line x1="20" y1="44" x2="80" y2="44"/>
             <line x1="29" y1="23" x2="71" y2="65"/><line x1="71" y1="23" x2="29" y2="65"/>
           </g>
-          <circle cx="50" cy="14" r="4.5" fill="#fde047" stroke="#fff" stroke-width="1"/>
-          <circle cx="71" cy="23" r="4.5" fill="#4ade80" stroke="#fff" stroke-width="1"/>
-          <circle cx="80" cy="44" r="4.5" fill="#f472b6" stroke="#fff" stroke-width="1"/>
-          <circle cx="71" cy="65" r="4.5" fill="#38bdf8" stroke="#fff" stroke-width="1"/>
-          <circle cx="50" cy="74" r="4.5" fill="#fb923c" stroke="#fff" stroke-width="1"/>
-          <circle cx="29" cy="65" r="4.5" fill="#a78bfa" stroke="#fff" stroke-width="1"/>
-          <circle cx="20" cy="44" r="4.5" fill="#fb7185" stroke="#fff" stroke-width="1"/>
-          <circle cx="29" cy="23" r="4.5" fill="#38bdf8" stroke="#fff" stroke-width="1"/>
+          <circle cx="50" cy="14" r="4.5" fill="#fde047"/><circle cx="71" cy="23" r="4.5" fill="#4ade80"/>
+          <circle cx="80" cy="44" r="4.5" fill="#f472b6"/><circle cx="71" cy="65" r="4.5" fill="#38bdf8"/>
+          <circle cx="50" cy="74" r="4.5" fill="#fb923c"/><circle cx="29" cy="65" r="4.5" fill="#a78bfa"/>
+          <circle cx="20" cy="44" r="4.5" fill="#fb7185"/><circle cx="29" cy="23" r="4.5" fill="#38bdf8"/>
           <circle cx="50" cy="44" r="14" fill="#1e1b4b" stroke="#facc15" stroke-width="3"/>
           <text x="50" y="51" text-anchor="middle" fill="#facc15" font-size="18" font-weight="900">?</text>
         </svg>
@@ -308,7 +208,7 @@
     </div>
 
     <!-- Rank Tabs -->
-    <div id="rankStrip" class="flex gap-2 overflow-x-auto pb-2 mb-1 no-scrollbar"></div>
+    <div id="rankStrip" class="flex gap-2 overflow-x-auto pb-2 mb-2 no-scrollbar"></div>
 
     <!-- Admin Bar -->
     <div id="adminBar" class="glass-card p-3 mb-3 hidden border-amber-400/60">
@@ -321,7 +221,7 @@
       </div>
     </div>
 
-    <!-- Top 3 Podium -->
+    <!-- Top 3 Podium (Using 1798306733221.png) -->
     <div id="podiumSection" class="mb-3"></div>
 
     <!-- Rank 4+ -->
@@ -438,6 +338,7 @@
     const SUPABASE_KEY = 'sb_publishable_Iy2-xyexUqT-VrwBw7udkg_6hT_cJvX';
     const ADMIN_PIN = '@INDIAN';
     const PLAYERS_TABLE = 'mind_mela_players';
+    const PODIUM_IMG = './1798306733221.png';
     const RANKS = [
       { key: 'mela', name: 'मेला मेहमान', min: 0, max: 39, icon: '🧢' },
       { key: 'bronze', name: 'ब्रॉन्ज़ झूला', min: 40, max: 99, icon: '🥉' },
@@ -483,55 +384,23 @@
     }
     window.selectRankTab = k => { activeRankKey = k; renderRanks(); renderView(); };
 
-    function trophySvg(tier) {
-      const gId = 'tg_' + tier;
-      const c1 = tier === 'gold' ? '#fef08a' : tier === 'silver' ? '#ffffff' : '#fed7aa';
-      const c2 = tier === 'gold' ? '#f59e0b' : tier === 'silver' ? '#cbd5e1' : '#d97706';
-      const c3 = tier === 'gold' ? '#92400e' : tier === 'silver' ? '#475569' : '#7c2d12';
-      return `<svg viewBox="0 0 64 58" class="w-12 h-11 -mb-1 drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]">
-        <defs>
-          <linearGradient id="${gId}" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="${c1}"/>
-            <stop offset="50%" stop-color="${c2}"/>
-            <stop offset="100%" stop-color="${c3}"/>
-          </linearGradient>
-        </defs>
-        <path d="M15 8 H49 V21 C49 34 40 41 32 41 C24 41 15 34 15 21 Z" fill="url(#${gId})" stroke="${c3}" stroke-width="1.4"/>
-        <path d="M15 13 H9 C7 13 7 25 15 26" fill="none" stroke="url(#${gId})" stroke-width="3.4" stroke-linecap="round"/>
-        <path d="M49 13 H55 C57 13 57 25 49 26" fill="none" stroke="url(#${gId})" stroke-width="3.4" stroke-linecap="round"/>
-        <rect x="28" y="40" width="8" height="8" fill="url(#${gId})"/>
-        <rect x="19" y="48" width="26" height="6" rx="2" fill="url(#${gId})" stroke="${c3}" stroke-width="1.2"/>
-        <circle cx="32" cy="24" r="7.5" fill="none" stroke="${c3}" stroke-width="1.4"/>
-        <circle cx="32" cy="24" r="2.4" fill="${c3}"/>
-      </svg>`;
-    }
-
-    function podiumSlot(p, pos, tier) {
-      const sz = pos === 1 ? 'w-20 h-20' : 'w-16 h-16';
-      const ped = pos === 1 ? 'pedestal-gold' : pos === 2 ? 'pedestal-silver' : 'pedestal-bronze';
-      const numCol = pos === 1 ? 'text-amber-300 text-3xl' : pos === 2 ? 'text-slate-100 text-2xl' : 'text-amber-400 text-2xl';
+    function renderSlot(p, pos) {
       const rib = pos === 1 ? 'ribbon-gold' : pos === 2 ? 'ribbon-silver' : 'ribbon-bronze';
-      const crown = pos === 1 ? `<div class="text-xl -mb-2 z-10 drop-shadow-[0_2px_8px_rgba(250,204,21,0.9)]">👑</div>` : '';
       if (!p) {
-        return `<div class="podium-col opacity-45">
-          <div class="charkha-ring ${tier} ${sz} mb-1"><div class="charkha-inner text-lg text-slate-400">?</div></div>
-          <div class="text-[10px] font-bold text-slate-400 mb-1">खाली</div>
-          ${trophySvg(tier)}
-          <div class="pedestal ${ped}"><span class="font-black ${numCol}">${pos}</span></div>
+        return `<div class="slot slot-${pos} opacity-60">
+          <div class="avatar-circle"><span class="text-slate-300 font-bold text-lg">?</span></div>
+          <div class="pts-tag">खाली</div>
         </div>`;
       }
       const img = p.avatar_url
         ? `<img src="${p.avatar_url}" class="w-full h-full object-cover" onerror="this.style.display='none'"/>`
-        : `<span class="text-xl">${pos === 1 ? '🏆' : pos === 2 ? '🥈' : '🥉'}</span>`;
-      const editBtn = isAdmin ? `<button onclick='openEditModal(${JSON.stringify(p).replace(/'/g,"&#39;")})' class="mt-0.5 text-[9px] px-1.5 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 text-amber-300 font-bold">✏️</button>` : '';
-      return `<div class="podium-col">
-        ${crown}
-        <div class="charkha-ring ${tier} ${sz}"><div class="charkha-inner">${img}</div></div>
+        : `<span class="text-lg">${pos === 1 ? '🏆' : pos === 2 ? '🥈' : '🥉'}</span>`;
+      const editBtn = isAdmin ? `<button onclick='openEditModal(${JSON.stringify(p).replace(/'/g,"&#39;")})' class="mt-0.5 text-[9px] px-1.5 py-0.5 rounded bg-amber-400/90 text-slate-950 font-bold">✏️</button>` : '';
+      return `<div class="slot slot-${pos}">
+        <div class="avatar-circle">${img}</div>
         <div class="ribbon ${rib}">${p.username}</div>
-        <div class="text-[10px] font-extrabold text-amber-200 my-0.5">${p.total_points} पॉइंट्स</div>
+        <div class="pts-tag">${p.total_points} पॉइंट्स</div>
         ${editBtn}
-        ${trophySvg(tier)}
-        <div class="pedestal ${ped}"><span class="font-black ${numCol}">${pos}</span></div>
       </div>`;
     }
 
@@ -562,7 +431,15 @@
 
       document.getElementById('followerCount').textContent = `${rf.length} खिलाड़ी`;
       document.getElementById('nonFollowerCount').textContent = `${nonFollowers.length}`;
-      document.getElementById('podiumSection').innerHTML = `<div class="podium-stage">${podiumSlot(rf[1]||null,2,'silver')}${podiumSlot(rf[0]||null,1,'gold')}${podiumSlot(rf[2]||null,3,'bronze')}</div>`;
+
+      document.getElementById('podiumSection').innerHTML = `
+        <div class="podium-image-wrap">
+          <img src="${PODIUM_IMG}" alt="Mind Mela 3D Podium" class="podium-bg-img" />
+          ${renderSlot(rf[1] || null, 2)}
+          ${renderSlot(rf[0] || null, 1)}
+          ${renderSlot(rf[2] || null, 3)}
+        </div>
+      `;
 
       const rest = rf.slice(3);
       document.getElementById('championsList').innerHTML = rf.length === 0
