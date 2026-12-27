@@ -14,155 +14,258 @@
     body {
       margin: 0;
       font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(ellipse at 50% 0%, #2a1460 0%, #120b2e 45%, #060816 100%);
+      background: #070614;
       color: #f8fafc;
       min-height: 100vh;
       overflow-x: hidden;
     }
     .app-shell {
       position: relative;
-      z-index: 1;
-      max-width: 480px;
+      max-width: 440px;
       margin: 0 auto;
-      padding: 16px 12px 48px;
+      padding: 0 0 48px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(124, 58, 237, 0.28) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 0%, #2a1460 0%, #120b2e 45%, #070616 100%);
+      min-height: 100vh;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
     }
-    .glass-card {
-      background: linear-gradient(180deg, rgba(24, 28, 60, 0.85) 0%, rgba(12, 15, 36, 0.92) 100%);
-      border: 1px solid rgba(245, 196, 81, 0.28);
-      backdrop-filter: blur(12px);
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+
+    /* Top Fairy Lights */
+    .fairy-svg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 74px;
+      pointer-events: none; z-index: 1;
     }
+
     .gold-title {
-      background: linear-gradient(180deg, #fff9c4 0%, #facc15 45%, #d97706 100%);
+      background: linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #f59e0b 78%, #b45309 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 3px 12px rgba(245, 158, 11, 0.45));
     }
     .gold-btn {
-      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 60%, #d97706 100%);
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 60%, #b45309 100%);
       color: #140f33;
       font-weight: 800;
       border-radius: 12px;
       box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
     }
+    .glass-btn {
+      background: linear-gradient(180deg, rgba(44, 40, 88, 0.9) 0%, rgba(18, 16, 44, 0.95) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 12px rgba(0,0,0,0.45);
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { scrollbar-width: none; }
+
+    /* Rank Tabs */
     .rank-tab {
-      background: linear-gradient(180deg, rgba(30, 34, 70, 0.9) 0%, rgba(16, 18, 42, 0.95) 100%);
+      background: linear-gradient(180deg, rgba(36, 32, 72, 0.92) 0%, rgba(16, 14, 38, 0.96) 100%);
       border: 1px solid rgba(148, 163, 184, 0.25);
       color: #e2e8f0;
+      border-radius: 12px;
+      padding: 6px 11px;
+      text-align: center;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
     }
+    .rank-tab:active { transform: scale(0.96); }
     .rank-tab.active {
-      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 55%, #b45309 100%);
-      border-color: #fef08a;
-      color: #0f172a;
-      box-shadow: 0 0 20px rgba(250, 204, 21, 0.55);
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 58%, #b45309 100%);
+      border-color: #fef9c3;
+      color: #140f33;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.5);
     }
 
-    /* 3D Image Podium Stage */
-    .podium-image-wrap {
+    /* Pure CSS 3D Podium Stage */
+    .podium-stage {
       position: relative;
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto 14px;
-      border-radius: 18px;
+      margin: 10px 12px 18px;
+      padding: 26px 8px 0;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.16) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(34, 24, 78, 0.85) 0%, rgba(14, 11, 36, 0.96) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       overflow: hidden;
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
-      background: #0d0a24;
     }
-    .podium-bg-img {
-      width: 100%;
-      height: auto;
-      display: block;
+    .podium-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr 1fr;
+      align-items: end;
+      gap: 6px;
     }
-    .slot {
-      position: absolute;
-      transform: translate(-50%, -50%);
+    .podium-col {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      z-index: 2;
     }
-    /* Positions matched directly to the 3 rings in 1798306733221.png */
-    .slot-1 { left: 50%; top: 43.2%; width: 30%; }
-    .slot-2 { left: 20.5%; top: 47.4%; width: 25%; }
-    .slot-3 { left: 80%; top: 50%; width: 25%; }
 
-    .avatar-circle {
+    /* Charkha Glowing Ring for Avatars */
+    .podium-ring {
+      position: relative;
+      border-radius: 999px;
+      padding: 3px;
+      background: conic-gradient(from 0deg, #fde047, #4ade80, #38bdf8, #a78bfa, #f472b6, #fb923c, #fde047);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+      margin-bottom: 6px;
+    }
+    .podium-ring-1 { width: 78px; height: 78px; box-shadow: 0 0 24px rgba(250, 204, 21, 0.65); }
+    .podium-ring-2 { width: 62px; height: 62px; box-shadow: 0 0 16px rgba(226, 232, 240, 0.4); }
+    .podium-ring-3 { width: 62px; height: 62px; box-shadow: 0 0 16px rgba(251, 146, 60, 0.45); }
+
+    .podium-avatar {
+      width: 100%;
+      height: 100%;
       border-radius: 999px;
       overflow: hidden;
-      background: #141736;
+      background: #141236;
+      border: 2px solid #0f0c29;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.65);
     }
-    .slot-1 .avatar-circle { width: 74px; height: 74px; border: 2px solid rgba(254, 240, 138, 0.9); }
-    .slot-2 .avatar-circle { width: 58px; height: 58px; border: 2px solid rgba(226, 232, 240, 0.9); }
-    .slot-3 .avatar-circle { width: 58px; height: 58px; border: 2px solid rgba(253, 186, 116, 0.9); }
+    .crown-badge {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 22px;
+      filter: drop-shadow(0 2px 8px rgba(250, 204, 21, 0.85));
+    }
 
-    .ribbon {
-      margin-top: 6px;
+    .podium-name {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fff;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       padding: 2px 7px;
       border-radius: 6px;
-      font-size: 9.5px;
-      font-weight: 800;
-      max-width: 115px;
-      word-break: break-all;
-      line-height: 1.15;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+      margin-bottom: 3px;
     }
-    .ribbon-gold {
-      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 65%, #b45309 100%);
-      color: #140f33;
-      border: 1px solid #fef08a;
-    }
-    .ribbon-silver {
-      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 65%, #64748b 100%);
-      color: #0f172a;
-      border: 1px solid #fff;
-    }
-    .ribbon-bronze {
-      background: linear-gradient(135deg, #fed7aa 0%, #d97706 65%, #7c2d12 100%);
-      color: #fff;
-      border: 1px solid #fdba74;
-    }
-    .pts-tag {
-      margin-top: 2px;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(6, 8, 22, 0.88);
-      border: 1px solid rgba(250, 204, 21, 0.4);
-      font-size: 9px;
+    .name-1 { background: linear-gradient(135deg, #fef08a, #f59e0b); color: #140f33; }
+    .name-2 { background: linear-gradient(135deg, #f8fafc, #94a3b8); color: #0f172a; }
+    .name-3 { background: linear-gradient(135deg, #fed7aa, #c2410c); color: #fff; }
+
+    .podium-pts {
+      font-size: 10px;
       font-weight: 800;
       color: #fde047;
+      background: rgba(8, 7, 24, 0.9);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
       white-space: nowrap;
     }
 
+    /* 3D Metallic Pillars */
+    .pillar {
+      width: 100%;
+      border-radius: 12px 12px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-top: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 6px 14px rgba(255, 255, 255, 0.12);
+    }
+    .pillar-1 {
+      height: 86px;
+      background: linear-gradient(180deg, #b45309 0%, #451a03 45%, #18102b 100%);
+      border-top-color: #fef08a;
+    }
+    .pillar-2 {
+      height: 64px;
+      background: linear-gradient(180deg, #64748b 0%, #1e293b 50%, #11132b 100%);
+      border-top-color: #e2e8f0;
+    }
+    .pillar-3 {
+      height: 52px;
+      background: linear-gradient(180deg, #9a3412 0%, #431407 55%, #120f29 100%);
+      border-top-color: #fdba74;
+    }
+    .pillar-num {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1;
+      opacity: 0.95;
+    }
+    .num-1 { color: #fde047; text-shadow: 0 2px 12px rgba(250, 204, 21, 0.7); }
+    .num-2 { color: #e2e8f0; text-shadow: 0 2px 10px rgba(226, 232, 240, 0.5); }
+    .num-3 { color: #fdba74; text-shadow: 0 2px 10px rgba(251, 146, 60, 0.5); }
+
+    /* Rank 4+ Cards */
+    .rank-card {
+      background: linear-gradient(90deg, rgba(28, 24, 64, 0.92) 0%, rgba(15, 14, 38, 0.96) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    .charkha-ring {
+      width: 42px; height: 42px; padding: 2.5px; border-radius: 999px;
+      background: conic-gradient(from 0deg, #fde047, #4ade80, #38bdf8, #a78bfa, #f472b6, #fb923c, #fde047);
+      flex-shrink: 0;
+    }
+    .charkha-ring-inner {
+      width: 100%; height: 100%; border-radius: 999px; overflow: hidden;
+      background: #141236; display: flex; align-items: center; justify-content: center;
+    }
+    .pts-pill {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 65%, #b45309 100%);
+      color: #140f33; font-weight: 800; font-size: 11px;
+      padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+    }
+
+    .glass-card {
+      background: linear-gradient(180deg, rgba(24, 26, 62, 0.92) 0%, rgba(12, 14, 36, 0.96) 100%);
+      border: 1px solid rgba(245, 196, 81, 0.3);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+    }
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #10b981;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 999;
-      display: none;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #10b981; color: #fff; padding: 10px 18px;
+      border-radius: 999px; font-size: 13px; font-weight: 700;
+      z-index: 999; display: none;
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
+    <!-- Fairy Lights -->
+    <svg class="fairy-svg" viewBox="0 0 440 74" preserveAspectRatio="none">
+      <defs>
+        <radialGradient id="bglow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fffbeb" stop-opacity="1"/>
+          <stop offset="45%" stop-color="#fde047" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path d="M0,42 Q95,36 175,0" stroke="rgba(253,224,71,0.4)" stroke-width="1.5" fill="none"/>
+      <path d="M440,42 Q345,36 265,0" stroke="rgba(253,224,71,0.4)" stroke-width="1.5" fill="none"/>
+      <circle cx="24" cy="41" r="10" fill="url(#bglow)"/><circle cx="24" cy="41" r="3.5" fill="#fffbeb"/>
+      <circle cx="64" cy="37" r="10" fill="url(#bglow)"/><circle cx="64" cy="37" r="3.5" fill="#fffbeb"/>
+      <circle cx="104" cy="28" r="10" fill="url(#bglow)"/><circle cx="104" cy="28" r="3.5" fill="#fffbeb"/>
+      <circle cx="142" cy="15" r="10" fill="url(#bglow)"/><circle cx="142" cy="15" r="3.5" fill="#fffbeb"/>
+      <circle cx="298" cy="15" r="10" fill="url(#bglow)"/><circle cx="298" cy="15" r="3.5" fill="#fffbeb"/>
+      <circle cx="336" cy="28" r="10" fill="url(#bglow)"/><circle cx="336" cy="28" r="3.5" fill="#fffbeb"/>
+      <circle cx="376" cy="37" r="10" fill="url(#bglow)"/><circle cx="376" cy="37" r="3.5" fill="#fffbeb"/>
+      <circle cx="416" cy="41" r="10" fill="url(#bglow)"/><circle cx="416" cy="41" r="3.5" fill="#fffbeb"/>
+    </svg>
+
     <!-- Header -->
-    <div class="text-center mb-3 pt-1">
-      <div class="flex mx-auto items-center justify-center w-14 h-14 mb-1 drop-shadow-[0_0_16px_rgba(250,204,21,0.55)]">
+    <div class="relative z-10 text-center px-3 pt-3 pb-2">
+      <div class="flex mx-auto items-center justify-center w-14 h-14 mb-1 drop-shadow-[0_0_16px_rgba(250,204,21,0.65)]">
         <svg viewBox="0 0 100 100" class="w-14 h-14">
           <path d="M35 84 L50 50 L65 84" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" fill="none"/>
           <line x1="25" y1="86" x2="75" y2="86" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
@@ -180,22 +283,24 @@
           <text x="50" y="51" text-anchor="middle" fill="#facc15" font-size="18" font-weight="900">?</text>
         </svg>
       </div>
-      <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-[11px] font-bold mb-1">
+      <div class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200 text-[11px] font-bold mb-1">
         🎪 @mind.mela • हर रविवार विनर
       </div>
-      <h1 class="text-2xl font-black gold-title tracking-tight">मेला चैंपियन लीडरबोर्ड</h1>
-      <p class="text-[11px] text-indigo-200/85 mt-0.5">सही जवाब दो, रैंक चढ़ो, चैंपियन बनो!</p>
+      <h1 class="text-[26px] font-black gold-title tracking-tight leading-tight">मेला चैंपियन लीडरबोर्ड</h1>
+      <p class="text-[11.5px] text-indigo-200/90 mt-0.5">सही जवाब दो, रैंक चढ़ो, चैंपियन बनो!</p>
     </div>
 
     <!-- Action Bar -->
-    <div class="flex items-center justify-center gap-2 mb-3">
-      <button id="refreshBtn" class="px-3.5 py-1.5 rounded-full bg-slate-900/85 border border-amber-400/35 text-xs font-bold text-slate-100">🔄 रिफ्रेश</button>
-      <button id="rulesToggleBtn" class="px-3.5 py-1.5 rounded-full bg-slate-900/85 border border-amber-400/35 text-xs font-bold text-amber-200">📜 नियम</button>
-      <button id="adminBtn" class="px-3.5 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/55 text-xs font-bold text-amber-300">🔐 एडमिन</button>
+    <div class="relative z-10 flex items-center justify-center gap-2.5 px-3 mb-3">
+      <button id="refreshBtn" class="glass-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-100">🔄 रिफ्रेश</button>
+      <button id="rulesToggleBtn" class="glass-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-amber-200">📜 नियम</button>
+      <button id="adminBtn" class="glass-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-amber-300 flex items-center gap-1.5">
+        🔐 एडमिन <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+      </button>
     </div>
 
     <!-- Rules Panel -->
-    <div id="rulesPanel" class="glass-card p-3.5 mb-3 hidden text-xs space-y-2 text-slate-100">
+    <div id="rulesPanel" class="relative z-10 mx-3 glass-card p-3.5 mb-3 hidden text-xs space-y-2 text-slate-100">
       <div class="font-bold text-amber-300 text-sm">📌 मेला चैंपियन नियम & पॉइंट्स</div>
       <div class="grid grid-cols-2 gap-2">
         <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">✅ सही जवाब (फ़ॉलोअर): <b class="text-green-400">+10</b></div>
@@ -208,41 +313,43 @@
     </div>
 
     <!-- Rank Tabs -->
-    <div id="rankStrip" class="flex gap-2 overflow-x-auto pb-2 mb-2 no-scrollbar"></div>
+    <div id="rankStrip" class="relative z-10 flex gap-2 overflow-x-auto px-3 pb-2 no-scrollbar"></div>
 
     <!-- Admin Bar -->
-    <div id="adminBar" class="glass-card p-3 mb-3 hidden border-amber-400/60">
+    <div id="adminBar" class="relative z-10 mx-3 glass-card p-2.5 mb-2 hidden border-amber-400/60">
       <div class="flex items-center justify-between gap-2">
         <span class="text-xs font-bold text-green-400">✅ एडमिन मोड चालू</span>
         <div class="flex gap-2">
-          <button id="addPlayerBtn" class="gold-btn px-3 py-1.5 text-xs">➕ नया खिलाड़ी</button>
-          <button id="logoutBtn" class="px-2.5 py-1.5 rounded-lg bg-red-500/20 border border-red-400/40 text-red-300 text-xs font-bold">लॉगआउट</button>
+          <button id="addPlayerBtn" class="gold-btn px-3 py-1 text-xs">➕ नया खिलाड़ी</button>
+          <button id="logoutBtn" class="px-2.5 py-1 rounded-lg bg-red-500/20 border border-red-400/40 text-red-300 text-xs font-bold">लॉगआउट</button>
         </div>
       </div>
     </div>
 
-    <!-- Top 3 Podium (Using 1798306733221.png) -->
-    <div id="podiumSection" class="mb-3"></div>
+    <!-- Pure CSS 3D Top 3 Podium -->
+    <div id="podiumSection" class="relative z-10"></div>
 
-    <!-- Rank 4+ -->
-    <div class="mb-5">
-      <div class="flex items-center justify-between mb-2 px-1">
-        <h2 class="text-sm font-extrabold text-amber-300">बाकी खिलाड़ी (Rank 4+)</h2>
-        <span id="followerCount" class="text-[11px] text-indigo-200">0 खिलाड़ी</span>
+    <!-- Rank 4+ Dynamic List -->
+    <div class="relative z-10 px-3 mb-5">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <h2 class="text-sm font-extrabold text-amber-300 whitespace-nowrap">बाकी खिलाड़ी (Rank 4+)</h2>
+        <div class="flex-1 h-[1px] bg-gradient-to-r from-amber-400/45 to-transparent"></div>
+        <span id="followerCount" class="text-[11px] font-bold text-indigo-200 whitespace-nowrap">0 खिलाड़ी</span>
       </div>
-      <div id="championsList" class="space-y-2">
-        <div class="glass-card p-5 text-center text-xs text-indigo-200">लोड हो रहा है...</div>
+      <div id="championsList" class="space-y-2.5">
+        <div class="rank-card p-4 text-center text-xs text-indigo-200">लोड हो रहा है...</div>
       </div>
     </div>
 
     <!-- Non-Follower Zone -->
-    <div>
-      <div class="flex items-center justify-between mb-2 px-1">
-        <h2 class="text-sm font-extrabold text-indigo-200">🔒 दर्शक ज़ोन (बिना फ़ॉलो वाले)</h2>
-        <span id="nonFollowerCount" class="text-[11px] text-indigo-300">0</span>
+    <div class="relative z-10 px-3">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <h2 class="text-sm font-extrabold text-indigo-200 whitespace-nowrap">🔒 दर्शक ज़ोन (बिना फ़ॉलो वाले)</h2>
+        <div class="flex-1 h-[1px] bg-gradient-to-r from-indigo-400/30 to-transparent"></div>
+        <span id="nonFollowerCount" class="text-[11px] font-bold text-indigo-300">0</span>
       </div>
-      <p class="text-[11px] text-indigo-200/75 px-1 mb-2">
-        सही जवाब के लिए धन्यवाद! चैंपियन ट्रॉफी जीतने और पूरे +10 पॉइंट्स पाने के लिए <b>@mind.mela</b> को फ़ॉलो करें।
+      <p class="text-[10.5px] text-indigo-200/75 mb-2">
+        चैंपियन ट्रॉफी जीतने और पूरे +10 पॉइंट्स पाने के लिए <b>@mind.mela</b> को फ़ॉलो करें।
       </p>
       <div id="nonFollowersList" class="space-y-2"></div>
     </div>
@@ -338,9 +445,8 @@
     const SUPABASE_KEY = 'sb_publishable_Iy2-xyexUqT-VrwBw7udkg_6hT_cJvX';
     const ADMIN_PIN = '@INDIAN';
     const PLAYERS_TABLE = 'mind_mela_players';
-    const PODIUM_IMG = './1798306733221.png';
     const RANKS = [
-      { key: 'mela', name: 'मेला मेहमान', min: 0, max: 39, icon: '🧢' },
+      { key: 'mela', name: 'मेला मेहमान', min: 0, max: 39, icon: '🎡' },
       { key: 'bronze', name: 'ब्रॉन्ज़ झूला', min: 40, max: 99, icon: '🥉' },
       { key: 'silver', name: 'सिल्वर सितारा', min: 100, max: 199, icon: '🥈' },
       { key: 'gold', name: 'गोल्ड गुरु', min: 200, max: 299, icon: '🥇' },
@@ -377,31 +483,49 @@
     }
     function renderRanks() {
       document.getElementById('rankStrip').innerHTML = RANKS.map(r => `
-        <button onclick="selectRankTab('${r.key}')" class="rank-tab shrink-0 px-3 py-1.5 rounded-xl text-center ${activeRankKey === r.key ? 'active' : ''}">
+        <button onclick="selectRankTab('${r.key}')" class="rank-tab ${activeRankKey === r.key ? 'active' : ''}">
           <div class="text-[11px] font-extrabold whitespace-nowrap">${r.icon} ${r.name}</div>
-          <div class="text-[9px] opacity-80">${r.min}+ pts</div>
+          <div class="text-[9.5px] opacity-85">(${r.min}+ pts)</div>
         </button>`).join('');
     }
     window.selectRankTab = k => { activeRankKey = k; renderRanks(); renderView(); };
 
-    function renderSlot(p, pos) {
-      const rib = pos === 1 ? 'ribbon-gold' : pos === 2 ? 'ribbon-silver' : 'ribbon-bronze';
+    function renderPodiumCol(p, pos) {
+      const crown = pos === 1 ? `<div class="crown-badge">👑</div>` : '';
+      const trophy = pos === 1 ? '🏆' : pos === 2 ? '🥈' : '🥉';
       if (!p) {
-        return `<div class="slot slot-${pos} opacity-60">
-          <div class="avatar-circle"><span class="text-slate-300 font-bold text-lg">?</span></div>
-          <div class="pts-tag">खाली</div>
-        </div>`;
+        return `
+          <div class="podium-col opacity-65">
+            <div class="podium-ring podium-ring-${pos}">
+              ${crown}
+              <div class="podium-avatar"><span class="text-slate-300 font-black text-xl">?</span></div>
+            </div>
+            <div class="podium-pts">खाली</div>
+            <div class="pillar pillar-${pos}">
+              <span class="pillar-num num-${pos}">${pos}</span>
+            </div>
+          </div>`;
       }
-      const img = p.avatar_url
+      const av = p.avatar_url
         ? `<img src="${p.avatar_url}" class="w-full h-full object-cover" onerror="this.style.display='none'"/>`
-        : `<span class="text-lg">${pos === 1 ? '🏆' : pos === 2 ? '🥈' : '🥉'}</span>`;
-      const editBtn = isAdmin ? `<button onclick='openEditModal(${JSON.stringify(p).replace(/'/g,"&#39;")})' class="mt-0.5 text-[9px] px-1.5 py-0.5 rounded bg-amber-400/90 text-slate-950 font-bold">✏️</button>` : '';
-      return `<div class="slot slot-${pos}">
-        <div class="avatar-circle">${img}</div>
-        <div class="ribbon ${rib}">${p.username}</div>
-        <div class="pts-tag">${p.total_points} पॉइंट्स</div>
-        ${editBtn}
-      </div>`;
+        : `<span class="text-2xl">${trophy}</span>`;
+      const editBtn = isAdmin
+        ? `<button onclick='openEditModal(${JSON.stringify(p).replace(/'/g,"&#39;")})' class="mb-1 text-[9.5px] px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold">✏️ एडिट</button>`
+        : '';
+      return `
+        <div class="podium-col">
+          <div class="podium-ring podium-ring-${pos}">
+            ${crown}
+            <div class="podium-avatar">${av}</div>
+          </div>
+          <div class="podium-name name-${pos}">${p.username}</div>
+          <div class="podium-pts">${p.total_points} पॉइंट्स</div>
+          ${editBtn}
+          <div class="pillar pillar-${pos}">
+            <span class="text-xs opacity-90 mb-0.5">${trophy}</span>
+            <span class="pillar-num num-${pos}">${pos}</span>
+          </div>
+        </div>`;
     }
 
     async function loadLeaderboard() {
@@ -411,7 +535,7 @@
         allPlayers = data || [];
         renderView();
       } catch (e) {
-        document.getElementById('championsList').innerHTML = `<div class="glass-card p-4 text-center text-xs text-red-300">Error: ${e.message}</div>`;
+        document.getElementById('championsList').innerHTML = `<div class="rank-card p-4 text-center text-xs text-red-300">Error: ${e.message}</div>`;
       }
     }
 
@@ -421,10 +545,21 @@
         const uname = p.username || 'Player';
         const meta = getLocalMeta(uname);
         const isF = p.follower_status ? (p.follower_status !== 'unfollowed' && p.follower_status !== 'non_follower') : true;
-        const item = { ...p, username: uname, avatar_url: meta?.avatar_url || '', is_following: isF, unfollow_penalty: p.follower_status === 'unfollowed', correct_answers: p.correct_answers || 0, likes: p.likes || 0, sunday_bonuses: p.sunday_bonuses || 0, other_adjustment: p.other_adjustment || 0 };
+        const item = {
+          ...p,
+          username: uname,
+          avatar_url: meta?.avatar_url || '',
+          is_following: isF,
+          unfollow_penalty: p.follower_status === 'unfollowed',
+          correct_answers: p.correct_answers || 0,
+          likes: p.likes || 0,
+          sunday_bonuses: p.sunday_bonuses || 0,
+          other_adjustment: p.other_adjustment || 0
+        };
         item.total_points = calcStatsTotal(item);
         (isF ? followers : nonFollowers).push(item);
       }
+
       const r = RANKS.find(x => x.key === activeRankKey) || RANKS[0];
       const rf = followers.filter(p => p.total_points >= r.min && p.total_points <= r.max).sort((a, b) => b.total_points - a.total_points);
       nonFollowers.sort((a, b) => b.total_points - a.total_points);
@@ -433,42 +568,45 @@
       document.getElementById('nonFollowerCount').textContent = `${nonFollowers.length}`;
 
       document.getElementById('podiumSection').innerHTML = `
-        <div class="podium-image-wrap">
-          <img src="${PODIUM_IMG}" alt="Mind Mela 3D Podium" class="podium-bg-img" />
-          ${renderSlot(rf[1] || null, 2)}
-          ${renderSlot(rf[0] || null, 1)}
-          ${renderSlot(rf[2] || null, 3)}
-        </div>
-      `;
+        <div class="podium-stage">
+          <div class="podium-grid">
+            ${renderPodiumCol(rf[1] || null, 2)}
+            ${renderPodiumCol(rf[0] || null, 1)}
+            ${renderPodiumCol(rf[2] || null, 3)}
+          </div>
+        </div>`;
 
       const rest = rf.slice(3);
       document.getElementById('championsList').innerHTML = rf.length === 0
-        ? `<div class="glass-card p-4 text-center text-xs text-indigo-200">इस रैंक (${r.name}) में अभी कोई खिलाड़ी नहीं है।</div>`
+        ? `<div class="rank-card p-4 text-center text-xs text-indigo-200">इस रैंक (${r.name}) में अभी कोई खिलाड़ी नहीं है।</div>`
         : rest.length === 0
-          ? `<div class="glass-card p-3 text-center text-[11px] text-indigo-200/80">अभी इस रैंक के सभी खिलाड़ी ऊपर टॉप 3 पोडियम पर हैं।</div>`
+          ? `<div class="rank-card p-3 text-center text-[11px] text-indigo-200/80">अभी इस रैंक के सभी खिलाड़ी ऊपर टॉप 3 पोडियम पर हैं।</div>`
           : rest.map((p, i) => cardHtml(p, i + 4, true)).join('');
 
       document.getElementById('nonFollowersList').innerHTML = nonFollowers.length === 0
-        ? `<div class="glass-card p-3.5 text-center text-[11px] text-indigo-300">अभी दर्शक ज़ोन में कोई नहीं है।</div>`
+        ? `<div class="rank-card p-3.5 text-center text-[11px] text-indigo-300">अभी दर्शक ज़ोन में कोई नहीं है।</div>`
         : nonFollowers.map((p, i) => cardHtml(p, i + 1, false)).join('');
     }
 
     function cardHtml(p, pos, isF) {
-      const av = p.avatar_url
-        ? `<img src="${p.avatar_url}" class="w-9 h-9 rounded-full object-cover border-2 border-amber-400/80 shrink-0" onerror="this.style.display='none'"/>`
-        : `<div class="w-9 h-9 rounded-full bg-slate-900 border border-amber-400/35 flex items-center justify-center text-sm shrink-0">${isF ? getRank(p.total_points).icon : '🔒'}</div>`;
-      const ed = isAdmin ? `<button onclick='openEditModal(${JSON.stringify(p).replace(/'/g,"&#39;")})' class="ml-2 px-2 py-1 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold">✏️</button>` : '';
-      return `<div class="glass-card px-3 py-2.5 flex items-center justify-between ${!isF ? 'opacity-85' : ''}">
+      const avInner = p.avatar_url
+        ? `<img src="${p.avatar_url}" class="w-full h-full object-cover" onerror="this.style.display='none'"/>`
+        : `<span class="text-sm">${isF ? getRank(p.total_points).icon : '🔒'}</span>`;
+      const ed = isAdmin
+        ? `<button onclick='openEditModal(${JSON.stringify(p).replace(/'/g,"&#39;")})' class="ml-1.5 px-2 py-1 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold">✏️</button>`
+        : '';
+      return `<div class="rank-card px-3 py-2.5 flex items-center justify-between ${!isF ? 'opacity-85' : ''}">
         <div class="flex items-center gap-2.5 min-w-0">
-          <span class="text-xs font-black text-indigo-300 w-5 text-center shrink-0">${isF ? pos : '🔒'}</span>
-          ${av}
+          <span class="text-sm font-black text-indigo-200 w-5 text-center shrink-0">${isF ? pos : '🔒'}</span>
+          <div class="charkha-ring"><div class="charkha-ring-inner">${avInner}</div></div>
           <div class="min-w-0">
             <div class="font-extrabold text-sm text-white truncate">${p.username}</div>
-            <div class="text-[10px] text-indigo-200/80">✅ ${p.correct_answers} जवाब • ❤️ ${p.likes} लाइक</div>
+            <div class="text-[10.5px] text-indigo-200/85">✅ ${p.correct_answers} जवाब • ❤️ ${p.likes} लाइक</div>
           </div>
         </div>
-        <div class="flex items-center shrink-0">
-          <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${isF ? 'bg-amber-400/20 border border-amber-400/45 text-amber-300' : 'bg-slate-800 text-indigo-200'}">${p.total_points} पॉइंट्स</span>
+        <div class="flex items-center shrink-0 gap-1.5">
+          <span class="${isF ? 'pts-pill' : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-indigo-200'}">${p.total_points} पॉइंट्स</span>
+          <span class="text-indigo-300/60 text-sm font-bold">›</span>
           ${ed}
         </div>
       </div>`;
