@@ -31,14 +31,11 @@
       box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
       overflow: hidden;
     }
-
-    /* Top Fairy Lights */
     .fairy-svg {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 74px;
       pointer-events: none; z-index: 1;
     }
-
     .gold-title {
       background: linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #f59e0b 78%, #b45309 100%);
       -webkit-background-clip: text;
@@ -59,8 +56,6 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { scrollbar-width: none; }
-
-    /* Rank Tabs */
     .rank-tab {
       background: linear-gradient(180deg, rgba(36, 32, 72, 0.92) 0%, rgba(16, 14, 38, 0.96) 100%);
       border: 1px solid rgba(148, 163, 184, 0.25);
@@ -78,8 +73,6 @@
       color: #140f33;
       box-shadow: 0 0 18px rgba(250, 204, 21, 0.5);
     }
-
-    /* Pure CSS 3D Podium Stage */
     .podium-stage {
       position: relative;
       margin: 10px 12px 18px;
@@ -104,8 +97,6 @@
       align-items: center;
       text-align: center;
     }
-
-    /* Charkha Glowing Ring for Avatars */
     .podium-ring {
       position: relative;
       border-radius: 999px;
@@ -117,93 +108,41 @@
     .podium-ring-1 { width: 78px; height: 78px; box-shadow: 0 0 24px rgba(250, 204, 21, 0.65); }
     .podium-ring-2 { width: 62px; height: 62px; box-shadow: 0 0 16px rgba(226, 232, 240, 0.4); }
     .podium-ring-3 { width: 62px; height: 62px; box-shadow: 0 0 16px rgba(251, 146, 60, 0.45); }
-
     .podium-avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 999px;
-      overflow: hidden;
-      background: #141236;
-      border: 2px solid #0f0c29;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 100%; height: 100%; border-radius: 999px; overflow: hidden;
+      background: #141236; border: 2px solid #0f0c29;
+      display: flex; align-items: center; justify-content: center;
     }
     .crown-badge {
-      position: absolute;
-      top: -20px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 22px;
-      filter: drop-shadow(0 2px 8px rgba(250, 204, 21, 0.85));
+      position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+      font-size: 22px; filter: drop-shadow(0 2px 8px rgba(250, 204, 21, 0.85));
     }
-
     .podium-name {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #fff;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-bottom: 3px;
+      font-size: 10.5px; font-weight: 800; color: #fff; max-width: 100%;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      padding: 2px 7px; border-radius: 6px; margin-bottom: 3px;
     }
     .name-1 { background: linear-gradient(135deg, #fef08a, #f59e0b); color: #140f33; }
     .name-2 { background: linear-gradient(135deg, #f8fafc, #94a3b8); color: #0f172a; }
     .name-3 { background: linear-gradient(135deg, #fed7aa, #c2410c); color: #fff; }
-
     .podium-pts {
-      font-size: 10px;
-      font-weight: 800;
-      color: #fde047;
-      background: rgba(8, 7, 24, 0.9);
-      border: 1px solid rgba(250, 204, 21, 0.4);
-      padding: 1px 8px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      white-space: nowrap;
+      font-size: 10px; font-weight: 800; color: #fde047;
+      background: rgba(8, 7, 24, 0.9); border: 1px solid rgba(250, 204, 21, 0.4);
+      padding: 1px 8px; border-radius: 999px; margin-bottom: 8px; white-space: nowrap;
     }
-
-    /* 3D Metallic Pillars */
     .pillar {
-      width: 100%;
-      border-radius: 12px 12px 0 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      border-top: 2px solid rgba(255, 255, 255, 0.35);
+      width: 100%; border-radius: 12px 12px 0 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; border-top: 2px solid rgba(255, 255, 255, 0.35);
       box-shadow: inset 0 6px 14px rgba(255, 255, 255, 0.12);
     }
-    .pillar-1 {
-      height: 86px;
-      background: linear-gradient(180deg, #b45309 0%, #451a03 45%, #18102b 100%);
-      border-top-color: #fef08a;
-    }
-    .pillar-2 {
-      height: 64px;
-      background: linear-gradient(180deg, #64748b 0%, #1e293b 50%, #11132b 100%);
-      border-top-color: #e2e8f0;
-    }
-    .pillar-3 {
-      height: 52px;
-      background: linear-gradient(180deg, #9a3412 0%, #431407 55%, #120f29 100%);
-      border-top-color: #fdba74;
-    }
-    .pillar-num {
-      font-size: 26px;
-      font-weight: 900;
-      line-height: 1;
-      opacity: 0.95;
-    }
+    .pillar-1 { height: 86px; background: linear-gradient(180deg, #b45309 0%, #451a03 45%, #18102b 100%); border-top-color: #fef08a; }
+    .pillar-2 { height: 64px; background: linear-gradient(180deg, #64748b 0%, #1e293b 50%, #11132b 100%); border-top-color: #e2e8f0; }
+    .pillar-3 { height: 52px; background: linear-gradient(180deg, #9a3412 0%, #431407 55%, #120f29 100%); border-top-color: #fdba74; }
+    .pillar-num { font-size: 26px; font-weight: 900; line-height: 1; opacity: 0.95; }
     .num-1 { color: #fde047; text-shadow: 0 2px 12px rgba(250, 204, 21, 0.7); }
     .num-2 { color: #e2e8f0; text-shadow: 0 2px 10px rgba(226, 232, 240, 0.5); }
     .num-3 { color: #fdba74; text-shadow: 0 2px 10px rgba(251, 146, 60, 0.5); }
-
-    /* Rank 4+ Cards */
     .rank-card {
       background: linear-gradient(90deg, rgba(28, 24, 64, 0.92) 0%, rgba(15, 14, 38, 0.96) 100%);
       border: 1px solid rgba(250, 204, 21, 0.32);
@@ -225,7 +164,6 @@
       padding: 4px 11px; border-radius: 999px; white-space: nowrap;
       box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
     }
-
     .glass-card {
       background: linear-gradient(180deg, rgba(24, 26, 62, 0.92) 0%, rgba(12, 14, 36, 0.96) 100%);
       border: 1px solid rgba(245, 196, 81, 0.3);
@@ -315,12 +253,12 @@
     <!-- Rank Tabs -->
     <div id="rankStrip" class="relative z-10 flex gap-2 overflow-x-auto px-3 pb-2 no-scrollbar"></div>
 
-    <!-- Admin Bar (With Private View Counter) -->
+    <!-- Admin Bar -->
     <div id="adminBar" class="relative z-10 mx-3 glass-card p-2.5 mb-2 hidden border-amber-400/60">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div class="flex items-center gap-2">
           <span class="text-xs font-bold text-green-400">✅ एडमिन</span>
-          <span id="adminViewsBadge" class="px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/40 text-[11px] font-extrabold text-amber-200">👁️ 0 व्यूज़</span>
+          <span id="adminViewsBadge" class="px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/40 text-[11px] font-extrabold text-amber-200">👁️ ... व्यूज़</span>
         </div>
         <div class="flex gap-2">
           <button id="addPlayerBtn" class="gold-btn px-3 py-1 text-xs">➕ नया खिलाड़ी</button>
@@ -476,19 +414,33 @@
       return (ans * (s.is_following ? 10 : 5)) + (likes * 2) + (sun * 20) + (s.is_following ? 5 : 0) + (s.unfollow_penalty ? -15 : 0) + ext;
     }
 
-    async function trackAndLoadViews() {
+    function updateViewsUI(v) {
+      totalViews = Number(v) || 0;
+      document.getElementById('adminViewsBadge').textContent = `👁️ ${totalViews} व्यूज़`;
+    }
+
+    async function trackAndLoadViews(forceReadOnly = false) {
       try {
-        if (!sessionStorage.getItem('mm_viewed')) {
-          const { data } = await sb.rpc('increment_views');
-          if (typeof data === 'number') totalViews = data;
-          sessionStorage.setItem('mm_viewed', '1');
-        } else {
-          const { data } = await sb.from(STATS_TABLE).select('views').eq('id', 1).single();
-          if (data && typeof data.views === 'number') totalViews = data.views;
+        const { data: row } = await sb.from(STATS_TABLE).select('views').eq('id', 1).single();
+        const current = row && row.views != null ? Number(row.views) : 0;
+        updateViewsUI(current);
+
+        if (!forceReadOnly && !sessionStorage.getItem('mm_viewed')) {
+          const { data: rpcVal, error: rpcErr } = await sb.rpc('increment_views');
+          if (!rpcErr && rpcVal != null) {
+            updateViewsUI(rpcVal);
+            sessionStorage.setItem('mm_viewed', '1');
+          } else {
+            const nextVal = current + 1;
+            const { error: upErr } = await sb.from(STATS_TABLE).update({ views: nextVal }).eq('id', 1);
+            if (!upErr) {
+              updateViewsUI(nextVal);
+              sessionStorage.setItem('mm_viewed', '1');
+            }
+          }
         }
-        document.getElementById('adminViewsBadge').textContent = `👁️ ${totalViews} व्यूज़`;
       } catch (e) {
-        console.log('Views sync skipped:', e.message);
+        console.log('Views sync:', e.message);
       }
     }
 
@@ -667,7 +619,7 @@
       if (error) return showToast(error.message, true);
       showToast('हटा दिया गया'); editCloseBtn.click(); loadLeaderboard();
     };
-    refreshBtn.onclick = () => { loadLeaderboard(); trackAndLoadViews(); showToast('रिफ्रेश हो गया!'); };
+    refreshBtn.onclick = () => { loadLeaderboard(); trackAndLoadViews(true); showToast('रिफ्रेश हो गया!'); };
     rulesToggleBtn.onclick = () => rulesPanel.classList.toggle('hidden');
     adminBtn.onclick = () => { if (isAdmin) return showToast('एडमिन चालू है'); pinModal.classList.remove('hidden'); pinModal.classList.add('flex'); };
     pinCancelBtn.onclick = () => { pinModal.classList.add('hidden'); pinModal.classList.remove('flex'); };
@@ -678,12 +630,13 @@
         adminBar.classList.remove('hidden');
         pinInput.value = '';
         renderView();
+        trackAndLoadViews(true);
         showToast('एडमिन चालू! ✅');
       } else showToast('गलत PIN!', true);
     };
     logoutBtn.onclick = () => { isAdmin = false; adminBar.classList.add('hidden'); renderView(); showToast('लॉगआउट'); };
 
-    renderRanks(); loadLeaderboard(); trackAndLoadViews();
+    renderRanks(); loadLeaderboard(); trackAndLoadViews(false);
   </script>
 </body>
 </html>
