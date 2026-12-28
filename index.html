@@ -242,7 +242,7 @@
       </button>
     </div>
 
-    <!-- Clear Follow + Claim CTA for Visitors -->
+    <!-- Follow + Claim CTA -->
     <div class="relative z-10 px-3 mb-2.5">
       <button id="openFollowModalBtn" class="follow-cta w-full py-2.5 px-3.5 rounded-xl flex items-center justify-between text-white">
         <div class="text-left">
@@ -253,7 +253,7 @@
       </button>
     </div>
 
-    <!-- Rules & How to Play Panel -->
+    <!-- Rules Panel -->
     <div id="rulesPanel" class="relative z-10 mx-3 glass-card p-3.5 mb-3 hidden text-xs space-y-2.5 text-slate-100">
       <div class="font-extrabold text-amber-300 text-sm">🎯 मेला चैंपियन कैसे खेलें?</div>
       <div class="bg-indigo-950/60 p-2.5 rounded-xl border border-indigo-400/25 space-y-1 text-[11px] text-indigo-100">
@@ -272,13 +272,18 @@
       </div>
     </div>
 
-    <!-- Past Winners (Hall of Fame) Compact Box -->
+    <!-- Past Winners (Hall of Fame) -->
     <div id="winnersBox" class="relative z-10 mx-3 mb-3 glass-card px-3 py-2.5 hidden">
       <div class="flex items-center justify-between mb-1.5">
         <span class="text-xs font-extrabold text-amber-300">🏆 पिछले चैंपियन (Hall of Fame)</span>
         <span class="text-[10px] text-indigo-200/80">हर हफ्ते के विनर</span>
       </div>
       <div id="winnersList" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+    </div>
+
+    <!-- Public Notice when Frozen (Public still sees old leaderboard below!) -->
+    <div id="publicFreezeBanner" class="relative z-10 mx-3 mb-2.5 hidden bg-amber-500/15 border border-amber-400/45 rounded-xl px-3 py-2 text-center">
+      <div class="text-[11.5px] font-bold text-amber-200">⏳ नए हफ्ते के पॉइंट्स जुड़ रहे हैं! रविवार को नया स्कोर अपडेट होगा 🏆</div>
     </div>
 
     <!-- Admin Control Bar -->
@@ -293,36 +298,19 @@
       <div class="grid grid-cols-2 gap-2">
         <button id="addPlayerBtn" class="gold-btn py-1.5 px-2 text-xs">➕ नया खिलाड़ी</button>
         <button id="openReqBtn" class="py-1.5 px-2 rounded-xl bg-indigo-500/30 border border-amber-400/50 text-amber-200 text-xs font-extrabold">📩 रिक्वेस्ट (0)</button>
-        <button id="suspenseToggleBtn" class="py-1.5 px-2 rounded-xl bg-slate-800 border border-slate-600 text-slate-100 text-xs font-bold">🔒 सस्पेंस मोड: बंद</button>
+        <button id="freezeToggleBtn" class="py-1.5 px-2 rounded-xl bg-sky-600/30 border border-sky-400/50 text-sky-100 text-xs font-bold">❄️ पब्लिक स्कोर फ्रीज़ करें</button>
         <button id="openWinnersAdminBtn" class="py-1.5 px-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold">🏆 विनर / हफ्ता</button>
       </div>
-      <div id="adminSuspenseNotice" class="hidden text-[11px] text-amber-200 bg-amber-500/15 border border-amber-400/40 rounded-lg px-2.5 py-1.5 text-center font-semibold">
-        🔒 सस्पेंस मोड चालू है — पब्लिक को पॉइंट्स छुपे दिख रहे हैं, सिर्फ़ तुम्हें दिख रहे हैं।
+      <div id="adminFreezeNotice" class="hidden text-[11px] text-amber-200 bg-amber-500/15 border border-amber-400/40 rounded-lg px-2.5 py-1.5 text-center font-semibold">
+        ❄️ पब्लिक को पुराना स्कोर दिख रहा है। तुम नए पॉइंट्स जोड़ते रहो—रविवार को ऊपर "🚀 नया रिजल्ट पब्लिक करें" दबा देना!
       </div>
     </div>
 
-    <!-- Public Suspense Mode Card (Shown to public when Suspense Mode is ON) -->
-    <div id="publicSuspenseCard" class="relative z-10 mx-3 my-4 glass-card p-6 text-center hidden border-amber-400/50">
-      <div class="text-4xl mb-2">⏳🔒</div>
-      <h2 class="text-lg font-black text-amber-300 mb-1.5">सस्पेंस मोड चालू है!</h2>
-      <p class="text-xs text-indigo-100 leading-relaxed mb-3">
-        इस हफ्ते के सभी खिलाड़ियों के पॉइंट्स जोड़े जा रहे हैं।<br/>
-        <b>रविवार</b> को फाइनल लीडरबोर्ड और नया चैंपियन लाइव होगा! 🏆
-      </p>
-      <div class="inline-block px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-[11px] font-bold text-amber-200">
-        तब तक पहेलियों का सही जवाब देते रहो! 👇
-      </div>
-    </div>
-
-    <!-- Main Leaderboard Wrapper (Hidden for public when Suspense Mode is ON) -->
+    <!-- Main Leaderboard Wrapper (ALWAYS VISIBLE!) -->
     <div id="leaderboardWrapper">
-      <!-- Rank Tabs -->
       <div id="rankStrip" class="relative z-10 flex gap-2 overflow-x-auto px-3 pb-2 no-scrollbar"></div>
-
-      <!-- Pure CSS 3D Top 3 Podium -->
       <div id="podiumSection" class="relative z-10"></div>
 
-      <!-- Rank 4+ Dynamic List -->
       <div class="relative z-10 px-3 mb-5">
         <div class="flex items-center justify-between gap-2 mb-2.5">
           <h2 class="text-sm font-extrabold text-amber-300 whitespace-nowrap">बाकी खिलाड़ी (Rank 4+)</h2>
@@ -334,7 +322,6 @@
         </div>
       </div>
 
-      <!-- Non-Follower Zone -->
       <div class="relative z-10 px-3">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <h2 class="text-sm font-extrabold text-indigo-200 whitespace-nowrap">🔒 दर्शक ज़ोन (बिना फ़ॉलो वाले)</h2>
@@ -515,9 +502,9 @@
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     const $ = id => document.getElementById(id);
 
-    let isAdmin = false, allPlayers = [], allRequests = [], allWinners = [];
+    let isAdmin = false, allPlayers = [], publicSnapshot = null, allRequests = [], allWinners = [];
     let editingId = null, activeRankKey = 'mela', totalViews = 0;
-    let isSuspense = false, currentRound = 'Season 1 • Week 2';
+    let isFrozen = false, currentRound = 'Season 1 • Week 2';
 
     function esc(s) {
       return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
@@ -527,7 +514,7 @@
       t.textContent = msg;
       t.style.background = isErr ? '#ef4444' : '#10b981';
       t.style.display = 'block';
-      setTimeout(() => (t.style.display = 'none'), 3000);
+      setTimeout(() => (t.style.display = 'none'), 3200);
     }
     function getRank(pts) {
       let c = RANKS[0];
@@ -544,23 +531,17 @@
       $('roundBadge').textContent = `🎪 @mind.mela • ${currentRound}`;
       $('roundInput').value = currentRound;
 
-      const sBtn = $('suspenseToggleBtn');
-      if (isSuspense) {
-        sBtn.textContent = '🌍 पब्लिक लाइव करें';
-        sBtn.className = 'py-1.5 px-2 rounded-xl bg-emerald-600/30 border border-emerald-400/60 text-emerald-200 text-xs font-extrabold';
+      const fBtn = $('freezeToggleBtn');
+      if (isFrozen) {
+        fBtn.textContent = '🚀 नया रिजल्ट पब्लिक करें';
+        fBtn.className = 'py-1.5 px-2 rounded-xl bg-emerald-600/35 border border-emerald-400/70 text-emerald-200 text-xs font-extrabold';
       } else {
-        sBtn.textContent = '🔒 सस्पेंस मोड: बंद';
-        sBtn.className = 'py-1.5 px-2 rounded-xl bg-slate-800 border border-slate-600 text-slate-100 text-xs font-bold';
+        fBtn.textContent = '❄️ पब्लिक स्कोर फ्रीज़ करें';
+        fBtn.className = 'py-1.5 px-2 rounded-xl bg-sky-600/30 border border-sky-400/50 text-sky-100 text-xs font-bold';
       }
 
-      if (isSuspense && !isAdmin) {
-        $('publicSuspenseCard').classList.remove('hidden');
-        $('leaderboardWrapper').classList.add('hidden');
-      } else {
-        $('publicSuspenseCard').classList.add('hidden');
-        $('leaderboardWrapper').classList.remove('hidden');
-      }
-      $('adminSuspenseNotice').classList.toggle('hidden', !(isSuspense && isAdmin));
+      $('publicFreezeBanner').classList.toggle('hidden', !(isFrozen && !isAdmin));
+      $('adminFreezeNotice').classList.toggle('hidden', !(isFrozen && isAdmin));
     }
 
     async function loadSiteStats(forceReadOnly = false) {
@@ -568,9 +549,11 @@
         const { data: row } = await sb.from(STATS_TABLE).select('*').eq('id', 1).single();
         if (row) {
           totalViews = Number(row.views) || 0;
-          isSuspense = !!row.is_suspense;
+          isFrozen = !!row.is_frozen;
+          publicSnapshot = Array.isArray(row.public_snapshot) ? row.public_snapshot : null;
           if (row.current_round) currentRound = row.current_round;
           applySiteStateUI();
+          renderView();
         }
         if (!forceReadOnly && !sessionStorage.getItem('mm_viewed')) {
           const { data: rpcVal, error: rpcErr } = await sb.rpc('increment_views');
@@ -735,8 +718,11 @@
     }
 
     function renderView() {
+      // If frozen and viewer is NOT admin, show the saved old snapshot!
+      const sourceList = (!isAdmin && isFrozen && publicSnapshot) ? publicSnapshot : allPlayers;
+
       const followers = [], nonFollowers = [];
-      for (const p of allPlayers) {
+      for (const p of sourceList) {
         const isF = p.follower_status ? (p.follower_status !== 'unfollowed' && p.follower_status !== 'non_follower') : true;
         const item = {
           ...p,
@@ -868,6 +854,36 @@
       showToast('हटा दिया गया'); $('editCloseBtn').click(); loadLeaderboard();
     };
 
+    // Freeze / Publish Toggle (Snapshot System)
+    $('freezeToggleBtn').onclick = async () => {
+      try {
+        if (!isFrozen) {
+          // Freeze current public view by saving snapshot of allPlayers
+          const { error } = await sb.from(STATS_TABLE).update({
+            is_frozen: true,
+            public_snapshot: allPlayers
+          }).eq('id', 1);
+          if (error) throw error;
+          isFrozen = true;
+          publicSnapshot = JSON.parse(JSON.stringify(allPlayers));
+          applySiteStateUI();
+          showToast('❄️ पब्लिक स्कोर फ्रीज़ हो गया! अब तुम चुप-चाप नए पॉइंट्स जोड़ सकते हो');
+        } else {
+          // Publish all new points live to public
+          const { error } = await sb.from(STATS_TABLE).update({
+            is_frozen: false,
+            public_snapshot: null
+          }).eq('id', 1);
+          if (error) throw error;
+          isFrozen = false;
+          publicSnapshot = null;
+          applySiteStateUI();
+          renderView();
+          showToast('🚀 सभी नए पॉइंट्स अब पब्लिक के लिए लाइव हो गए!');
+        }
+      } catch (e) { showToast('Error: ' + e.message, true); }
+    };
+
     // Follow Claim Handlers
     $('openFollowModalBtn').onclick = () => { $('followModal').classList.remove('hidden'); $('followModal').classList.add('flex'); };
     $('followCloseBtn').onclick = () => { $('followModal').classList.add('hidden'); $('followModal').classList.remove('flex'); };
@@ -885,23 +901,9 @@
       } catch (e) { showToast('Error: ' + e.message, true); }
     };
 
-    // Admin Requests Modal Handlers
     $('openReqBtn').onclick = () => { loadRequests(); $('requestsModal').classList.remove('hidden'); $('requestsModal').classList.add('flex'); };
     $('reqCloseBtn').onclick = () => { $('requestsModal').classList.add('hidden'); $('requestsModal').classList.remove('flex'); };
 
-    // Suspense Mode Toggle
-    $('suspenseToggleBtn').onclick = async () => {
-      const nextState = !isSuspense;
-      try {
-        const { error } = await sb.from(STATS_TABLE).update({ is_suspense: nextState }).eq('id', 1);
-        if (error) throw error;
-        isSuspense = nextState;
-        applySiteStateUI();
-        showToast(isSuspense ? '🔒 सस्पेंस मोड चालू! पब्लिक को लीडरबोर्ड छुप गया' : '🌍 लीडरबोर्ड अब पब्लिक लाइव है!');
-      } catch (e) { showToast('Error: ' + e.message, true); }
-    };
-
-    // Winners & Round Modal Handlers
     $('openWinnersAdminBtn').onclick = () => { $('winnersModal').classList.remove('hidden'); $('winnersModal').classList.add('flex'); };
     $('winnersCloseBtn').onclick = () => { $('winnersModal').classList.add('hidden'); $('winnersModal').classList.remove('flex'); };
     $('saveRoundBtn').onclick = async () => {
@@ -937,7 +939,6 @@
       } catch (e) { showToast('Error: ' + e.message, true); }
     };
 
-    // General & Admin Auth
     $('refreshBtn').onclick = () => { loadLeaderboard(); loadSiteStats(true); loadWinners(); if (isAdmin) loadRequests(); showToast('रिफ्रेश हो गया!'); };
     $('rulesToggleBtn').onclick = () => $('rulesPanel').classList.toggle('hidden');
     $('adminBtn').onclick = () => { if (isAdmin) return showToast('एडमिन चालू है'); $('pinModal').classList.remove('hidden'); $('pinModal').classList.add('flex'); };
