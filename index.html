@@ -49,6 +49,11 @@
       border-radius: 12px;
       box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
     }
+    .follow-cta {
+      background: linear-gradient(135deg, #10b981 0%, #059669 55%, #047857 100%);
+      border: 1px solid rgba(110, 231, 183, 0.55);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
     .glass-btn {
       background: linear-gradient(180deg, rgba(44, 40, 88, 0.9) 0%, rgba(18, 16, 44, 0.95) 100%);
       border: 1px solid rgba(250, 204, 21, 0.3);
@@ -165,16 +170,16 @@
       box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
     }
     .glass-card {
-      background: linear-gradient(180deg, rgba(24, 26, 62, 0.92) 0%, rgba(12, 14, 36, 0.96) 100%);
-      border: 1px solid rgba(245, 196, 81, 0.3);
+      background: linear-gradient(180deg, rgba(24, 26, 62, 0.94) 0%, rgba(12, 14, 36, 0.98) 100%);
+      border: 1px solid rgba(245, 196, 81, 0.32);
       backdrop-filter: blur(12px);
       border-radius: 16px;
     }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: #10b981; color: #fff; padding: 10px 18px;
-      border-radius: 999px; font-size: 13px; font-weight: 700;
-      z-index: 999; display: none;
+      border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      z-index: 999; display: none; text-align: center; max-width: 90%;
     }
   </style>
 </head>
@@ -221,26 +226,43 @@
           <text x="50" y="51" text-anchor="middle" fill="#facc15" font-size="18" font-weight="900">?</text>
         </svg>
       </div>
-      <div class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200 text-[11px] font-bold mb-1">
-        🎪 @mind.mela • हर रविवार विनर
+      <div id="roundBadge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-200 text-[11px] font-bold mb-1">
+        🎪 @mind.mela • Season 1 • Week 2
       </div>
-      <h1 class="text-[26px] font-black gold-title tracking-tight leading-tight">मेला चैंपियन लीडरबोर्ड</h1>
-      <p class="text-[11.5px] text-indigo-200/90 mt-0.5">सही जवाब दो, रैंक चढ़ो, चैंपियन बनो!</p>
+      <h1 class="text-[25px] font-black gold-title tracking-tight leading-tight">मेला चैंपियन लीडरबोर्ड</h1>
+      <p class="text-[11.5px] text-indigo-200/90 mt-0.5">पहेली का सही जवाब दो • पॉइंट्स बढ़ाओ • रविवार को जीतो!</p>
     </div>
 
     <!-- Action Bar -->
-    <div class="relative z-10 flex items-center justify-center gap-2.5 px-3 mb-3">
-      <button id="refreshBtn" class="glass-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-100">🔄 रिफ्रेश</button>
-      <button id="rulesToggleBtn" class="glass-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-amber-200">📜 नियम</button>
-      <button id="adminBtn" class="glass-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-amber-300 flex items-center gap-1.5">
+    <div class="relative z-10 flex items-center justify-center gap-2 px-3 mb-2.5">
+      <button id="refreshBtn" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-100">🔄 रिफ्रेश</button>
+      <button id="rulesToggleBtn" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-bold text-amber-200">📜 कैसे खेलें?</button>
+      <button id="adminBtn" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-bold text-amber-300 flex items-center gap-1.5">
         🔐 एडमिन <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
       </button>
     </div>
 
-    <!-- Rules Panel -->
-    <div id="rulesPanel" class="relative z-10 mx-3 glass-card p-3.5 mb-3 hidden text-xs space-y-2 text-slate-100">
-      <div class="font-bold text-amber-300 text-sm">📌 मेला चैंपियन नियम & पॉइंट्स</div>
-      <div class="grid grid-cols-2 gap-2">
+    <!-- Clear Follow + Claim CTA for Visitors -->
+    <div class="relative z-10 px-3 mb-2.5">
+      <button id="openFollowModalBtn" class="follow-cta w-full py-2.5 px-3.5 rounded-xl flex items-center justify-between text-white">
+        <div class="text-left">
+          <div class="text-xs font-extrabold">➕ @mind.mela फ़ॉलो करें & +5 पॉइंट्स पाएं</div>
+          <div class="text-[10px] text-emerald-100/90">फ़ॉलो करने के बाद अपना @username यहाँ क्लेम करें</div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-white/20 text-[11px] font-black shrink-0">क्लेम ›</span>
+      </button>
+    </div>
+
+    <!-- Rules & How to Play Panel -->
+    <div id="rulesPanel" class="relative z-10 mx-3 glass-card p-3.5 mb-3 hidden text-xs space-y-2.5 text-slate-100">
+      <div class="font-extrabold text-amber-300 text-sm">🎯 मेला चैंपियन कैसे खेलें?</div>
+      <div class="bg-indigo-950/60 p-2.5 rounded-xl border border-indigo-400/25 space-y-1 text-[11px] text-indigo-100">
+        <div>1️⃣ <b>@mind.mela</b> को Instagram पर फ़ॉलो करें और ऊपर बटन से +5 पॉइंट्स क्लेम करें।</div>
+        <div>2️⃣ रोज़ आने वाली पहेली रील के कमेंट में सही जवाब दें और वीडियो लाइक करें।</div>
+        <div>3️⃣ हर <b>रविवार</b> को टॉप रैंक वाले खिलाड़ी को <b>मेला चैंपियन</b> चुना जाता है! 🏆</div>
+      </div>
+      <div class="font-bold text-amber-200 text-xs pt-0.5">📌 पॉइंट्स टेबल:</div>
+      <div class="grid grid-cols-2 gap-2 text-[11px]">
         <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">✅ सही जवाब (फ़ॉलोअर): <b class="text-green-400">+10</b></div>
         <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">🔒 सही जवाब (बिना फ़ॉलो): <b class="text-amber-300">+5</b></div>
         <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">➕ फ़ॉलो बोनस: <b class="text-green-400">+5</b></div>
@@ -250,49 +272,143 @@
       </div>
     </div>
 
-    <!-- Rank Tabs -->
-    <div id="rankStrip" class="relative z-10 flex gap-2 overflow-x-auto px-3 pb-2 no-scrollbar"></div>
+    <!-- Past Winners (Hall of Fame) Compact Box -->
+    <div id="winnersBox" class="relative z-10 mx-3 mb-3 glass-card px-3 py-2.5 hidden">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-xs font-extrabold text-amber-300">🏆 पिछले चैंपियन (Hall of Fame)</span>
+        <span class="text-[10px] text-indigo-200/80">हर हफ्ते के विनर</span>
+      </div>
+      <div id="winnersList" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+    </div>
 
-    <!-- Admin Bar -->
-    <div id="adminBar" class="relative z-10 mx-3 glass-card p-2.5 mb-2 hidden border-amber-400/60">
-      <div class="flex items-center justify-between gap-2 flex-wrap">
+    <!-- Admin Control Bar -->
+    <div id="adminBar" class="relative z-10 mx-3 glass-card p-3 mb-3 hidden border-amber-400/60 space-y-2">
+      <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <span class="text-xs font-bold text-green-400">✅ एडमिन</span>
+          <span class="text-xs font-extrabold text-green-400">✅ एडमिन पैनल</span>
           <span id="adminViewsBadge" class="px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/40 text-[11px] font-extrabold text-amber-200">👁️ ... व्यूज़</span>
         </div>
-        <div class="flex gap-2">
-          <button id="addPlayerBtn" class="gold-btn px-3 py-1 text-xs">➕ नया खिलाड़ी</button>
-          <button id="logoutBtn" class="px-2.5 py-1 rounded-lg bg-red-500/20 border border-red-400/40 text-red-300 text-xs font-bold">लॉगआउट</button>
+        <button id="logoutBtn" class="px-2.5 py-1 rounded-lg bg-red-500/20 border border-red-400/40 text-red-300 text-[11px] font-bold">लॉगआउट</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="addPlayerBtn" class="gold-btn py-1.5 px-2 text-xs">➕ नया खिलाड़ी</button>
+        <button id="openReqBtn" class="py-1.5 px-2 rounded-xl bg-indigo-500/30 border border-amber-400/50 text-amber-200 text-xs font-extrabold">📩 रिक्वेस्ट (0)</button>
+        <button id="suspenseToggleBtn" class="py-1.5 px-2 rounded-xl bg-slate-800 border border-slate-600 text-slate-100 text-xs font-bold">🔒 सस्पेंस मोड: बंद</button>
+        <button id="openWinnersAdminBtn" class="py-1.5 px-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold">🏆 विनर / हफ्ता</button>
+      </div>
+      <div id="adminSuspenseNotice" class="hidden text-[11px] text-amber-200 bg-amber-500/15 border border-amber-400/40 rounded-lg px-2.5 py-1.5 text-center font-semibold">
+        🔒 सस्पेंस मोड चालू है — पब्लिक को पॉइंट्स छुपे दिख रहे हैं, सिर्फ़ तुम्हें दिख रहे हैं।
+      </div>
+    </div>
+
+    <!-- Public Suspense Mode Card (Shown to public when Suspense Mode is ON) -->
+    <div id="publicSuspenseCard" class="relative z-10 mx-3 my-4 glass-card p-6 text-center hidden border-amber-400/50">
+      <div class="text-4xl mb-2">⏳🔒</div>
+      <h2 class="text-lg font-black text-amber-300 mb-1.5">सस्पेंस मोड चालू है!</h2>
+      <p class="text-xs text-indigo-100 leading-relaxed mb-3">
+        इस हफ्ते के सभी खिलाड़ियों के पॉइंट्स जोड़े जा रहे हैं।<br/>
+        <b>रविवार</b> को फाइनल लीडरबोर्ड और नया चैंपियन लाइव होगा! 🏆
+      </p>
+      <div class="inline-block px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-[11px] font-bold text-amber-200">
+        तब तक पहेलियों का सही जवाब देते रहो! 👇
+      </div>
+    </div>
+
+    <!-- Main Leaderboard Wrapper (Hidden for public when Suspense Mode is ON) -->
+    <div id="leaderboardWrapper">
+      <!-- Rank Tabs -->
+      <div id="rankStrip" class="relative z-10 flex gap-2 overflow-x-auto px-3 pb-2 no-scrollbar"></div>
+
+      <!-- Pure CSS 3D Top 3 Podium -->
+      <div id="podiumSection" class="relative z-10"></div>
+
+      <!-- Rank 4+ Dynamic List -->
+      <div class="relative z-10 px-3 mb-5">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h2 class="text-sm font-extrabold text-amber-300 whitespace-nowrap">बाकी खिलाड़ी (Rank 4+)</h2>
+          <div class="flex-1 h-[1px] bg-gradient-to-r from-amber-400/45 to-transparent"></div>
+          <span id="followerCount" class="text-[11px] font-bold text-indigo-200 whitespace-nowrap">0 खिलाड़ी</span>
+        </div>
+        <div id="championsList" class="space-y-2.5">
+          <div class="rank-card p-4 text-center text-xs text-indigo-200">लोड हो रहा है...</div>
         </div>
       </div>
-    </div>
 
-    <!-- Pure CSS 3D Top 3 Podium -->
-    <div id="podiumSection" class="relative z-10"></div>
-
-    <!-- Rank 4+ Dynamic List -->
-    <div class="relative z-10 px-3 mb-5">
-      <div class="flex items-center justify-between gap-2 mb-2.5">
-        <h2 class="text-sm font-extrabold text-amber-300 whitespace-nowrap">बाकी खिलाड़ी (Rank 4+)</h2>
-        <div class="flex-1 h-[1px] bg-gradient-to-r from-amber-400/45 to-transparent"></div>
-        <span id="followerCount" class="text-[11px] font-bold text-indigo-200 whitespace-nowrap">0 खिलाड़ी</span>
-      </div>
-      <div id="championsList" class="space-y-2.5">
-        <div class="rank-card p-4 text-center text-xs text-indigo-200">लोड हो रहा है...</div>
+      <!-- Non-Follower Zone -->
+      <div class="relative z-10 px-3">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <h2 class="text-sm font-extrabold text-indigo-200 whitespace-nowrap">🔒 दर्शक ज़ोन (बिना फ़ॉलो वाले)</h2>
+          <div class="flex-1 h-[1px] bg-gradient-to-r from-indigo-400/30 to-transparent"></div>
+          <span id="nonFollowerCount" class="text-[11px] font-bold text-indigo-300">0</span>
+        </div>
+        <p class="text-[10.5px] text-indigo-200/75 mb-2">
+          चैंपियन ट्रॉफी जीतने और पूरे +10 पॉइंट्स पाने के लिए <b>@mind.mela</b> को फ़ॉलो करें।
+        </p>
+        <div id="nonFollowersList" class="space-y-2"></div>
       </div>
     </div>
+  </div>
 
-    <!-- Non-Follower Zone -->
-    <div class="relative z-10 px-3">
-      <div class="flex items-center justify-between gap-2 mb-1.5">
-        <h2 class="text-sm font-extrabold text-indigo-200 whitespace-nowrap">🔒 दर्शक ज़ोन (बिना फ़ॉलो वाले)</h2>
-        <div class="flex-1 h-[1px] bg-gradient-to-r from-indigo-400/30 to-transparent"></div>
-        <span id="nonFollowerCount" class="text-[11px] font-bold text-indigo-300">0</span>
+  <!-- Visitor Follow & Claim Modal -->
+  <div id="followModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-4 z-50">
+    <div class="glass-card w-full max-w-xs p-5 border-emerald-400/50">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold text-emerald-300">➕ +5 फ़ॉलो पॉइंट्स पाएं</h3>
+        <button id="followCloseBtn" class="text-slate-200 text-lg font-bold px-1">&times;</button>
       </div>
-      <p class="text-[10.5px] text-indigo-200/75 mb-2">
-        चैंपियन ट्रॉफी जीतने और पूरे +10 पॉइंट्स पाने के लिए <b>@mind.mela</b> को फ़ॉलो करें।
-      </p>
-      <div id="nonFollowersList" class="space-y-2"></div>
+      <div class="space-y-3 text-xs">
+        <div class="bg-slate-950/80 p-3 rounded-xl border border-indigo-400/25">
+          <div class="font-bold text-amber-200 mb-2">स्टेप 1: पहले Instagram पर फ़ॉलो करें</div>
+          <a href="https://www.instagram.com/mind.mela/" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2 rounded-lg bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white font-extrabold text-xs">
+            📸 @mind.mela खोलें & फ़ॉलो करें
+          </a>
+        </div>
+        <div class="bg-slate-950/80 p-3 rounded-xl border border-emerald-400/30">
+          <div class="font-bold text-emerald-300 mb-2">स्टेप 2: अपना Instagram @username भेजें</div>
+          <input id="claimUsernameInput" type="text" placeholder="जैसे: @rahul_01" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-indigo-400/40 text-white text-xs mb-2.5 focus:outline-none focus:border-emerald-400" />
+          <button id="submitClaimBtn" class="w-full follow-cta py-2 rounded-lg text-white font-extrabold text-xs">✅ फ़ॉलो कर लिया, रिक्वेस्ट भेजें</button>
+        </div>
+        <p class="text-[10.5px] text-indigo-200/80 text-center">एडमिन चेक करके तुरंत आपके +5 पॉइंट्स जोड़ देंगे।</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Follow Requests Modal -->
+  <div id="requestsModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-3 z-50">
+    <div class="glass-card w-full max-w-sm p-4 border-amber-400/50 max-h-[80vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="reqModalTitle" class="text-base font-extrabold text-amber-300">📩 फ़ॉलो रिक्वेस्ट</h3>
+        <button id="reqCloseBtn" class="text-slate-200 text-lg font-bold px-1">&times;</button>
+      </div>
+      <p class="text-[11px] text-indigo-200/80 mb-2.5">Instagram पर चेक करके <b>अप्रूव</b> दबाएं—खिलाड़ी अपने आप फ़ॉलोअर (+5 pts) बन जाएगा।</p>
+      <div id="requestsList" class="space-y-2 overflow-y-auto flex-1 pr-0.5"></div>
+    </div>
+  </div>
+
+  <!-- Admin Winners & Round Settings Modal -->
+  <div id="winnersModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-3 z-50 overflow-y-auto">
+    <div class="glass-card w-full max-w-sm p-4 my-4 border-amber-400/50 space-y-3 text-xs">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-amber-300">🏆 हफ्ता और विनर सेटिंग</h3>
+        <button id="winnersCloseBtn" class="text-slate-200 text-lg font-bold px-1">&times;</button>
+      </div>
+      <div class="bg-slate-950/75 p-3 rounded-xl border border-indigo-400/25 space-y-2">
+        <label class="block font-bold text-amber-200">अभी कौन सा हफ्ता चल रहा है?</label>
+        <div class="flex gap-2">
+          <input id="roundInput" type="text" placeholder="Season 1 • Week 2" class="flex-1 px-2.5 py-2 rounded-lg bg-slate-900 border border-indigo-400/40 text-white" />
+          <button id="saveRoundBtn" class="gold-btn px-3 py-2 text-xs">सेव</button>
+        </div>
+      </div>
+      <div class="bg-slate-950/75 p-3 rounded-xl border border-amber-400/30 space-y-2">
+        <div class="font-bold text-amber-200">➕ नया पिछला विनर जोड़ें</div>
+        <input id="winRoundInput" type="text" placeholder="जैसे: Season 1 • Week 2" class="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-indigo-400/40 text-white" />
+        <input id="winUserInput" type="text" placeholder="विनर का @username" class="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-indigo-400/40 text-white" />
+        <button id="addWinnerBtn" class="w-full gold-btn py-2 text-xs">🏆 विनर लिस्ट में जोड़ें</button>
+      </div>
+      <div>
+        <div class="font-bold text-indigo-200 mb-1.5">मौजूदा विनर लिस्ट:</div>
+        <div id="adminWinnersList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+      </div>
     </div>
   </div>
 
@@ -308,7 +424,7 @@
     </div>
   </div>
 
-  <!-- Edit / Add Modal -->
+  <!-- Edit / Add Player Modal -->
   <div id="editModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-3 z-50 overflow-y-auto">
     <div class="glass-card w-full max-w-sm p-4 my-4 border-amber-400/50">
       <div class="flex items-center justify-between mb-3">
@@ -387,6 +503,8 @@
     const ADMIN_PIN = '@INDIAN';
     const PLAYERS_TABLE = 'mind_mela_players';
     const STATS_TABLE = 'mind_mela_stats';
+    const REQ_TABLE = 'mind_mela_requests';
+    const WINNERS_TABLE = 'mind_mela_winners';
     const RANKS = [
       { key: 'mela', name: 'मेला मेहमान', min: 0, max: 39, icon: '🎡' },
       { key: 'bronze', name: 'ब्रॉन्ज़ झूला', min: 40, max: 99, icon: '🥉' },
@@ -395,14 +513,21 @@
       { key: 'platinum', name: 'प्लैटिनम', min: 300, max: 999999, icon: '💎' },
     ];
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    let isAdmin = false, allPlayers = [], editingId = null, activeRankKey = 'mela', totalViews = 0;
+    const $ = id => document.getElementById(id);
 
+    let isAdmin = false, allPlayers = [], allRequests = [], allWinners = [];
+    let editingId = null, activeRankKey = 'mela', totalViews = 0;
+    let isSuspense = false, currentRound = 'Season 1 • Week 2';
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
     function showToast(msg, isErr = false) {
-      const t = document.getElementById('toast');
+      const t = $('toast');
       t.textContent = msg;
       t.style.background = isErr ? '#ef4444' : '#10b981';
       t.style.display = 'block';
-      setTimeout(() => (t.style.display = 'none'), 2800);
+      setTimeout(() => (t.style.display = 'none'), 3000);
     }
     function getRank(pts) {
       let c = RANKS[0];
@@ -414,38 +539,147 @@
       return (ans * (s.is_following ? 10 : 5)) + (likes * 2) + (sun * 20) + (s.is_following ? 5 : 0) + (s.unfollow_penalty ? -15 : 0) + ext;
     }
 
-    function updateViewsUI(v) {
-      totalViews = Number(v) || 0;
-      document.getElementById('adminViewsBadge').textContent = `👁️ ${totalViews} व्यूज़`;
+    function applySiteStateUI() {
+      $('adminViewsBadge').textContent = `👁️ ${totalViews} व्यूज़`;
+      $('roundBadge').textContent = `🎪 @mind.mela • ${currentRound}`;
+      $('roundInput').value = currentRound;
+
+      const sBtn = $('suspenseToggleBtn');
+      if (isSuspense) {
+        sBtn.textContent = '🌍 पब्लिक लाइव करें';
+        sBtn.className = 'py-1.5 px-2 rounded-xl bg-emerald-600/30 border border-emerald-400/60 text-emerald-200 text-xs font-extrabold';
+      } else {
+        sBtn.textContent = '🔒 सस्पेंस मोड: बंद';
+        sBtn.className = 'py-1.5 px-2 rounded-xl bg-slate-800 border border-slate-600 text-slate-100 text-xs font-bold';
+      }
+
+      if (isSuspense && !isAdmin) {
+        $('publicSuspenseCard').classList.remove('hidden');
+        $('leaderboardWrapper').classList.add('hidden');
+      } else {
+        $('publicSuspenseCard').classList.add('hidden');
+        $('leaderboardWrapper').classList.remove('hidden');
+      }
+      $('adminSuspenseNotice').classList.toggle('hidden', !(isSuspense && isAdmin));
     }
 
-    async function trackAndLoadViews(forceReadOnly = false) {
+    async function loadSiteStats(forceReadOnly = false) {
       try {
-        const { data: row } = await sb.from(STATS_TABLE).select('views').eq('id', 1).single();
-        const current = row && row.views != null ? Number(row.views) : 0;
-        updateViewsUI(current);
-
+        const { data: row } = await sb.from(STATS_TABLE).select('*').eq('id', 1).single();
+        if (row) {
+          totalViews = Number(row.views) || 0;
+          isSuspense = !!row.is_suspense;
+          if (row.current_round) currentRound = row.current_round;
+          applySiteStateUI();
+        }
         if (!forceReadOnly && !sessionStorage.getItem('mm_viewed')) {
           const { data: rpcVal, error: rpcErr } = await sb.rpc('increment_views');
           if (!rpcErr && rpcVal != null) {
-            updateViewsUI(rpcVal);
+            totalViews = Number(rpcVal);
             sessionStorage.setItem('mm_viewed', '1');
+            applySiteStateUI();
           } else {
-            const nextVal = current + 1;
+            const nextVal = totalViews + 1;
             const { error: upErr } = await sb.from(STATS_TABLE).update({ views: nextVal }).eq('id', 1);
             if (!upErr) {
-              updateViewsUI(nextVal);
+              totalViews = nextVal;
               sessionStorage.setItem('mm_viewed', '1');
+              applySiteStateUI();
             }
           }
         }
-      } catch (e) {
-        console.log('Views sync:', e.message);
-      }
+      } catch (e) { console.log('Stats sync:', e.message); }
     }
 
+    async function loadWinners() {
+      try {
+        const { data } = await sb.from(WINNERS_TABLE).select('*').order('id', { ascending: false });
+        allWinners = data || [];
+        renderWinners();
+      } catch (e) { console.log('Winners load:', e.message); }
+    }
+
+    function renderWinners() {
+      const box = $('winnersBox');
+      if (!allWinners.length) {
+        box.classList.add('hidden');
+      } else {
+        box.classList.remove('hidden');
+        $('winnersList').innerHTML = allWinners.map(w => `
+          <div class="shrink-0 bg-slate-950/80 border border-amber-400/35 rounded-xl px-2.5 py-1.5">
+            <div class="text-[9.5px] text-amber-200/90 font-bold">${esc(w.round_label)}</div>
+            <div class="text-xs font-extrabold text-white">🥇 ${esc(w.username)}</div>
+          </div>`).join('');
+      }
+      $('adminWinnersList').innerHTML = !allWinners.length
+        ? `<div class="text-indigo-300 text-center py-2">अभी कोई विनर नहीं जुड़ा है।</div>`
+        : allWinners.map(w => `
+          <div class="flex items-center justify-between bg-slate-950/75 px-2.5 py-1.5 rounded-lg border border-indigo-400/20">
+            <div><span class="text-amber-300 font-bold">${esc(w.round_label)}:</span> <span class="text-white font-semibold">${esc(w.username)}</span></div>
+            <button onclick="deleteWinner(${w.id})" class="text-red-400 font-bold px-1.5">🗑️</button>
+          </div>`).join('');
+    }
+
+    async function loadRequests() {
+      try {
+        const { data } = await sb.from(REQ_TABLE).select('*').order('id', { ascending: false });
+        allRequests = data || [];
+        $('openReqBtn').textContent = `📩 रिक्वेस्ट (${allRequests.length})`;
+        $('reqModalTitle').textContent = `📩 फ़ॉलो रिक्वेस्ट (${allRequests.length})`;
+        renderRequestsList();
+      } catch (e) { console.log('Req load:', e.message); }
+    }
+
+    function renderRequestsList() {
+      if (!allRequests.length) {
+        $('requestsList').innerHTML = `<div class="text-center text-xs text-indigo-200/80 py-6">कोई नई फ़ॉलो रिक्वेस्ट नहीं है! 🎉</div>`;
+        return;
+      }
+      $('requestsList').innerHTML = allRequests.map(req => `
+        <div class="bg-slate-950/85 border border-indigo-400/30 rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-white truncate">${esc(req.username)}</div>
+            <div class="text-[10px] text-amber-200/80">फ़ॉलो क्लेम • +5 pts</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="approveRequest(${req.id})" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">✅ अप्रूव</button>
+            <button onclick="rejectRequest(${req.id})" class="px-2.5 py-1.5 rounded-lg bg-red-600/80 text-white text-[11px] font-extrabold">❌ रिजेक्ट</button>
+          </div>
+        </div>`).join('');
+    }
+
+    window.approveRequest = async id => {
+      const req = allRequests.find(r => r.id === id);
+      if (!req) return;
+      try {
+        const existing = allPlayers.find(p => (p.username || '').toLowerCase() === req.username.toLowerCase());
+        if (existing) {
+          const { error } = await sb.from(PLAYERS_TABLE).update({ follower_status: 'follower' }).eq('id', existing.id);
+          if (error) throw error;
+        } else {
+          const { error } = await sb.from(PLAYERS_TABLE).insert([{
+            username: req.username, avatar_url: '', follower_status: 'follower',
+            correct_answers: 0, likes: 0, sunday_bonuses: 0, other_adjustment: 0
+          }]);
+          if (error) throw error;
+        }
+        await sb.from(REQ_TABLE).delete().eq('id', id);
+        showToast(`${req.username} को +5 पॉइंट्स मिल गए! ✅`);
+        await loadLeaderboard();
+        await loadRequests();
+      } catch (e) { showToast('Error: ' + e.message, true); }
+    };
+
+    window.rejectRequest = async id => {
+      try {
+        await sb.from(REQ_TABLE).delete().eq('id', id);
+        showToast('रिक्वेस्ट हटा दी गई ❌');
+        await loadRequests();
+      } catch (e) { showToast('Error: ' + e.message, true); }
+    };
+
     function renderRanks() {
-      document.getElementById('rankStrip').innerHTML = RANKS.map(r => `
+      $('rankStrip').innerHTML = RANKS.map(r => `
         <button onclick="selectRankTab('${r.key}')" class="rank-tab ${activeRankKey === r.key ? 'active' : ''}">
           <div class="text-[11px] font-extrabold whitespace-nowrap">${r.icon} ${r.name}</div>
           <div class="text-[9.5px] opacity-85">(${r.min}+ pts)</div>
@@ -464,16 +698,14 @@
               <div class="podium-avatar"><span class="text-slate-300 font-black text-xl">?</span></div>
             </div>
             <div class="podium-pts">खाली</div>
-            <div class="pillar pillar-${pos}">
-              <span class="pillar-num num-${pos}">${pos}</span>
-            </div>
+            <div class="pillar pillar-${pos}"><span class="pillar-num num-${pos}">${pos}</span></div>
           </div>`;
       }
       const av = p.avatar_url
-        ? `<img src="${p.avatar_url}" class="w-full h-full object-cover" onerror="this.style.display='none'"/>`
+        ? `<img src="${esc(p.avatar_url)}" class="w-full h-full object-cover" onerror="this.style.display='none'"/>`
         : `<span class="text-2xl">${trophy}</span>`;
       const editBtn = isAdmin
-        ? `<button onclick='openEditModal(${JSON.stringify(p).replace(/'/g,"&#39;")})' class="mb-1 text-[9.5px] px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold">✏️ एडिट</button>`
+        ? `<button onclick="openEditById(${p.id})" class="mb-1 text-[9.5px] px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold">✏️ एडिट</button>`
         : '';
       return `
         <div class="podium-col">
@@ -481,7 +713,7 @@
             ${crown}
             <div class="podium-avatar">${av}</div>
           </div>
-          <div class="podium-name name-${pos}">${p.username}</div>
+          <div class="podium-name name-${pos}">${esc(p.username)}</div>
           <div class="podium-pts">${p.total_points} पॉइंट्स</div>
           ${editBtn}
           <div class="pillar pillar-${pos}">
@@ -498,18 +730,17 @@
         allPlayers = data || [];
         renderView();
       } catch (e) {
-        document.getElementById('championsList').innerHTML = `<div class="rank-card p-4 text-center text-xs text-red-300">Error: ${e.message}</div>`;
+        $('championsList').innerHTML = `<div class="rank-card p-4 text-center text-xs text-red-300">Error: ${esc(e.message)}</div>`;
       }
     }
 
     function renderView() {
       const followers = [], nonFollowers = [];
       for (const p of allPlayers) {
-        const uname = p.username || 'Player';
         const isF = p.follower_status ? (p.follower_status !== 'unfollowed' && p.follower_status !== 'non_follower') : true;
         const item = {
           ...p,
-          username: uname,
+          username: p.username || 'Player',
           avatar_url: p.avatar_url || '',
           is_following: isF,
           unfollow_penalty: p.follower_status === 'unfollowed',
@@ -521,15 +752,14 @@
         item.total_points = calcStatsTotal(item);
         (isF ? followers : nonFollowers).push(item);
       }
-
       const r = RANKS.find(x => x.key === activeRankKey) || RANKS[0];
       const rf = followers.filter(p => p.total_points >= r.min && p.total_points <= r.max).sort((a, b) => b.total_points - a.total_points);
       nonFollowers.sort((a, b) => b.total_points - a.total_points);
 
-      document.getElementById('followerCount').textContent = `${rf.length} खिलाड़ी`;
-      document.getElementById('nonFollowerCount').textContent = `${nonFollowers.length}`;
+      $('followerCount').textContent = `${rf.length} खिलाड़ी`;
+      $('nonFollowerCount').textContent = `${nonFollowers.length}`;
 
-      document.getElementById('podiumSection').innerHTML = `
+      $('podiumSection').innerHTML = `
         <div class="podium-stage">
           <div class="podium-grid">
             ${renderPodiumCol(rf[1] || null, 2)}
@@ -539,104 +769,204 @@
         </div>`;
 
       const rest = rf.slice(3);
-      document.getElementById('championsList').innerHTML = rf.length === 0
+      $('championsList').innerHTML = rf.length === 0
         ? `<div class="rank-card p-4 text-center text-xs text-indigo-200">इस रैंक (${r.name}) में अभी कोई खिलाड़ी नहीं है।</div>`
         : rest.length === 0
           ? `<div class="rank-card p-3 text-center text-[11px] text-indigo-200/80">अभी इस रैंक के सभी खिलाड़ी ऊपर टॉप 3 पोडियम पर हैं।</div>`
           : rest.map((p, i) => cardHtml(p, i + 4, true)).join('');
 
-      document.getElementById('nonFollowersList').innerHTML = nonFollowers.length === 0
+      $('nonFollowersList').innerHTML = nonFollowers.length === 0
         ? `<div class="rank-card p-3.5 text-center text-[11px] text-indigo-300">अभी दर्शक ज़ोन में कोई नहीं है।</div>`
         : nonFollowers.map((p, i) => cardHtml(p, i + 1, false)).join('');
     }
 
     function cardHtml(p, pos, isF) {
       const avInner = p.avatar_url
-        ? `<img src="${p.avatar_url}" class="w-full h-full object-cover" onerror="this.style.display='none'"/>`
+        ? `<img src="${esc(p.avatar_url)}" class="w-full h-full object-cover" onerror="this.style.display='none'"/>`
         : `<span class="text-sm">${isF ? getRank(p.total_points).icon : '🔒'}</span>`;
       const ed = isAdmin
-        ? `<button onclick='openEditModal(${JSON.stringify(p).replace(/'/g,"&#39;")})' class="ml-1.5 px-2 py-1 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold">✏️</button>`
+        ? `<button onclick="openEditById(${p.id})" class="ml-1.5 px-2 py-1 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold">✏️</button>`
         : '';
       return `<div class="rank-card px-3 py-2.5 flex items-center justify-between ${!isF ? 'opacity-85' : ''}">
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="text-sm font-black text-indigo-200 w-5 text-center shrink-0">${isF ? pos : '🔒'}</span>
           <div class="charkha-ring"><div class="charkha-ring-inner">${avInner}</div></div>
           <div class="min-w-0">
-            <div class="font-extrabold text-sm text-white truncate">${p.username}</div>
+            <div class="font-extrabold text-sm text-white truncate">${esc(p.username)}</div>
             <div class="text-[10.5px] text-indigo-200/85">✅ ${p.correct_answers} जवाब • ❤️ ${p.likes} लाइक</div>
           </div>
         </div>
         <div class="flex items-center shrink-0 gap-1.5">
           <span class="${isF ? 'pts-pill' : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-indigo-200'}">${p.total_points} पॉइंट्स</span>
-          <span class="text-indigo-300/60 text-sm font-bold">›</span>
           ${ed}
         </div>
       </div>`;
     }
 
-    window.stepVal = (id, d) => { const el = document.getElementById(id); el.value = Math.max(0, (+el.value||0) + d); updateCalc(); };
+    window.stepVal = (id, d) => { const el = $(id); el.value = Math.max(0, (+el.value||0) + d); updateCalc(); };
     function updateCalc() {
-      const s = { correct_answers: eAnsF.value, likes: eLikes.value, sunday_bonuses: eSunday.value, other_adjustment: eExtra.value, is_following: eIsFollowing.checked, unfollow_penalty: eUnfollowed.checked };
+      const s = { correct_answers: $('eAnsF').value, likes: $('eLikes').value, sunday_bonuses: $('eSunday').value, other_adjustment: $('eExtra').value, is_following: $('eIsFollowing').checked, unfollow_penalty: $('eUnfollowed').checked };
       const t = calcStatsTotal(s), rk = getRank(t);
-      eCalcTotal.textContent = t; eCalcRank.textContent = `${rk.icon} ${rk.name}`;
+      $('eCalcTotal').textContent = t; $('eCalcRank').textContent = `${rk.icon} ${rk.name}`;
     }
     ['eAnsF','eLikes','eSunday','eExtra','eIsFollowing','eUnfollowed'].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateCalc);
-      document.getElementById(id).addEventListener('change', updateCalc);
+      $(id).addEventListener('input', updateCalc);
+      $(id).addEventListener('change', updateCalc);
     });
-    window.openEditModal = p => {
-      editingId = p ? p.id : null;
-      modalTitle.textContent = p ? '✏️ खिलाड़ी एडिट करें' : '➕ नया खिलाड़ी जोड़ें';
-      eUsername.value = p ? p.username : ''; eAvatar.value = p ? (p.avatar_url||'') : '';
-      eIsFollowing.checked = p ? !!p.is_following : true; eUnfollowed.checked = p ? !!p.unfollow_penalty : false;
-      eAnsF.value = p ? p.correct_answers : 0; eLikes.value = p ? p.likes : 0; eSunday.value = p ? p.sunday_bonuses : 0; eExtra.value = p ? p.other_adjustment : 0;
-      deleteBtn.classList.toggle('hidden', !p); updateCalc();
-      editModal.classList.remove('hidden'); editModal.classList.add('flex');
+
+    window.openEditById = id => {
+      const p = allPlayers.find(x => x.id === id);
+      if (p) openEditModal({
+        ...p,
+        is_following: p.follower_status ? (p.follower_status !== 'unfollowed' && p.follower_status !== 'non_follower') : true,
+        unfollow_penalty: p.follower_status === 'unfollowed'
+      });
     };
-    editCloseBtn.onclick = () => { editModal.classList.add('hidden'); editModal.classList.remove('flex'); };
-    addPlayerBtn.onclick = () => openEditModal(null);
-    savePlayerBtn.onclick = async () => {
-      let u = eUsername.value.trim(); if (!u) return showToast('Username डालें!', true);
+
+    function openEditModal(p) {
+      editingId = p ? p.id : null;
+      $('modalTitle').textContent = p ? '✏️ खिलाड़ी एडिट करें' : '➕ नया खिलाड़ी जोड़ें';
+      $('eUsername').value = p ? p.username : '';
+      $('eAvatar').value = p ? (p.avatar_url || '') : '';
+      $('eIsFollowing').checked = p ? !!p.is_following : true;
+      $('eUnfollowed').checked = p ? !!p.unfollow_penalty : false;
+      $('eAnsF').value = p ? (p.correct_answers || 0) : 0;
+      $('eLikes').value = p ? (p.likes || 0) : 0;
+      $('eSunday').value = p ? (p.sunday_bonuses || 0) : 0;
+      $('eExtra').value = p ? (p.other_adjustment || 0) : 0;
+      $('deleteBtn').classList.toggle('hidden', !p);
+      updateCalc();
+      $('editModal').classList.remove('hidden'); $('editModal').classList.add('flex');
+    }
+
+    $('editCloseBtn').onclick = () => { $('editModal').classList.add('hidden'); $('editModal').classList.remove('flex'); };
+    $('addPlayerBtn').onclick = () => openEditModal(null);
+
+    $('savePlayerBtn').onclick = async () => {
+      let u = $('eUsername').value.trim(); if (!u) return showToast('Username डालें!', true);
       if (!u.startsWith('@')) u = '@' + u;
       const payload = {
         username: u,
-        avatar_url: eAvatar.value.trim(),
-        follower_status: eUnfollowed.checked ? 'unfollowed' : (eIsFollowing.checked ? 'follower' : 'non_follower'),
-        correct_answers: +eAnsF.value||0,
-        likes: +eLikes.value||0,
-        sunday_bonuses: +eSunday.value||0,
-        other_adjustment: +eExtra.value||0
+        avatar_url: $('eAvatar').value.trim(),
+        follower_status: $('eUnfollowed').checked ? 'unfollowed' : ($('eIsFollowing').checked ? 'follower' : 'non_follower'),
+        correct_answers: +$('eAnsF').value || 0,
+        likes: +$('eLikes').value || 0,
+        sunday_bonuses: +$('eSunday').value || 0,
+        other_adjustment: +$('eExtra').value || 0
       };
       try {
         const res = editingId ? await sb.from(PLAYERS_TABLE).update(payload).eq('id', editingId) : await sb.from(PLAYERS_TABLE).insert([payload]);
         if (res.error) throw res.error;
-        showToast('सेव हो गया! ✅'); editCloseBtn.click(); loadLeaderboard();
+        showToast('सेव हो गया! ✅'); $('editCloseBtn').click(); loadLeaderboard();
       } catch (e) { showToast('Error: ' + e.message, true); }
     };
-    deleteBtn.onclick = async () => {
+
+    $('deleteBtn').onclick = async () => {
       if (!editingId || !confirm('हटाना चाहते हो?')) return;
       const { error } = await sb.from(PLAYERS_TABLE).delete().eq('id', editingId);
       if (error) return showToast(error.message, true);
-      showToast('हटा दिया गया'); editCloseBtn.click(); loadLeaderboard();
+      showToast('हटा दिया गया'); $('editCloseBtn').click(); loadLeaderboard();
     };
-    refreshBtn.onclick = () => { loadLeaderboard(); trackAndLoadViews(true); showToast('रिफ्रेश हो गया!'); };
-    rulesToggleBtn.onclick = () => rulesPanel.classList.toggle('hidden');
-    adminBtn.onclick = () => { if (isAdmin) return showToast('एडमिन चालू है'); pinModal.classList.remove('hidden'); pinModal.classList.add('flex'); };
-    pinCancelBtn.onclick = () => { pinModal.classList.add('hidden'); pinModal.classList.remove('flex'); };
-    pinSubmitBtn.onclick = () => {
-      if (pinInput.value === ADMIN_PIN) {
+
+    // Follow Claim Handlers
+    $('openFollowModalBtn').onclick = () => { $('followModal').classList.remove('hidden'); $('followModal').classList.add('flex'); };
+    $('followCloseBtn').onclick = () => { $('followModal').classList.add('hidden'); $('followModal').classList.remove('flex'); };
+    $('submitClaimBtn').onclick = async () => {
+      let u = $('claimUsernameInput').value.trim();
+      if (!u) return showToast('अपना @username लिखें!', true);
+      if (!u.startsWith('@')) u = '@' + u;
+      try {
+        const { error } = await sb.from(REQ_TABLE).insert([{ username: u }]);
+        if (error) throw error;
+        $('claimUsernameInput').value = '';
+        $('followCloseBtn').click();
+        showToast('रिक्वेस्ट भेज दी गई! एडमिन चेक करके +5 पॉइंट्स जोड़ेंगे ✅');
+        if (isAdmin) loadRequests();
+      } catch (e) { showToast('Error: ' + e.message, true); }
+    };
+
+    // Admin Requests Modal Handlers
+    $('openReqBtn').onclick = () => { loadRequests(); $('requestsModal').classList.remove('hidden'); $('requestsModal').classList.add('flex'); };
+    $('reqCloseBtn').onclick = () => { $('requestsModal').classList.add('hidden'); $('requestsModal').classList.remove('flex'); };
+
+    // Suspense Mode Toggle
+    $('suspenseToggleBtn').onclick = async () => {
+      const nextState = !isSuspense;
+      try {
+        const { error } = await sb.from(STATS_TABLE).update({ is_suspense: nextState }).eq('id', 1);
+        if (error) throw error;
+        isSuspense = nextState;
+        applySiteStateUI();
+        showToast(isSuspense ? '🔒 सस्पेंस मोड चालू! पब्लिक को लीडरबोर्ड छुप गया' : '🌍 लीडरबोर्ड अब पब्लिक लाइव है!');
+      } catch (e) { showToast('Error: ' + e.message, true); }
+    };
+
+    // Winners & Round Modal Handlers
+    $('openWinnersAdminBtn').onclick = () => { $('winnersModal').classList.remove('hidden'); $('winnersModal').classList.add('flex'); };
+    $('winnersCloseBtn').onclick = () => { $('winnersModal').classList.add('hidden'); $('winnersModal').classList.remove('flex'); };
+    $('saveRoundBtn').onclick = async () => {
+      const rVal = $('roundInput').value.trim();
+      if (!rVal) return showToast('हफ्ते का नाम लिखें!', true);
+      try {
+        const { error } = await sb.from(STATS_TABLE).update({ current_round: rVal }).eq('id', 1);
+        if (error) throw error;
+        currentRound = rVal;
+        applySiteStateUI();
+        showToast('हफ्ता अपडेट हो गया! ✅');
+      } catch (e) { showToast('Error: ' + e.message, true); }
+    };
+    $('addWinnerBtn').onclick = async () => {
+      const rl = $('winRoundInput').value.trim();
+      let wu = $('winUserInput').value.trim();
+      if (!rl || !wu) return showToast('हफ्ता और विनर का नाम दोनों लिखें!', true);
+      if (!wu.startsWith('@')) wu = '@' + wu;
+      try {
+        const { error } = await sb.from(WINNERS_TABLE).insert([{ round_label: rl, username: wu }]);
+        if (error) throw error;
+        $('winRoundInput').value = ''; $('winUserInput').value = '';
+        showToast('विनर जुड़ गया! 🏆');
+        loadWinners();
+      } catch (e) { showToast('Error: ' + e.message, true); }
+    };
+    window.deleteWinner = async id => {
+      if (!confirm('इस विनर को लिस्ट से हटाएं?')) return;
+      try {
+        await sb.from(WINNERS_TABLE).delete().eq('id', id);
+        showToast('हटा दिया गया');
+        loadWinners();
+      } catch (e) { showToast('Error: ' + e.message, true); }
+    };
+
+    // General & Admin Auth
+    $('refreshBtn').onclick = () => { loadLeaderboard(); loadSiteStats(true); loadWinners(); if (isAdmin) loadRequests(); showToast('रिफ्रेश हो गया!'); };
+    $('rulesToggleBtn').onclick = () => $('rulesPanel').classList.toggle('hidden');
+    $('adminBtn').onclick = () => { if (isAdmin) return showToast('एडमिन चालू है'); $('pinModal').classList.remove('hidden'); $('pinModal').classList.add('flex'); };
+    $('pinCancelBtn').onclick = () => { $('pinModal').classList.add('hidden'); $('pinModal').classList.remove('flex'); };
+    $('pinSubmitBtn').onclick = () => {
+      if ($('pinInput').value === ADMIN_PIN) {
         isAdmin = true;
-        pinCancelBtn.click();
-        adminBar.classList.remove('hidden');
-        pinInput.value = '';
+        $('pinCancelBtn').click();
+        $('adminBar').classList.remove('hidden');
+        $('pinInput').value = '';
+        applySiteStateUI();
         renderView();
-        trackAndLoadViews(true);
+        loadSiteStats(true);
+        loadRequests();
         showToast('एडमिन चालू! ✅');
       } else showToast('गलत PIN!', true);
     };
-    logoutBtn.onclick = () => { isAdmin = false; adminBar.classList.add('hidden'); renderView(); showToast('लॉगआउट'); };
+    $('logoutBtn').onclick = () => {
+      isAdmin = false;
+      $('adminBar').classList.add('hidden');
+      applySiteStateUI();
+      renderView();
+      showToast('लॉगआउट');
+    };
 
-    renderRanks(); loadLeaderboard(); trackAndLoadViews(false);
+    renderRanks();
+    loadLeaderboard();
+    loadSiteStats(false);
+    loadWinners();
   </script>
 </body>
 </html>
