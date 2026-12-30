@@ -206,9 +206,9 @@
       <circle cx="416" cy="41" r="10" fill="url(#bglow)"/><circle cx="416" cy="41" r="3.5" fill="#fffbeb"/>
     </svg>
 
-    <!-- Header -->
+    <!-- Header (Tap Charkha Logo 5 times for Secret Admin Login) -->
     <div class="relative z-10 text-center px-3 pt-3 pb-2">
-      <div class="flex mx-auto items-center justify-center w-14 h-14 mb-1 drop-shadow-[0_0_16px_rgba(250,204,21,0.65)]">
+      <div id="secretLogoBtn" class="flex mx-auto items-center justify-center w-14 h-14 mb-1 drop-shadow-[0_0_16px_rgba(250,204,21,0.65)] cursor-pointer select-none">
         <svg viewBox="0 0 100 100" class="w-14 h-14">
           <path d="M35 84 L50 50 L65 84" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" fill="none"/>
           <line x1="25" y1="86" x2="75" y2="86" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
@@ -233,13 +233,10 @@
       <p class="text-[11.5px] text-indigo-200/90 mt-0.5">पहेली का सही जवाब दो • पॉइंट्स बढ़ाओ • रविवार को जीतो!</p>
     </div>
 
-    <!-- Action Bar -->
-    <div class="relative z-10 flex items-center justify-center gap-2 px-3 mb-2.5">
-      <button id="refreshBtn" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-100">🔄 रिफ्रेश</button>
-      <button id="rulesToggleBtn" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-bold text-amber-200">📜 कैसे खेलें?</button>
-      <button id="adminBtn" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-bold text-amber-300 flex items-center gap-1.5">
-        🔐 एडमिन <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-      </button>
+    <!-- Action Bar (Public View - Clean, No Admin Button) -->
+    <div class="relative z-10 flex items-center justify-center gap-2.5 px-3 mb-2.5">
+      <button id="refreshBtn" class="glass-btn px-4 py-1.5 rounded-xl text-xs font-bold text-slate-100">🔄 रिफ्रेश</button>
+      <button id="rulesToggleBtn" class="glass-btn px-4 py-1.5 rounded-xl text-xs font-bold text-amber-200">📜 कैसे खेलें?</button>
     </div>
 
     <!-- Follow + Claim CTA -->
@@ -936,7 +933,22 @@
 
     $('refreshBtn').onclick = () => { loadLeaderboard(); loadSiteStats(true); loadWinners(); if (isAdmin) loadRequests(); showToast('रिफ्रेश हो गया!'); };
     $('rulesToggleBtn').onclick = () => $('rulesPanel').classList.toggle('hidden');
-    $('adminBtn').onclick = () => { if (isAdmin) return showToast('एडमिन चालू है'); $('pinModal').classList.remove('hidden'); $('pinModal').classList.add('flex'); };
+
+    // Secret 5-Tap Admin Trigger on Top Charkha Logo
+    let logoTapCount = 0, logoTapTimer = null;
+    $('secretLogoBtn').onclick = () => {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        if (isAdmin) return showToast('एडमिन पहले से चालू है ✅');
+        $('pinModal').classList.remove('hidden');
+        $('pinModal').classList.add('flex');
+      } else {
+        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500);
+      }
+    };
+
     $('pinCancelBtn').onclick = () => { $('pinModal').classList.add('hidden'); $('pinModal').classList.remove('flex'); };
     $('pinSubmitBtn').onclick = () => {
       if ($('pinInput').value === ADMIN_PIN) {
