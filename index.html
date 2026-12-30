@@ -54,6 +54,11 @@
       border: 1px solid rgba(110, 231, 183, 0.55);
       box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
     }
+    .invite-cta {
+      background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 55%, #4c1d95 100%);
+      border: 1px solid rgba(196, 181, 253, 0.55);
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+    }
     .glass-btn {
       background: linear-gradient(180deg, rgba(44, 40, 88, 0.9) 0%, rgba(18, 16, 44, 0.95) 100%);
       border: 1px solid rgba(250, 204, 21, 0.3);
@@ -229,58 +234,51 @@
       <div id="roundBadge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-200 text-[11px] font-bold mb-1">
         🎪 @mind.mela • Season 1 • Week 2
       </div>
-      <h1 class="text-[25px] font-black gold-title tracking-tight leading-tight">मेला चैंपियन लीडरबोर्ड</h1>
-      <p class="text-[11.5px] text-indigo-200/90 mt-0.5">पहेली का सही जवाब दो • पॉइंट्स बढ़ाओ • रविवार को जीतो!</p>
+      <h1 id="mainTitle" class="text-[25px] font-black gold-title tracking-tight leading-tight">मेला चैंपियन लीडरबोर्ड</h1>
+      <p id="mainSub" class="text-[11.5px] text-indigo-200/90 mt-0.5">पहेली का सही जवाब दो • पॉइंट्स बढ़ाओ • रविवार को जीतो!</p>
     </div>
 
-    <!-- Action Bar (Public View - Clean, No Admin Button) -->
-    <div class="relative z-10 flex items-center justify-center gap-2.5 px-3 mb-2.5">
-      <button id="refreshBtn" class="glass-btn px-4 py-1.5 rounded-xl text-xs font-bold text-slate-100">🔄 रिफ्रेश</button>
-      <button id="rulesToggleBtn" class="glass-btn px-4 py-1.5 rounded-xl text-xs font-bold text-amber-200">📜 कैसे खेलें?</button>
+    <!-- Action Bar -->
+    <div class="relative z-10 flex items-center justify-center gap-2 px-3 mb-2.5">
+      <button id="refreshBtn" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-100">🔄 रिफ्रेश</button>
+      <button id="rulesToggleBtn" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-bold text-amber-200">📜 कैसे खेलें?</button>
+      <button id="langToggleBtn" class="glass-btn px-3 py-1.5 rounded-xl text-xs font-bold text-sky-200">🌐 English</button>
     </div>
 
-    <!-- Follow + Claim CTA -->
-    <div class="relative z-10 px-3 mb-2.5">
+    <!-- Follow + Claim CTA & Invite CTA -->
+    <div class="relative z-10 px-3 mb-2.5 space-y-2">
       <button id="openFollowModalBtn" class="follow-cta w-full py-2.5 px-3.5 rounded-xl flex items-center justify-between text-white">
         <div class="text-left">
-          <div class="text-xs font-extrabold">➕ @mind.mela फ़ॉलो करें & +5 पॉइंट्स पाएं</div>
-          <div class="text-[10px] text-emerald-100/90">फ़ॉलो करने के बाद अपना @username यहाँ क्लेम करें</div>
+          <div id="followCtaTitle" class="text-xs font-extrabold">➕ @mind.mela फ़ॉलो करें & +5 पॉइंट्स पाएं</div>
+          <div id="followCtaSub" class="text-[10px] text-emerald-100/90">फ़ॉलो करने के बाद अपना @username यहाँ क्लेम करें</div>
         </div>
-        <span class="px-2.5 py-1 rounded-lg bg-white/20 text-[11px] font-black shrink-0">क्लेम ›</span>
+        <span id="followCtaBtnText" class="px-2.5 py-1 rounded-lg bg-white/20 text-[11px] font-black shrink-0">क्लेम ›</span>
+      </button>
+
+      <button id="openInviteModalBtn" class="invite-cta w-full py-2 px-3.5 rounded-xl flex items-center justify-between text-white">
+        <div class="text-left">
+          <div id="inviteCtaTitle" class="text-xs font-extrabold">🤝 दोस्त को इनवाइट करें & +5 पॉइंट्स पाएं</div>
+          <div id="inviteCtaSub" class="text-[10px] text-violet-100/90">दोस्त को भी +5 और आपको भी +5 पॉइंट्स!</div>
+        </div>
+        <span id="inviteCtaBtnText" class="px-2.5 py-1 rounded-lg bg-white/20 text-[11px] font-black shrink-0">शेयर ›</span>
       </button>
     </div>
 
     <!-- Rules Panel -->
-    <div id="rulesPanel" class="relative z-10 mx-3 glass-card p-3.5 mb-3 hidden text-xs space-y-2.5 text-slate-100">
-      <div class="font-extrabold text-amber-300 text-sm">🎯 मेला चैंपियन कैसे खेलें?</div>
-      <div class="bg-indigo-950/60 p-2.5 rounded-xl border border-indigo-400/25 space-y-1 text-[11px] text-indigo-100">
-        <div>1️⃣ <b>@mind.mela</b> को Instagram पर फ़ॉलो करें और ऊपर बटन से +5 पॉइंट्स क्लेम करें।</div>
-        <div>2️⃣ रोज़ आने वाली पहेली रील के कमेंट में सही जवाब दें और वीडियो लाइक करें।</div>
-        <div>3️⃣ हर <b>रविवार</b> को टॉप रैंक वाले खिलाड़ी को <b>मेला चैंपियन</b> चुना जाता है! 🏆</div>
-      </div>
-      <div class="font-bold text-amber-200 text-xs pt-0.5">📌 पॉइंट्स टेबल:</div>
-      <div class="grid grid-cols-2 gap-2 text-[11px]">
-        <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">✅ सही जवाब (फ़ॉलोअर): <b class="text-green-400">+10</b></div>
-        <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">🔒 सही जवाब (बिना फ़ॉलो): <b class="text-amber-300">+5</b></div>
-        <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">➕ फ़ॉलो बोनस: <b class="text-green-400">+5</b></div>
-        <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">❤️ वीडियो LIKE: <b class="text-green-400">+2</b></div>
-        <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">🕵️ रविवार चोर पकड़ो: <b class="text-amber-300">+20</b></div>
-        <div class="bg-slate-950/75 p-2 rounded-lg border border-red-500/30">⚠️ Unfollow पेनल्टी: <b class="text-red-400">-15</b></div>
-      </div>
-    </div>
+    <div id="rulesPanel" class="relative z-10 mx-3 glass-card p-3.5 mb-3 hidden text-xs space-y-2.5 text-slate-100"></div>
 
     <!-- Past Winners (Hall of Fame) -->
     <div id="winnersBox" class="relative z-10 mx-3 mb-3 glass-card px-3 py-2.5 hidden">
       <div class="flex items-center justify-between mb-1.5">
-        <span class="text-xs font-extrabold text-amber-300">🏆 पिछले चैंपियन (Hall of Fame)</span>
-        <span class="text-[10px] text-indigo-200/80">हर हफ्ते के विनर</span>
+        <span id="hofTitle" class="text-xs font-extrabold text-amber-300">🏆 पिछले चैंपियन (Hall of Fame)</span>
+        <span id="hofSub" class="text-[10px] text-indigo-200/80">हर हफ्ते के विनर</span>
       </div>
       <div id="winnersList" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
     </div>
 
     <!-- Public Notice when Frozen -->
     <div id="publicFreezeBanner" class="relative z-10 mx-3 mb-2.5 hidden bg-amber-500/15 border border-amber-400/45 rounded-xl px-3 py-2 text-center">
-      <div class="text-[11.5px] font-bold text-amber-200">⏳ नए हफ्ते के पॉइंट्स जुड़ रहे हैं! रविवार को नया स्कोर अपडेट होगा 🏆</div>
+      <div id="publicFreezeText" class="text-[11.5px] font-bold text-amber-200">⏳ नए हफ्ते के पॉइंट्स जुड़ रहे हैं! रविवार को नया स्कोर अपडेट होगा 🏆</div>
     </div>
 
     <!-- Admin Control Bar -->
@@ -310,7 +308,7 @@
 
       <div class="relative z-10 px-3 mb-5">
         <div class="flex items-center justify-between gap-2 mb-2.5">
-          <h2 class="text-sm font-extrabold text-amber-300 whitespace-nowrap">बाकी खिलाड़ी (Rank 4+)</h2>
+          <h2 id="restHeading" class="text-sm font-extrabold text-amber-300 whitespace-nowrap">बाकी खिलाड़ी (Rank 4+)</h2>
           <div class="flex-1 h-[1px] bg-gradient-to-r from-amber-400/45 to-transparent"></div>
           <span id="followerCount" class="text-[11px] font-bold text-indigo-200 whitespace-nowrap">0 खिलाड़ी</span>
         </div>
@@ -321,11 +319,11 @@
 
       <div class="relative z-10 px-3">
         <div class="flex items-center justify-between gap-2 mb-1.5">
-          <h2 class="text-sm font-extrabold text-indigo-200 whitespace-nowrap">🔒 दर्शक ज़ोन (बिना फ़ॉलो वाले)</h2>
+          <h2 id="viewerZoneTitle" class="text-sm font-extrabold text-indigo-200 whitespace-nowrap">🔒 दर्शक ज़ोन (बिना फ़ॉलो वाले)</h2>
           <div class="flex-1 h-[1px] bg-gradient-to-r from-indigo-400/30 to-transparent"></div>
           <span id="nonFollowerCount" class="text-[11px] font-bold text-indigo-300">0</span>
         </div>
-        <p class="text-[10.5px] text-indigo-200/75 mb-2">
+        <p id="viewerZoneSub" class="text-[10.5px] text-indigo-200/75 mb-2">
           चैंपियन ट्रॉफी जीतने और पूरे +10 पॉइंट्स पाने के लिए <b>@mind.mela</b> को फ़ॉलो करें।
         </p>
         <div id="nonFollowersList" class="space-y-2"></div>
@@ -337,22 +335,49 @@
   <div id="followModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-4 z-50">
     <div class="glass-card w-full max-w-xs p-5 border-emerald-400/50">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-base font-extrabold text-emerald-300">➕ +5 फ़ॉलो पॉइंट्स पाएं</h3>
+        <h3 id="fModalTitle" class="text-base font-extrabold text-emerald-300">➕ +5 फ़ॉलो पॉइंट्स पाएं</h3>
         <button id="followCloseBtn" class="text-slate-200 text-lg font-bold px-1">&times;</button>
       </div>
       <div class="space-y-3 text-xs">
         <div class="bg-slate-950/80 p-3 rounded-xl border border-indigo-400/25">
-          <div class="font-bold text-amber-200 mb-2">स्टेप 1: पहले Instagram पर फ़ॉलो करें</div>
-          <a href="https://www.instagram.com/mind.mela/" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2 rounded-lg bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white font-extrabold text-xs">
+          <div id="fStep1" class="font-bold text-amber-200 mb-2">स्टेप 1: पहले Instagram पर फ़ॉलो करें</div>
+          <a id="fInstaBtn" href="https://www.instagram.com/mind.mela/" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2 rounded-lg bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white font-extrabold text-xs">
             📸 @mind.mela खोलें & फ़ॉलो करें
           </a>
         </div>
-        <div class="bg-slate-950/80 p-3 rounded-xl border border-emerald-400/30">
-          <div class="font-bold text-emerald-300 mb-2">स्टेप 2: अपना Instagram @username भेजें</div>
-          <input id="claimUsernameInput" type="text" placeholder="जैसे: @rahul_01" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-indigo-400/40 text-white text-xs mb-2.5 focus:outline-none focus:border-emerald-400" />
+        <div class="bg-slate-950/80 p-3 rounded-xl border border-emerald-400/30 space-y-2">
+          <div id="fStep2" class="font-bold text-emerald-300">स्टेप 2: अपना Instagram @username भेजें</div>
+          <input id="claimUsernameInput" type="text" placeholder="जैसे: @rahul_01" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-indigo-400/40 text-white text-xs focus:outline-none focus:border-emerald-400" />
+          <div>
+            <label id="fRefLabel" class="block text-[10.5px] text-violet-200 mb-1">🤝 किसने इनवाइट किया? (ऑप्शनल — दोस्त को +5 pts)</label>
+            <input id="claimRefInput" type="text" placeholder="@friend_username" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-violet-400/40 text-white text-xs focus:outline-none focus:border-violet-400" />
+          </div>
           <button id="submitClaimBtn" class="w-full follow-cta py-2 rounded-lg text-white font-extrabold text-xs">✅ फ़ॉलो कर लिया, रिक्वेस्ट भेजें</button>
         </div>
-        <p class="text-[10.5px] text-indigo-200/80 text-center">एडमिन चेक करके तुरंत आपके +5 पॉइंट्स जोड़ देंगे।</p>
+        <p id="fNote" class="text-[10.5px] text-indigo-200/80 text-center">एडमिन चेक करके तुरंत आपके +5 पॉइंट्स जोड़ देंगे।</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visitor Invite & Earn Modal -->
+  <div id="inviteModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-4 z-50">
+    <div class="glass-card w-full max-w-xs p-5 border-violet-400/60">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="iModalTitle" class="text-base font-extrabold text-violet-300">🤝 दोस्त को इनवाइट करें (+5 pts)</h3>
+        <button id="inviteCloseBtn" class="text-slate-200 text-lg font-bold px-1">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <p id="iModalDesc" class="text-[11px] text-indigo-100/90 bg-slate-950/75 p-2.5 rounded-xl border border-violet-400/25">
+          अपना @username डालकर लिंक शेयर करें। जब आपका दोस्त फ़ॉलो करके क्लेम करेगा, तो <b>दोस्त को +5</b> और <b>आपको भी +5 पॉइंट्स</b> मिलेंगे!
+        </p>
+        <div>
+          <label id="iUserLabel" class="block text-violet-200 font-bold mb-1">आपका Instagram @username</label>
+          <input id="inviteMyUser" type="text" placeholder="जैसे: @rahul_01" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-violet-400/40 text-white text-xs focus:outline-none focus:border-violet-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="copyInviteBtn" class="py-2 rounded-xl bg-slate-800 border border-amber-400/40 text-amber-200 font-extrabold text-xs">📋 लिंक कॉपी</button>
+          <button id="waInviteBtn" class="py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-xs">📲 WhatsApp शेयर</button>
+        </div>
       </div>
     </div>
   </div>
@@ -364,7 +389,7 @@
         <h3 id="reqModalTitle" class="text-base font-extrabold text-amber-300">📩 फ़ॉलो रिक्वेस्ट</h3>
         <button id="reqCloseBtn" class="text-slate-200 text-lg font-bold px-1">&times;</button>
       </div>
-      <p class="text-[11px] text-indigo-200/80 mb-2.5">Instagram पर चेक करके <b>अप्रूव</b> दबाएं—खिलाड़ी अपने आप फ़ॉलोअर (+5 pts) बन जाएगा।</p>
+      <p class="text-[11px] text-indigo-200/80 mb-2.5">Instagram पर चेक करके <b>अप्रूव</b> दबाएं—नए खिलाड़ी को +5 और इनवाइट करने वाले को अपने आप +5 pts मिल जाएंगे।</p>
       <div id="requestsList" class="space-y-2 overflow-y-auto flex-1 pr-0.5"></div>
     </div>
   </div>
@@ -460,7 +485,7 @@
             </div>
           </div>
           <div class="flex items-center justify-between pt-1 border-t border-indigo-400/20">
-            <span>⭐ एक्स्ट्रा (+/-)</span>
+            <span>⭐ एक्स्ट्रा / रेफरल (+/-)</span>
             <input id="eExtra" type="number" value="0" class="w-16 text-center py-1 rounded-lg bg-slate-900 font-bold text-amber-300" />
           </div>
         </div>
@@ -489,29 +514,169 @@
     const STATS_TABLE = 'mind_mela_stats';
     const REQ_TABLE = 'mind_mela_requests';
     const WINNERS_TABLE = 'mind_mela_winners';
+
+    const I18N = {
+      hi: {
+        title: 'मेला चैंपियन लीडरबोर्ड',
+        sub: 'पहेली का सही जवाब दो • पॉइंट्स बढ़ाओ • रविवार को जीतो!',
+        refresh: '🔄 रिफ्रेश',
+        rulesBtn: '📜 कैसे खेलें?',
+        langBtn: '🌐 English',
+        followTitle: '➕ @mind.mela फ़ॉलो करें & +5 पॉइंट्स पाएं',
+        followSub: 'फ़ॉलो करने के बाद अपना @username यहाँ क्लेम करें',
+        claim: 'क्लेम ›',
+        inviteTitle: '🤝 दोस्त को इनवाइट करें & +5 पॉइंट्स पाएं',
+        inviteSub: 'दोस्त को भी +5 और आपको भी +5 पॉइंट्स!',
+        shareBtn: 'शेयर ›',
+        hofTitle: '🏆 पिछले चैंपियन (Hall of Fame)',
+        hofSub: 'हर हफ्ते के विनर',
+        freezeBanner: '⏳ नए हफ्ते के पॉइंट्स जुड़ रहे हैं! रविवार को नया स्कोर अपडेट होगा 🏆',
+        restHeading: 'बाकी खिलाड़ी (Rank 4+)',
+        playersWord: 'खिलाड़ी',
+        viewerTitle: '🔒 दर्शक ज़ोन (बिना फ़ॉलो वाले)',
+        viewerSub: 'चैंपियन ट्रॉफी जीतने और पूरे +10 पॉइंट्स पाने के लिए <b>@mind.mela</b> को फ़ॉलो करें।',
+        emptySlot: 'खाली',
+        ptsWord: 'पॉइंट्स',
+        ansWord: 'जवाब',
+        likeWord: 'लाइक',
+        noPlayersRank: r => `इस रैंक (${r}) में अभी कोई खिलाड़ी नहीं है।`,
+        allOnPodium: 'अभी इस रैंक के सभी खिलाड़ी ऊपर टॉप 3 पोडियम पर हैं।',
+        noViewers: 'अभी दर्शक ज़ोन में कोई नहीं है।',
+        fModalTitle: '➕ +5 फ़ॉलो पॉइंट्स पाएं',
+        fStep1: 'स्टेप 1: पहले Instagram पर फ़ॉलो करें',
+        fInstaBtn: '📸 @mind.mela खोलें & फ़ॉलो करें',
+        fStep2: 'स्टेप 2: अपना Instagram @username भेजें',
+        fPlaceholder: 'जैसे: @rahul_01',
+        fRefLabel: '🤝 किसने इनवाइट किया? (ऑप्शनल — दोस्त को +5 pts)',
+        fSubmit: '✅ फ़ॉलो कर लिया, रिक्वेस्ट भेजें',
+        fNote: 'एडमिन चेक करके तुरंत आपके +5 पॉइंट्स जोड़ देंगे।',
+        iModalTitle: '🤝 दोस्त को इनवाइट करें (+5 pts)',
+        iModalDesc: 'अपना @username डालकर लिंक शेयर करें। जब आपका दोस्त फ़ॉलो करके क्लेम करेगा, तो <b>दोस्त को +5</b> और <b>आपको भी +5 पॉइंट्स</b> मिलेंगे!',
+        iUserLabel: 'आपका Instagram @username',
+        copyLink: '📋 लिंक कॉपी',
+        waShare: '📲 WhatsApp शेयर',
+        linkCopied: 'इनवाइट लिंक कॉपी हो गया! दोस्तों को भेजें 🤝',
+        refreshed: 'रिफ्रेश हो गया!',
+        claimSent: 'रिक्वेस्ट भेज दी गई! एडमिन चेक करके +5 पॉइंट्स जोड़ेंगे ✅',
+        enterUser: 'अपना @username लिखें!',
+        shareMsg: (u, url) => `🎪 *Mind Mela Champion Leaderboard* खेलो और हर रविवार जीतो! 🏆\n\nमेरे लिंक से जुड़कर @mind.mela फ़ॉलो करो और तुरंत *+5 पॉइंट्स* पाओ 👇\n${url}`,
+        rulesHtml: `
+          <div class="font-extrabold text-amber-300 text-sm">🎯 मेला चैंपियन कैसे खेलें?</div>
+          <div class="bg-indigo-950/60 p-2.5 rounded-xl border border-indigo-400/25 space-y-1 text-[11px] text-indigo-100">
+            <div>1️⃣ <b>@mind.mela</b> को Instagram पर फ़ॉलो करें और ऊपर बटन से +5 पॉइंट्स क्लेम करें।</div>
+            <div>2️⃣ रोज़ आने वाली पहेली रील के कमेंट में सही जवाब दें और वीडियो लाइक करें।</div>
+            <div>3️⃣ दोस्तों को अपना लिंक शेयर करें—दोस्त के फ़ॉलो करते ही <b>दोनों को +5 पॉइंट्स</b> मिलेंगे! 🤝</div>
+            <div>4️⃣ हर <b>रविवार</b> को टॉप रैंक वाले खिलाड़ी को <b>मेला चैंपियन</b> चुना जाता है! 🏆</div>
+          </div>
+          <div class="font-bold text-amber-200 text-xs pt-0.5">📌 पॉइंट्स टेबल:</div>
+          <div class="grid grid-cols-2 gap-2 text-[11px]">
+            <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">✅ सही जवाब (फ़ॉलोअर): <b class="text-green-400">+10</b></div>
+            <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">🔒 सही जवाब (बिना फ़ॉलो): <b class="text-amber-300">+5</b></div>
+            <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">➕ फ़ॉलो बोनस: <b class="text-green-400">+5</b></div>
+            <div class="bg-slate-950/75 p-2 rounded-lg border border-violet-500/35">🤝 दोस्त को इनवाइट: <b class="text-violet-300">+5</b></div>
+            <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">❤️ वीडियो LIKE: <b class="text-green-400">+2</b></div>
+            <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">🕵️ रविवार चोर पकड़ो: <b class="text-amber-300">+20</b></div>
+            <div class="bg-slate-950/75 p-2 rounded-lg border border-red-500/30 col-span-2">⚠️ Unfollow पेनल्टी: <b class="text-red-400">-15</b></div>
+          </div>`
+      },
+      en: {
+        title: 'Mela Champion Leaderboard',
+        sub: 'Answer Riddles • Earn Points • Win Every Sunday!',
+        refresh: '🔄 Refresh',
+        rulesBtn: '📜 How to Play?',
+        langBtn: '🌐 हिंदी',
+        followTitle: '➕ Follow @mind.mela & Get +5 Points',
+        followSub: 'Follow on Instagram, then claim your @username here',
+        claim: 'Claim ›',
+        inviteTitle: '🤝 Invite a Friend & Get +5 Points',
+        inviteSub: 'Your friend gets +5 and you get +5 points!',
+        shareBtn: 'Share ›',
+        hofTitle: '🏆 Past Champions (Hall of Fame)',
+        hofSub: 'Weekly Winners',
+        freezeBanner: '⏳ New week points are being counted! Live scores update on Sunday 🏆',
+        restHeading: 'Other Players (Rank 4+)',
+        playersWord: 'Players',
+        viewerTitle: '🔒 Viewer Zone (Non-Followers)',
+        viewerSub: 'Follow <b>@mind.mela</b> to unlock the Champion Trophy & full +10 points per answer.',
+        emptySlot: 'Empty',
+        ptsWord: 'pts',
+        ansWord: 'Ans',
+        likeWord: 'Likes',
+        noPlayersRank: r => `No players in ${r} rank yet.`,
+        allOnPodium: 'All players in this rank are currently on the Top 3 Podium above.',
+        noViewers: 'No one in the Viewer Zone right now.',
+        fModalTitle: '➕ Claim +5 Follow Points',
+        fStep1: 'Step 1: Follow us on Instagram first',
+        fInstaBtn: '📸 Open @mind.mela & Follow',
+        fStep2: 'Step 2: Enter your Instagram @username',
+        fPlaceholder: 'e.g. @rahul_01',
+        fRefLabel: '🤝 Invited by? (Optional — friend gets +5 pts)',
+        fSubmit: '✅ Followed, Send Claim Request',
+        fNote: 'Admin will verify and add your +5 points shortly.',
+        iModalTitle: '🤝 Invite a Friend (+5 pts)',
+        iModalDesc: 'Enter your @username and share your link. When your friend follows & claims, <b>both of you get +5 points</b>!',
+        iUserLabel: 'Your Instagram @username',
+        copyLink: '📋 Copy Link',
+        waShare: '📲 Share on WhatsApp',
+        linkCopied: 'Invite link copied! Share with friends 🤝',
+        refreshed: 'Refreshed!',
+        claimSent: 'Request sent! Admin will verify & add +5 points ✅',
+        enterUser: 'Please enter your @username!',
+        shareMsg: (u, url) => `🎪 Play *Mind Mela Champion Leaderboard* & win every Sunday! 🏆\n\nJoin via my link, follow @mind.mela & get *+5 bonus points* 👇\n${url}`,
+        rulesHtml: `
+          <div class="font-extrabold text-amber-300 text-sm">🎯 How to Play Mela Champion?</div>
+          <div class="bg-indigo-950/60 p-2.5 rounded-xl border border-indigo-400/25 space-y-1 text-[11px] text-indigo-100">
+            <div>1️⃣ Follow <b>@mind.mela</b> on Instagram & claim +5 bonus points above.</div>
+            <div>2️⃣ Comment the right answer on daily riddle reels & like the video.</div>
+            <div>3️⃣ Share your invite link—when a friend follows & claims, <b>both get +5 points</b>! 🤝</div>
+            <div>4️⃣ Every <b>Sunday</b>, the top-ranked player wins <b>Mela Champion</b>! 🏆</div>
+          </div>
+          <div class="font-bold text-amber-200 text-xs pt-0.5">📌 Points Table:</div>
+          <div class="grid grid-cols-2 gap-2 text-[11px]">
+            <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">✅ Right Answer (Follower): <b class="text-green-400">+10</b></div>
+            <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">🔒 Right Answer (Non-Follow): <b class="text-amber-300">+5</b></div>
+            <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">➕ Follow Bonus: <b class="text-green-400">+5</b></div>
+            <div class="bg-slate-950/75 p-2 rounded-lg border border-violet-500/35">🤝 Invite Friend (Referral): <b class="text-violet-300">+5</b></div>
+            <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">❤️ Video LIKE: <b class="text-green-400">+2</b></div>
+            <div class="bg-slate-950/75 p-2 rounded-lg border border-indigo-500/25">🕵️ Sunday Special: <b class="text-amber-300">+20</b></div>
+            <div class="bg-slate-950/75 p-2 rounded-lg border border-red-500/30 col-span-2">⚠️ Unfollow Penalty: <b class="text-red-400">-15</b></div>
+          </div>`
+      }
+    };
+
     const RANKS = [
-      { key: 'mela', name: 'मेला मेहमान', min: 0, max: 39, icon: '🎡' },
-      { key: 'bronze', name: 'ब्रॉन्ज़ झूला', min: 40, max: 99, icon: '🥉' },
-      { key: 'silver', name: 'सिल्वर सितारा', min: 100, max: 199, icon: '🥈' },
-      { key: 'gold', name: 'गोल्ड गुरु', min: 200, max: 299, icon: '🥇' },
-      { key: 'platinum', name: 'प्लैटिनम', min: 300, max: 999999, icon: '💎' },
+      { key: 'mela', name_hi: 'मेला मेहमान', name_en: 'Mela Guest', min: 0, max: 39, icon: '🎡' },
+      { key: 'bronze', name_hi: 'ब्रॉन्ज़ झूला', name_en: 'Bronze Swing', min: 40, max: 99, icon: '🥉' },
+      { key: 'silver', name_hi: 'सिल्वर सितारा', name_en: 'Silver Star', min: 100, max: 199, icon: '🥈' },
+      { key: 'gold', name_hi: 'गोल्ड गुरु', name_en: 'Gold Guru', min: 200, max: 299, icon: '🥇' },
+      { key: 'platinum', name_hi: 'प्लैटिनम', name_en: 'Platinum', min: 300, max: 999999, icon: '💎' },
     ];
+
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     const $ = id => document.getElementById(id);
 
+    let lang = localStorage.getItem('mm_lang') === 'en' ? 'en' : 'hi';
     let isAdmin = false, allPlayers = [], publicSnapshot = null, allRequests = [], allWinners = [];
     let editingId = null, activeRankKey = 'mela', totalViews = 0;
     let isFrozen = false, currentRound = 'Season 1 • Week 2';
+
+    // Capture ?ref=@username from referral link
+    const urlParams = new URLSearchParams(window.location.search);
+    const refFromUrl = (urlParams.get('ref') || '').trim();
+    if (refFromUrl) sessionStorage.setItem('mm_ref', refFromUrl.startsWith('@') ? refFromUrl : '@' + refFromUrl);
+
+    const t = () => I18N[lang];
+    const rankName = r => (lang === 'en' ? r.name_en : r.name_hi);
 
     function esc(s) {
       return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
     function showToast(msg, isErr = false) {
-      const t = $('toast');
-      t.textContent = msg;
-      t.style.background = isErr ? '#ef4444' : '#10b981';
-      t.style.display = 'block';
-      setTimeout(() => (t.style.display = 'none'), 3200);
+      const el = $('toast');
+      el.textContent = msg;
+      el.style.background = isErr ? '#ef4444' : '#10b981';
+      el.style.display = 'block';
+      setTimeout(() => (el.style.display = 'none'), 3200);
     }
     function getRank(pts) {
       let c = RANKS[0];
@@ -522,6 +687,51 @@
       const ans = +s.correct_answers || 0, likes = +s.likes || 0, sun = +s.sunday_bonuses || 0, ext = +s.other_adjustment || 0;
       return (ans * (s.is_following ? 10 : 5)) + (likes * 2) + (sun * 20) + (s.is_following ? 5 : 0) + (s.unfollow_penalty ? -15 : 0) + ext;
     }
+
+    function applyLanguage() {
+      const L = t();
+      document.documentElement.lang = lang;
+      $('mainTitle').textContent = L.title;
+      $('mainSub').textContent = L.sub;
+      $('refreshBtn').textContent = L.refresh;
+      $('rulesToggleBtn').textContent = L.rulesBtn;
+      $('langToggleBtn').textContent = L.langBtn;
+      $('followCtaTitle').textContent = L.followTitle;
+      $('followCtaSub').textContent = L.followSub;
+      $('followCtaBtnText').textContent = L.claim;
+      $('inviteCtaTitle').textContent = L.inviteTitle;
+      $('inviteCtaSub').textContent = L.inviteSub;
+      $('inviteCtaBtnText').textContent = L.shareBtn;
+      $('rulesPanel').innerHTML = L.rulesHtml;
+      $('hofTitle').textContent = L.hofTitle;
+      $('hofSub').textContent = L.hofSub;
+      $('publicFreezeText').textContent = L.freezeBanner;
+      $('restHeading').textContent = L.restHeading;
+      $('viewerZoneTitle').textContent = L.viewerTitle;
+      $('viewerZoneSub').innerHTML = L.viewerSub;
+      $('fModalTitle').textContent = L.fModalTitle;
+      $('fStep1').textContent = L.fStep1;
+      $('fInstaBtn').textContent = L.fInstaBtn;
+      $('fStep2').textContent = L.fStep2;
+      $('claimUsernameInput').placeholder = L.fPlaceholder;
+      $('fRefLabel').textContent = L.fRefLabel;
+      $('submitClaimBtn').textContent = L.fSubmit;
+      $('fNote').textContent = L.fNote;
+      $('iModalTitle').textContent = L.iModalTitle;
+      $('iModalDesc').innerHTML = L.iModalDesc;
+      $('iUserLabel').textContent = L.iUserLabel;
+      $('inviteMyUser').placeholder = L.fPlaceholder;
+      $('copyInviteBtn').textContent = L.copyLink;
+      $('waInviteBtn').textContent = L.waShare;
+      renderRanks();
+      renderView();
+    }
+
+    $('langToggleBtn').onclick = () => {
+      lang = lang === 'hi' ? 'en' : 'hi';
+      localStorage.setItem('mm_lang', lang);
+      applyLanguage();
+    };
 
     function applySiteStateUI() {
       $('adminViewsBadge').textContent = `👁️ ${totalViews} व्यूज़`;
@@ -620,6 +830,7 @@
           <div class="min-w-0">
             <div class="text-xs font-extrabold text-white truncate">${esc(req.username)}</div>
             <div class="text-[10px] text-amber-200/80">फ़ॉलो क्लेम • +5 pts</div>
+            ${req.referred_by ? `<div class="text-[10px] text-violet-300 font-bold">🤝 रेफरल: ${esc(req.referred_by)} (+5 pts)</div>` : ''}
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button onclick="approveRequest('${req.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">✅ अप्रूव</button>
@@ -643,8 +854,26 @@
           }]);
           if (error) throw error;
         }
+
+        // Auto-reward referrer (+5 points) if referred_by is present and not self-referral
+        let refMsg = '';
+        if (req.referred_by && req.referred_by.toLowerCase() !== req.username.toLowerCase()) {
+          const refPlayer = allPlayers.find(p => (p.username || '').toLowerCase() === req.referred_by.toLowerCase());
+          if (refPlayer) {
+            await sb.from(PLAYERS_TABLE).update({
+              other_adjustment: (+refPlayer.other_adjustment || 0) + 5
+            }).eq('id', refPlayer.id);
+          } else {
+            await sb.from(PLAYERS_TABLE).insert([{
+              username: req.referred_by, avatar_url: '', follower_status: 'follower',
+              correct_answers: 0, likes: 0, sunday_bonuses: 0, other_adjustment: 5
+            }]);
+          }
+          refMsg = ` और ${req.referred_by} को +5 रेफरल पॉइंट्स! 🤝`;
+        }
+
         await sb.from(REQ_TABLE).delete().eq('id', req.id);
-        showToast(`${req.username} को +5 पॉइंट्स मिल गए! ✅`);
+        showToast(`${req.username} को +5 पॉइंट्स मिल गए${refMsg} ✅`);
         await loadLeaderboard();
         await loadRequests();
       } catch (e) { showToast('Error: ' + e.message, true); }
@@ -661,13 +890,14 @@
     function renderRanks() {
       $('rankStrip').innerHTML = RANKS.map(r => `
         <button onclick="selectRankTab('${r.key}')" class="rank-tab ${activeRankKey === r.key ? 'active' : ''}">
-          <div class="text-[11px] font-extrabold whitespace-nowrap">${r.icon} ${r.name}</div>
+          <div class="text-[11px] font-extrabold whitespace-nowrap">${r.icon} ${rankName(r)}</div>
           <div class="text-[9.5px] opacity-85">(${r.min}+ pts)</div>
         </button>`).join('');
     }
     window.selectRankTab = k => { activeRankKey = k; renderRanks(); renderView(); };
 
     function renderPodiumCol(p, pos) {
+      const L = t();
       const crown = pos === 1 ? `<div class="crown-badge">👑</div>` : '';
       const trophy = pos === 1 ? '🏆' : pos === 2 ? '🥈' : '🥉';
       if (!p) {
@@ -677,7 +907,7 @@
               ${crown}
               <div class="podium-avatar"><span class="text-slate-300 font-black text-xl">?</span></div>
             </div>
-            <div class="podium-pts">खाली</div>
+            <div class="podium-pts">${L.emptySlot}</div>
             <div class="pillar pillar-${pos}"><span class="pillar-num num-${pos}">${pos}</span></div>
           </div>`;
       }
@@ -694,7 +924,7 @@
             <div class="podium-avatar">${av}</div>
           </div>
           <div class="podium-name name-${pos}">${esc(p.username)}</div>
-          <div class="podium-pts">${p.total_points} पॉइंट्स</div>
+          <div class="podium-pts">${p.total_points} ${L.ptsWord}</div>
           ${editBtn}
           <div class="pillar pillar-${pos}">
             <span class="text-xs opacity-90 mb-0.5">${trophy}</span>
@@ -715,6 +945,7 @@
     }
 
     function renderView() {
+      const L = t();
       const sourceList = (!isAdmin && isFrozen && publicSnapshot) ? publicSnapshot : allPlayers;
 
       const followers = [], nonFollowers = [];
@@ -738,7 +969,7 @@
       const rf = followers.filter(p => p.total_points >= r.min && p.total_points <= r.max).sort((a, b) => b.total_points - a.total_points);
       nonFollowers.sort((a, b) => b.total_points - a.total_points);
 
-      $('followerCount').textContent = `${rf.length} खिलाड़ी`;
+      $('followerCount').textContent = `${rf.length} ${L.playersWord}`;
       $('nonFollowerCount').textContent = `${nonFollowers.length}`;
 
       $('podiumSection').innerHTML = `
@@ -752,17 +983,18 @@
 
       const rest = rf.slice(3);
       $('championsList').innerHTML = rf.length === 0
-        ? `<div class="rank-card p-4 text-center text-xs text-indigo-200">इस रैंक (${r.name}) में अभी कोई खिलाड़ी नहीं है।</div>`
+        ? `<div class="rank-card p-4 text-center text-xs text-indigo-200">${L.noPlayersRank(rankName(r))}</div>`
         : rest.length === 0
-          ? `<div class="rank-card p-3 text-center text-[11px] text-indigo-200/80">अभी इस रैंक के सभी खिलाड़ी ऊपर टॉप 3 पोडियम पर हैं।</div>`
+          ? `<div class="rank-card p-3 text-center text-[11px] text-indigo-200/80">${L.allOnPodium}</div>`
           : rest.map((p, i) => cardHtml(p, i + 4, true)).join('');
 
       $('nonFollowersList').innerHTML = nonFollowers.length === 0
-        ? `<div class="rank-card p-3.5 text-center text-[11px] text-indigo-300">अभी दर्शक ज़ोन में कोई नहीं है।</div>`
+        ? `<div class="rank-card p-3.5 text-center text-[11px] text-indigo-300">${L.noViewers}</div>`
         : nonFollowers.map((p, i) => cardHtml(p, i + 1, false)).join('');
     }
 
     function cardHtml(p, pos, isF) {
+      const L = t();
       const avInner = p.avatar_url
         ? `<img src="${esc(p.avatar_url)}" class="w-full h-full object-cover" onerror="this.style.display='none'"/>`
         : `<span class="text-sm">${isF ? getRank(p.total_points).icon : '🔒'}</span>`;
@@ -775,11 +1007,11 @@
           <div class="charkha-ring"><div class="charkha-ring-inner">${avInner}</div></div>
           <div class="min-w-0">
             <div class="font-extrabold text-sm text-white truncate">${esc(p.username)}</div>
-            <div class="text-[10.5px] text-indigo-200/85">✅ ${p.correct_answers} जवाब • ❤️ ${p.likes} लाइक</div>
+            <div class="text-[10.5px] text-indigo-200/85">✅ ${p.correct_answers} ${L.ansWord} • ❤️ ${p.likes} ${L.likeWord}</div>
           </div>
         </div>
         <div class="flex items-center shrink-0 gap-1.5">
-          <span class="${isF ? 'pts-pill' : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-indigo-200'}">${p.total_points} पॉइंट्स</span>
+          <span class="${isF ? 'pts-pill' : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-indigo-200'}">${p.total_points} ${L.ptsWord}</span>
           ${ed}
         </div>
       </div>`;
@@ -788,8 +1020,8 @@
     window.stepVal = (id, d) => { const el = $(id); el.value = Math.max(0, (+el.value||0) + d); updateCalc(); };
     function updateCalc() {
       const s = { correct_answers: $('eAnsF').value, likes: $('eLikes').value, sunday_bonuses: $('eSunday').value, other_adjustment: $('eExtra').value, is_following: $('eIsFollowing').checked, unfollow_penalty: $('eUnfollowed').checked };
-      const t = calcStatsTotal(s), rk = getRank(t);
-      $('eCalcTotal').textContent = t; $('eCalcRank').textContent = `${rk.icon} ${rk.name}`;
+      const total = calcStatsTotal(s), rk = getRank(total);
+      $('eCalcTotal').textContent = total; $('eCalcRank').textContent = `${rk.icon} ${rankName(rk)}`;
     }
     ['eAnsF','eLikes','eSunday','eExtra','eIsFollowing','eUnfollowed'].forEach(id => {
       $(id).addEventListener('input', updateCalc);
@@ -877,20 +1109,52 @@
       } catch (e) { showToast('Error: ' + e.message, true); }
     };
 
-    $('openFollowModalBtn').onclick = () => { $('followModal').classList.remove('hidden'); $('followModal').classList.add('flex'); };
+    // Follow & Claim Modal
+    $('openFollowModalBtn').onclick = () => {
+      const savedRef = sessionStorage.getItem('mm_ref') || '';
+      if (savedRef && !$('claimRefInput').value) $('claimRefInput').value = savedRef;
+      $('followModal').classList.remove('hidden'); $('followModal').classList.add('flex');
+    };
     $('followCloseBtn').onclick = () => { $('followModal').classList.add('hidden'); $('followModal').classList.remove('flex'); };
     $('submitClaimBtn').onclick = async () => {
       let u = $('claimUsernameInput').value.trim();
-      if (!u) return showToast('अपना @username लिखें!', true);
+      if (!u) return showToast(t().enterUser, true);
       if (!u.startsWith('@')) u = '@' + u;
+      let refU = $('claimRefInput').value.trim();
+      if (refU && !refU.startsWith('@')) refU = '@' + refU;
       try {
-        const { error } = await sb.from(REQ_TABLE).insert([{ username: u }]);
+        const { error } = await sb.from(REQ_TABLE).insert([{ username: u, referred_by: refU || null }]);
         if (error) throw error;
         $('claimUsernameInput').value = '';
         $('followCloseBtn').click();
-        showToast('रिक्वेस्ट भेज दी गई! एडमिन चेक करके +5 पॉइंट्स जोड़ेंगे ✅');
+        showToast(t().claimSent);
         if (isAdmin) loadRequests();
       } catch (e) { showToast('Error: ' + e.message, true); }
+    };
+
+    // Invite & Earn Modal
+    function getInviteUrl() {
+      let u = $('inviteMyUser').value.trim();
+      if (!u) { showToast(t().enterUser, true); return null; }
+      if (!u.startsWith('@')) u = '@' + u;
+      const base = window.location.origin + window.location.pathname;
+      return { u, url: `${base}?ref=${encodeURIComponent(u)}` };
+    }
+    $('openInviteModalBtn').onclick = () => { $('inviteModal').classList.remove('hidden'); $('inviteModal').classList.add('flex'); };
+    $('inviteCloseBtn').onclick = () => { $('inviteModal').classList.add('hidden'); $('inviteModal').classList.remove('flex'); };
+    $('copyInviteBtn').onclick = async () => {
+      const info = getInviteUrl(); if (!info) return;
+      try {
+        await navigator.clipboard.writeText(info.url);
+        showToast(t().linkCopied);
+      } catch {
+        prompt('Copy Link:', info.url);
+      }
+    };
+    $('waInviteBtn').onclick = () => {
+      const info = getInviteUrl(); if (!info) return;
+      const msg = t().shareMsg(info.u, info.url);
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
     $('openReqBtn').onclick = () => { loadRequests(); $('requestsModal').classList.remove('hidden'); $('requestsModal').classList.add('flex'); };
@@ -931,7 +1195,7 @@
       } catch (e) { showToast('Error: ' + e.message, true); }
     };
 
-    $('refreshBtn').onclick = () => { loadLeaderboard(); loadSiteStats(true); loadWinners(); if (isAdmin) loadRequests(); showToast('रिफ्रेश हो गया!'); };
+    $('refreshBtn').onclick = () => { loadLeaderboard(); loadSiteStats(true); loadWinners(); if (isAdmin) loadRequests(); showToast(t().refreshed); };
     $('rulesToggleBtn').onclick = () => $('rulesPanel').classList.toggle('hidden');
 
     // Secret 5-Tap Admin Trigger on Top Charkha Logo
@@ -971,7 +1235,7 @@
       showToast('लॉगआउट');
     };
 
-    renderRanks();
+    applyLanguage();
     loadLeaderboard();
     loadSiteStats(false);
     loadWinners();
