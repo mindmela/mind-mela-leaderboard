@@ -281,7 +281,7 @@
       <div id="winnersList" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
     </div>
 
-    <!-- Public Notice when Frozen (Public still sees old leaderboard below!) -->
+    <!-- Public Notice when Frozen -->
     <div id="publicFreezeBanner" class="relative z-10 mx-3 mb-2.5 hidden bg-amber-500/15 border border-amber-400/45 rounded-xl px-3 py-2 text-center">
       <div class="text-[11.5px] font-bold text-amber-200">⏳ नए हफ्ते के पॉइंट्स जुड़ रहे हैं! रविवार को नया स्कोर अपडेट होगा 🏆</div>
     </div>
@@ -306,7 +306,7 @@
       </div>
     </div>
 
-    <!-- Main Leaderboard Wrapper (ALWAYS VISIBLE!) -->
+    <!-- Main Leaderboard Wrapper -->
     <div id="leaderboardWrapper">
       <div id="rankStrip" class="relative z-10 flex gap-2 overflow-x-auto px-3 pb-2 no-scrollbar"></div>
       <div id="podiumSection" class="relative z-10"></div>
@@ -599,7 +599,7 @@
         : allWinners.map(w => `
           <div class="flex items-center justify-between bg-slate-950/75 px-2.5 py-1.5 rounded-lg border border-indigo-400/20">
             <div><span class="text-amber-300 font-bold">${esc(w.round_label)}:</span> <span class="text-white font-semibold">${esc(w.username)}</span></div>
-            <button onclick="deleteWinner(${w.id})" class="text-red-400 font-bold px-1.5">🗑️</button>
+            <button onclick="deleteWinner('${w.id}')" class="text-red-400 font-bold px-1.5">🗑️</button>
           </div>`).join('');
     }
 
@@ -625,14 +625,14 @@
             <div class="text-[10px] text-amber-200/80">फ़ॉलो क्लेम • +5 pts</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="approveRequest(${req.id})" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">✅ अप्रूव</button>
-            <button onclick="rejectRequest(${req.id})" class="px-2.5 py-1.5 rounded-lg bg-red-600/80 text-white text-[11px] font-extrabold">❌ रिजेक्ट</button>
+            <button onclick="approveRequest('${req.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">✅ अप्रूव</button>
+            <button onclick="rejectRequest('${req.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-600/80 text-white text-[11px] font-extrabold">❌ रिजेक्ट</button>
           </div>
         </div>`).join('');
     }
 
     window.approveRequest = async id => {
-      const req = allRequests.find(r => r.id === id);
+      const req = allRequests.find(r => String(r.id) === String(id));
       if (!req) return;
       try {
         const existing = allPlayers.find(p => (p.username || '').toLowerCase() === req.username.toLowerCase());
@@ -646,7 +646,7 @@
           }]);
           if (error) throw error;
         }
-        await sb.from(REQ_TABLE).delete().eq('id', id);
+        await sb.from(REQ_TABLE).delete().eq('id', req.id);
         showToast(`${req.username} को +5 पॉइंट्स मिल गए! ✅`);
         await loadLeaderboard();
         await loadRequests();
@@ -688,7 +688,7 @@
         ? `<img src="${esc(p.avatar_url)}" class="w-full h-full object-cover" onerror="this.style.display='none'"/>`
         : `<span class="text-2xl">${trophy}</span>`;
       const editBtn = isAdmin
-        ? `<button onclick="openEditById(${p.id})" class="mb-1 text-[9.5px] px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold">✏️ एडिट</button>`
+        ? `<button onclick="openEditById('${p.id}')" class="mb-1 text-[9.5px] px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold">✏️ एडिट</button>`
         : '';
       return `
         <div class="podium-col">
@@ -718,7 +718,6 @@
     }
 
     function renderView() {
-      // If frozen and viewer is NOT admin, show the saved old snapshot!
       const sourceList = (!isAdmin && isFrozen && publicSnapshot) ? publicSnapshot : allPlayers;
 
       const followers = [], nonFollowers = [];
@@ -771,7 +770,7 @@
         ? `<img src="${esc(p.avatar_url)}" class="w-full h-full object-cover" onerror="this.style.display='none'"/>`
         : `<span class="text-sm">${isF ? getRank(p.total_points).icon : '🔒'}</span>`;
       const ed = isAdmin
-        ? `<button onclick="openEditById(${p.id})" class="ml-1.5 px-2 py-1 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold">✏️</button>`
+        ? `<button onclick="openEditById('${p.id}')" class="ml-1.5 px-2 py-1 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold">✏️</button>`
         : '';
       return `<div class="rank-card px-3 py-2.5 flex items-center justify-between ${!isF ? 'opacity-85' : ''}">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -801,7 +800,7 @@
     });
 
     window.openEditById = id => {
-      const p = allPlayers.find(x => x.id === id);
+      const p = allPlayers.find(x => String(x.id) === String(id));
       if (p) openEditModal({
         ...p,
         is_following: p.follower_status ? (p.follower_status !== 'unfollowed' && p.follower_status !== 'non_follower') : true,
@@ -854,11 +853,9 @@
       showToast('हटा दिया गया'); $('editCloseBtn').click(); loadLeaderboard();
     };
 
-    // Freeze / Publish Toggle (Snapshot System)
     $('freezeToggleBtn').onclick = async () => {
       try {
         if (!isFrozen) {
-          // Freeze current public view by saving snapshot of allPlayers
           const { error } = await sb.from(STATS_TABLE).update({
             is_frozen: true,
             public_snapshot: allPlayers
@@ -869,7 +866,6 @@
           applySiteStateUI();
           showToast('❄️ पब्लिक स्कोर फ्रीज़ हो गया! अब तुम चुप-चाप नए पॉइंट्स जोड़ सकते हो');
         } else {
-          // Publish all new points live to public
           const { error } = await sb.from(STATS_TABLE).update({
             is_frozen: false,
             public_snapshot: null
@@ -884,7 +880,6 @@
       } catch (e) { showToast('Error: ' + e.message, true); }
     };
 
-    // Follow Claim Handlers
     $('openFollowModalBtn').onclick = () => { $('followModal').classList.remove('hidden'); $('followModal').classList.add('flex'); };
     $('followCloseBtn').onclick = () => { $('followModal').classList.add('hidden'); $('followModal').classList.remove('flex'); };
     $('submitClaimBtn').onclick = async () => {
